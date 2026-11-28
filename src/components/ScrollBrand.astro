@@ -60,7 +60,11 @@ import JavaScriptIcon from "src/icons/JavaScriptIcon.astro";
 
 <style>
   .scroller {
-    max-width: 980px;
+    width: 100%;
+  }
+
+  .scroller:not([data-animated="true"]) {
+    overflow-x: auto;
   }
 
   .tag-list {

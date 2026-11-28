@@ -1,0 +1,22 @@
+---
+const { number, id, kicker, kickerEn, title, titleEn, subtitle, subtitleEn } = Astro.props;
+---
+
+<header class="section-heading">
+  <span class="section-heading-number" aria-hidden="true">{number}</span>
+  <div>
+    <p class="section-heading-kicker" data-copy-es={kicker} data-copy-en={kickerEn}>{kicker}</p>
+    <h2 id={id} data-copy-es={title} data-copy-en={titleEn}>{title}</h2>
+    <p class="section-heading-subtitle" data-copy-es={subtitle} data-copy-en={subtitleEn}>{subtitle}</p>
+  </div>
+</header>
+
+<style>
+  .section-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: clamp(1rem, 4vw, 3rem); }
+  .section-heading-number { color: #eaf5ff; font-size: clamp(4.5rem, 12vw, 9rem); font-weight: 600; letter-spacing: -.09em; line-height: .78; text-shadow: 0 0 42px rgb(109 182 236 / .12); }
+  .section-heading-kicker { margin: 0 0 13px; color: #9db6ca; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .17em; }
+  .section-heading h2 { max-width: 19ch; margin: 0; color: #f3f7fb; font-size: clamp(2rem, 5vw, 4.1rem); font-weight: 600; letter-spacing: -.06em; line-height: 1.02; }
+  .section-heading-subtitle { max-width: 54ch; margin: 17px 0 0; color: #98a7b7; font-size: clamp(.9rem, 1.5vw, 1.04rem); line-height: 1.65; }
+  @media (max-width: 760px) { .section-heading { gap: 1rem; } .section-heading-number { font-size: clamp(3.5rem, 17vw, 6rem); } }
+  @media (max-width: 420px) { .section-heading { gap: .8rem; } .section-heading-number { font-size: 3.5rem; } }
+</style>

@@ -3,14 +3,13 @@ import { certificateData } from "src/constants/certificates";
 import RightArrow from "src/icons/RightArrow.astro";
 import LeftArrow from "src/icons/LeftArrow.astro";
 import SectionContainer from "./SectionContainer.astro";
+import PortfolioCard from "./PortfolioCard.astro";
+import Modal from "./Modal.astro";
+import SectionHeading from "./SectionHeading.astro";
 ---
 
 <SectionContainer>
-  <h1
-    class="bg-gradient-to-bl from-violet-400 via-purple-600 to-fuchsia-700 text-4xl md:text-7xl font-bold py-8 inline-block text-transparent bg-clip-text"
-  >
-    Certificados
-  </h1>
+  <SectionHeading number="03" id="certificates-title" kicker="FORMACIÓN Y LOGROS" kickerEn="EDUCATION AND ACHIEVEMENTS" title="Certificados" titleEn="Certificates" subtitle="Conocimientos y habilidades desarrollados a través de formación continua." subtitleEn="Knowledge and skills gained through continuous learning." />
 
   <div class="relative w-full overflow-hidden rounded-2xl">
     <div
@@ -19,24 +18,28 @@ import SectionContainer from "./SectionContainer.astro";
     >
       {
         certificateData.map((certificates, index) => (
-          <article class="carousel-item shrink-0 bg-gray-800/90 rounded-2xl w-[280px] md:w-[400px] h-auto md:h-[520px] flex flex-col">
-            <div class="pt-4 px-4 w-full h-[160px] md:h-[350px] flex justify-center">
+          <PortfolioCard class="carousel-item shrink-0 w-[280px] md:w-[400px] h-auto md:h-[520px] flex flex-col cursor-zoom-in" tabindex="0" role="button" aria-label={`Ver certificado completo: ${certificates.title}`} data-label-es={`Ver certificado completo: ${certificates.title}`} data-label-en={`View full certificate: ${certificates.titleEn ?? certificates.title}`} data-certificate-index={index}>
+            <div class="certificate-image-frame">
               <img
                 src={certificates.image}
                 alt={certificates.title}
-                class="w-full h-full object-cover rounded-2xl shadow-[rgba(6,_24,_44,_0.4)_0px_0px_0px_2px,_rgba(6,_24,_44,_0.65)_0px_4px_6px_-1px,_rgba(255,_255,_255,_0.08)_0px_1px_0px_inset]"
+                data-alt-es={certificates.title}
+                data-alt-en={certificates.titleEn ?? certificates.title}
+                loading="lazy"
+                decoding="async"
+                class="certificate-image"
               />
             </div>
-            <div class="pt-3 pb-4 px-4 md:px-8 text-gray-300 flex-1">
-              <h1 class="font-semibold text-sm md:text-base line-clamp-2">
-                {certificates.title} - {certificates.date}
-              </h1>
-              <p class="pt-2 font-normal text-xs md:text-sm text-pretty line-clamp-3">
+            <div class="certificate-copy">
+              <h3 class="font-semibold text-sm md:text-base line-clamp-2 text-gray-100">
+                <span data-copy-es={certificates.title} data-copy-en={certificates.titleEn ?? certificates.title}>{certificates.title}</span> - {certificates.date}
+              </h3>
+              <p class="pt-2 font-normal text-xs md:text-sm text-pretty line-clamp-3 text-gray-300" data-copy-es={certificates.description} data-copy-en={certificates.descriptionEn}>
                 {certificates.description}
               </p>
               <div class="flex flex-wrap gap-2 mt-2">
                 {certificates.icons.map((icon) => (
-                  <div class="inline-flex bg-gradient-to-br from-neutral-200 to-neutral-400 px-2 rounded-full">
+                  <div class="inline-flex items-center rounded-full border border-white/15 bg-[#111722] px-2 py-1">
                     <img
                       src={icon.src}
                       alt=""
@@ -46,7 +49,7 @@ import SectionContainer from "./SectionContainer.astro";
                 ))}
               </div>
             </div>
-          </article>
+          </PortfolioCard>
         ))
       }
     </div>
@@ -56,6 +59,7 @@ import SectionContainer from "./SectionContainer.astro";
         id="left-button"
         class="w-12 h-12 rounded-full bg-gray-800/80 backdrop-blur-sm border border-gray-600 text-gray-300 0 transition-all duration-200 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
         aria-label="Certificado anterior"
+        data-i18n-aria="cert-prev"
       >
         <LeftArrow />
       </button>
@@ -63,6 +67,7 @@ import SectionContainer from "./SectionContainer.astro";
         id="right-button"
         class="w-12 h-12 rounded-full bg-gray-800/80 backdrop-blur-sm border border-gray-600 text-gray-300 transition-all duration-200 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
         aria-label="Siguiente certificado"
+        data-i18n-aria="cert-next"
       >
         <RightArrow />
       </button>
@@ -70,8 +75,19 @@ import SectionContainer from "./SectionContainer.astro";
   </div>
 </SectionContainer>
 
+<Modal id="certificate-modal" maxWidth="max-w-5xl" />
+
 <style>
-  /* Ocultar scrollbar */
+  .certificate-image-frame { display: flex; height: 54%; min-height: 150px; justify-content: center; overflow: hidden; margin: 14px 14px 0; border-radius: 14px; background: #080b10; }
+  .certificate-image { width: 100%; height: 100%; object-fit: contain; }
+  .certificate-copy { display: flex; flex: 1; flex-direction: column; padding: 14px 18px 18px; }
+  .certificate-copy h3 { margin: 0; line-height: 1.45; }
+  .certificate-copy p { margin: 9px 0 0; line-height: 1.55; }
+  .certificate-copy > div { margin-top: auto; padding-top: 12px; }
+  :global(body.certificates-motion-ready) .carousel-item { opacity: 0; transform: translateY(16px) scale(.985); filter: blur(10px); clip-path: inset(6% 5% round 20px); transition: opacity 420ms ease, transform 460ms cubic-bezier(.2,.8,.2,1), filter 460ms ease, clip-path 460ms ease; }
+  :global(body.certificates-motion-ready) .carousel-item::after { position: absolute; z-index: 2; inset: 0; border-radius: inherit; background: #05070b; content: ""; opacity: .8; pointer-events: none; transition: opacity 420ms ease; }
+  :global(body.certificates-motion-ready) .carousel-item[data-revealed="true"] { opacity: 1; transform: none; filter: none; clip-path: inset(0 round 20px); }
+  :global(body.certificates-motion-ready) .carousel-item[data-revealed="true"]::after { opacity: 0; }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -79,14 +95,69 @@ import SectionContainer from "./SectionContainer.astro";
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  @media (prefers-reduced-motion: reduce) { :global(body.certificates-motion-ready) .carousel-item { opacity: 1; transform: none; filter: none; clip-path: none; } :global(body.certificates-motion-ready) .carousel-item::after { opacity: 0; } }
 </style>
 
-<script>
+<script define:vars={{ certificateRecords: certificateData.map(({ title, titleEn, image, description, descriptionEn }) => ({ title, titleEn, image, description, descriptionEn })) }}>
   document.addEventListener("DOMContentLoaded", () => {
     const carouselContainer = document.getElementById("carousel-container");
     const rightButton = document.getElementById("right-button");
     const leftButton = document.getElementById("left-button");
     const scrollAmount = 350;
+    const certificates = [...document.querySelectorAll("[data-certificate-index]")];
+    const modal = document.getElementById("certificate-modal");
+    const modalBody = document.getElementById("certificate-modal-body");
+    const closeButton = document.getElementById("close-certificate-modal");
+    let activeTrigger = null;
+    const language = () => document.documentElement.lang === "en" ? "en" : "es";
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function updateCardLabels(locale = language()) {
+      certificates.forEach((card) => card.setAttribute("aria-label", card.dataset[locale === "en" ? "labelEn" : "labelEs"]));
+    }
+
+    function openCertificate(index, trigger) {
+      const item = certificateRecords[index];
+      const isEnglish = language() === "en";
+      const title = isEnglish ? item.titleEn || item.title : item.title;
+      const description = isEnglish ? item.descriptionEn : item.description;
+      activeTrigger = trigger;
+      modal.setAttribute("aria-label", isEnglish ? "Full certificate" : "Certificado completo");
+      modal.querySelector(".modal-header-path").textContent = `ronal@portfolio:~/certificates/${String(index + 1).padStart(2, "0")}`;
+      modal.removeAttribute("data-closing");
+      modalBody.innerHTML = `<figure class="certificate-detail"><img src="${item.image}" alt="${title}" decoding="async"><figcaption><h2>${title}</h2><p>${description}</p></figcaption></figure>`;
+      modal.showModal();
+      closeButton?.focus();
+    }
+    function restoreAfterClose() {
+      activeTrigger?.focus();
+      activeTrigger = null;
+    }
+    function closeCertificate() {
+      if (!modal.open) return;
+      if (reduceMotion) { modal.close(); return; }
+      modal.setAttribute("data-closing", "");
+      window.setTimeout(() => { if (modal.open) modal.close(); }, 270);
+    }
+    certificates.forEach((card) => {
+      const open = () => openCertificate(Number(card.dataset.certificateIndex), card);
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+      });
+    });
+    closeButton?.addEventListener("click", closeCertificate);
+    modal?.addEventListener("click", (event) => { if (event.target === modal) closeCertificate(); });
+    modal?.addEventListener("cancel", (event) => { event.preventDefault(); closeCertificate(); });
+    modal?.addEventListener("close", restoreAfterClose);
+    document.addEventListener("portfolio:languagechange", (event) => updateCardLabels(event.detail.language));
+    updateCardLabels();
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { entry.target.dataset.revealed = String(entry.isIntersecting); });
+      }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+      document.body.classList.add("certificates-motion-ready");
+      certificates.forEach((card) => revealObserver.observe(card));
+    }
 
     // Función para navegar el carousel
     function scrollCarousel(direction) {

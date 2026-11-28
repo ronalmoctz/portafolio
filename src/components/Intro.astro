@@ -4,26 +4,90 @@ import SectionContainer from "./SectionContainer.astro";
 ---
 
 <SectionContainer>
-  <section class="intro-canvas-container" id="textContainer"></section>
-  <div
-    style="display: flex; justify-content: center; width: 100%; margin-top: 2rem;"
-  >
-    <ButtonCV />
+  <h1 class="sr-only" data-i18n="hero-heading">Ronaldo Moctezuma — desarrollador web</h1>
+  <div class="intro-stage">
+    <div class="intro-backdrop" aria-hidden="true">
+      <div class="intro-glow"></div>
+      <div class="intro-grain"></div>
+    </div>
+    <section class="intro-canvas-container" id="textContainer" aria-hidden="true">
+      <span class="intro-fallback">RONALDO<br />MOCTEZUMA</span>
+    </section>
+    <div class="intro-actions">
+      <ButtonCV />
+    </div>
   </div>
 </SectionContainer>
 
 <style>
+  .intro-stage {
+    position: relative;
+    isolation: isolate;
+    view-timeline: --intro block;
+  }
+  .intro-backdrop {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    left: 50%;
+    width: 100vw;
+    overflow: hidden;
+    transform: translateX(-50%);
+    background: #050609;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
+  }
+  .intro-glow {
+    position: absolute;
+    inset: -12%;
+    background:
+      radial-gradient(ellipse 36% 48% at 22% 55%, rgb(30 91 211 / 0.78), transparent 76%),
+      radial-gradient(ellipse 31% 42% at 72% 48%, rgb(199 35 66 / 0.7), transparent 78%),
+      radial-gradient(ellipse 26% 34% at 52% 74%, rgb(79 43 128 / 0.38), transparent 80%);
+    transform: translate3d(0, 0, 0) scale(1.05);
+    will-change: transform;
+  }
+  .intro-grain {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    opacity: 0.14;
+    mix-blend-mode: soft-light;
+  }
+  .intro-actions {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 2rem;
+  }
   .intro-canvas-container {
     position: relative;
     width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
     height: 70vh;
     margin-top: 100px;
     min-height: 320px;
-    max-width: 100vw;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  .intro-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: #f7f7f7;
+    font-family: system-ui, sans-serif;
+    font-size: clamp(2.5rem, 10vw, 7rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  .intro-canvas-container.is-ready .intro-fallback {
+    visibility: hidden;
   }
   @media (max-width: 600px) {
     .intro-canvas-container {
@@ -31,6 +95,18 @@ import SectionContainer from "./SectionContainer.astro";
       min-height: 180px;
       margin-top: 40px;
     }
+  }
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    .intro-backdrop {
+      animation: intro-background-exit 1s linear both;
+      animation-timeline: --intro;
+      animation-range: exit 18% exit 82%;
+    }
+    @keyframes intro-background-exit { to { opacity: 0; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .intro-backdrop { animation: none !important; opacity: 1; }
+    .intro-glow { will-change: auto; transform: none !important; }
   }
   #textContainer canvas {
     position: absolute;
@@ -40,13 +116,24 @@ import SectionContainer from "./SectionContainer.astro";
     height: 100% !important;
     display: block;
     background: transparent !important;
+    z-index: 0;
+  }
+  .intro-fallback {
+    z-index: 1;
+    text-shadow: 0 2px 35px rgb(0 0 0 / 0.55);
   }
 </style>
-<script src="https://unpkg.com/three@0.155.0/build/three.min.js"></script>
-<script is:inline>
-  document.addEventListener("DOMContentLoaded", () => {
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    let THREE;
+    try {
+      THREE = await import("three");
+    } catch {
+      return;
+    }
+
     const textContainer = document.getElementById("textContainer");
-    if (!textContainer || !window.THREE) return;
+    if (!textContainer) return;
 
     // Detectar si es mobile por ancho de pantalla (estándar 425px)
     const isMobile = () => window.innerWidth <= 428;
@@ -77,8 +164,7 @@ import SectionContainer from "./SectionContainer.astro";
       float strength = smoothstep(0.3, 0.0, dist);
       vec2 uvOffset = strength * -mouseDirection * 0.3;
       vec2 uv = vUv - uvOffset;
-      vec4 color = texture2D(u_texture, uv);
-      gl_FragColor = color;
+      gl_FragColor = texture2D(u_texture, uv);
     }
     `;
     function createTextTexture(
@@ -140,36 +226,36 @@ import SectionContainer from "./SectionContainer.astro";
         ctx.fillStyle = "#fff";
         ctx.fillText(line, canvasWidth / 2, y);
       });
-      return new window.THREE.CanvasTexture(canvas);
+      return new THREE.CanvasTexture(canvas);
     }
     function initializeScene(texture) {
-      scene = new window.THREE.Scene();
-      const aspectRatio =
-        textContainer.offsetWidth / textContainer.offsetHeight;
-      camera = new window.THREE.OrthographicCamera(
+      scene = new THREE.Scene();
+      camera = new THREE.OrthographicCamera(
         -1,
         1,
-        1 / aspectRatio,
-        -1 / aspectRatio,
+        1,
+        -1,
         0.1,
         1000
       );
       camera.position.z = 1;
       const shaderUniforms = {
-        u_mouse: { value: new window.THREE.Vector2() },
-        u_prevMouse: { value: new window.THREE.Vector2() },
+        u_mouse: { value: new THREE.Vector2() },
+        u_prevMouse: { value: new THREE.Vector2() },
         u_texture: { value: texture },
       };
-      planeMesh = new window.THREE.Mesh(
-        new window.THREE.PlaneGeometry(2, 2),
-        new window.THREE.ShaderMaterial({
+      planeMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(2, 2),
+        new THREE.ShaderMaterial({
           uniforms: shaderUniforms,
           vertexShader,
           fragmentShader,
+          transparent: true,
+          depthWrite: false,
         })
       );
       scene.add(planeMesh);
-      renderer = new window.THREE.WebGLRenderer({
+      renderer = new THREE.WebGLRenderer({
         antialias: !isMobile(), // Desactivar antialiasing en mobile para rendimiento
         alpha: true,
         powerPreference: isMobile() ? "low-power" : "high-performance",
@@ -177,7 +263,7 @@ import SectionContainer from "./SectionContainer.astro";
       renderer.setSize(textContainer.offsetWidth, textContainer.offsetHeight);
       // Limitar pixelRatio en mobile para mejor rendimiento
       renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, isMobile() ? 2 : 3)
+        Math.min(window.devicePixelRatio, isMobile() ? 1.5 : 2)
       );
       textContainer.appendChild(renderer.domElement);
     }
@@ -200,10 +286,18 @@ import SectionContainer from "./SectionContainer.astro";
         "700"
       )
     );
+    textContainer.classList.add("is-ready");
     function animateScene() {
-      requestAnimationFrame(animateScene);
+      if (document.hidden || !isHeroVisible) {
+        animationFrameId = null;
+        return;
+      }
+
       mousePosition.x += (targetMousePosition.x - mousePosition.x) * easeFactor;
       mousePosition.y += (targetMousePosition.y - mousePosition.y) * easeFactor;
+      if (introGlow) {
+        introGlow.style.transform = `translate3d(${(mousePosition.x - 0.5) * 28}px, ${(mousePosition.y - 0.5) * 18}px, 0) scale(1.05)`;
+      }
       planeMesh.material.uniforms.u_mouse.value.set(
         mousePosition.x,
         1.0 - mousePosition.y
@@ -213,8 +307,62 @@ import SectionContainer from "./SectionContainer.astro";
         1.0 - prevPosition.y
       );
       renderer.render(scene, camera);
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(animateScene);
+      }
     }
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const introGlow = document.querySelector<HTMLElement>(".intro-glow");
+    const introGrain = document.querySelector<HTMLElement>(".intro-grain");
+    if (introGrain) {
+      const grainCanvas = document.createElement("canvas");
+      grainCanvas.width = grainCanvas.height = 128;
+      const grainContext = grainCanvas.getContext("2d");
+      if (grainContext) {
+        const pixels = grainContext.createImageData(128, 128);
+        for (let i = 0; i < pixels.data.length; i += 4) {
+          const value = Math.random() * 255;
+          pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = value;
+          pixels.data[i + 3] = 255;
+        }
+        grainContext.putImageData(pixels, 0, 0);
+        introGrain.style.backgroundImage = `url(${grainCanvas.toDataURL()})`;
+      }
+    }
+    let isHeroVisible = true;
+    let animationFrameId = null;
     animateScene();
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      } else if (
+        isHeroVisible &&
+        !prefersReducedMotion &&
+        animationFrameId === null
+      ) {
+        animateScene();
+      }
+    });
+
+    const heroVisibilityObserver = new IntersectionObserver(([entry]) => {
+      isHeroVisible = entry.isIntersecting;
+      if (!isHeroVisible) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      } else if (
+        !document.hidden &&
+        !prefersReducedMotion &&
+        animationFrameId === null
+      ) {
+        animateScene();
+      }
+    });
+    heroVisibilityObserver.observe(textContainer);
 
     // Event listeners para mouse (desktop)
     textContainer.addEventListener("mousemove", handleMouseMove);
@@ -293,18 +441,12 @@ import SectionContainer from "./SectionContainer.astro";
     );
 
     function onWindowResize() {
-      const aspectRatio =
-        textContainer.offsetWidth / textContainer.offsetHeight;
-      camera.left = -1;
-      camera.right = 1;
-      camera.top = 1 / aspectRatio;
-      camera.bottom = -1 / aspectRatio;
-      camera.updateProjectionMatrix();
       renderer.setSize(textContainer.offsetWidth, textContainer.offsetHeight);
       renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, isMobile() ? 2 : 3)
+        Math.min(window.devicePixelRatio, isMobile() ? 1.5 : 2)
       );
       reloadTexture();
+      if (prefersReducedMotion) renderer.render(scene, camera);
     }
   });
 </script>

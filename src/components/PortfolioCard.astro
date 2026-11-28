@@ -1,0 +1,65 @@
+---
+const { class: className, ...attributes } = Astro.props;
+---
+
+<article class:list={["portfolio-card", className]} {...attributes}>
+  <slot />
+</article>
+
+<style is:global>
+  .portfolio-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgb(148 163 184 / .17);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgb(24 29 40 / .96), rgb(9 12 18 / .98));
+    box-shadow: 0 16px 38px rgb(0 0 0 / .22);
+    transition: border-color 240ms ease, box-shadow 300ms ease, transform 300ms cubic-bezier(.2,.8,.2,1);
+  }
+
+  .portfolio-card::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(54 148 255 / .16), transparent 72%), radial-gradient(230px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(255 63 93 / .1), transparent 80%), repeating-linear-gradient(0deg, transparent 0 4px, rgb(112 185 255 / .07) 4px 5px), repeating-linear-gradient(90deg, transparent 0 4px, rgb(255 82 104 / .06) 4px 5px);
+    background-size: auto, auto, 5px 5px, 5px 5px;
+    -webkit-mask-image: radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), #000 5%, transparent 100%);
+    mask-image: radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), #000 5%, transparent 100%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms ease;
+  }
+
+  .portfolio-card > * { position: relative; z-index: 1; }
+  .portfolio-card:focus-visible { outline: 2px solid #79c9ff; outline-offset: 3px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio-card:hover,
+    .portfolio-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgb(104 183 255 / .5);
+      box-shadow: 0 18px 50px rgb(0 0 0 / .38), 0 0 28px rgb(35 125 235 / .12);
+    }
+
+    .portfolio-card:hover::before,
+    .portfolio-card:focus-visible::before { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-card { transition: border-color 180ms ease, box-shadow 180ms ease; }
+    .portfolio-card:hover,
+    .portfolio-card:focus-visible { transform: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll(".portfolio-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+      card.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+    }, { passive: true });
+  });
+</script>

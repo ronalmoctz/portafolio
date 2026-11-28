@@ -1,46 +1,96 @@
 ---
+import LanguageHiragana from "src/icons/Language-hiragana.astro";
+
 const navItems = [
-  {
-    title: "Inicio",
-    label: "un poco de mi",
-    url: "/#inicio",
-  },
-  {
-    title: "Proyectos",
-    label: "proyectos",
-    url: "/#proyectos",
-  },
-  {
-    title: "Sobre mí",
-    label: "sobre-mi",
-    url: "/#sobre-mi",
-  },
-  {
-    title: "Certificados",
-    label: "certificados",
-    url: "/#certificados",
-  },
+  { id: "home", title: "Inicio", english: "Home", url: "/#inicio" },
+  { id: "projects", title: "Proyectos", english: "Projects", url: "/#proyectos" },
+  { id: "about", title: "Sobre mí", english: "About", url: "/#sobre-mi" },
+  { id: "certificates", title: "Certificados", english: "Certificates", url: "/#certificados" },
 ];
 ---
 
-<header
-  class="fixed top-0 z-10 flex flex-col items-center justify-center w-full mx-auto mt-2 md:mt-6"
->
-  <nav
-    class="flex flex-row items-center justify-center gap-2 px-4 py-1 bg-gray-800/80 backdrop-blur-md rounded-full md:gap-4"
-  >
-    {
-      navItems.map((link) => (
-        <a
-          class="relative block px-2 py-1 text-xs transition hover:text-red-500 dark:hover:text-red-500 md:px-4 md:py-2 md:text-base"
-          aria-label={link.label}
-          href={link.url}
-        >
-          {link.title}
-        </a>
-      ))
-    }
+<header class="fixed top-0 z-20 flex w-full justify-center px-3 pt-3 md:pt-6">
+  <nav aria-label="Navegación principal" data-i18n-aria="main-nav" class="nav-shell flex max-w-full items-center gap-0 rounded-full border border-white/10 bg-neutral-950/85 p-1 text-white shadow-[0_12px_36px_-20px_rgba(0,0,0,.9)] backdrop-blur-md md:gap-2">
+    {navItems.map((link) => (
+      <a class="nav-link whitespace-nowrap rounded-full px-1.5 py-2 text-[10px] transition-colors hover:bg-white/8 hover:text-red-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:px-3 sm:text-sm" data-i18n={`nav-${link.id}`} data-es={link.title} data-en={link.english} href={link.url}>
+        {link.title}
+      </a>
+    ))}
+    <button class="language-toggle ml-1 grid size-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-sky-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300" type="button" data-active-language="es" aria-label="Cambiar idioma a English" title="Cambiar idioma a English" data-tooltip="Cambiar idioma a English">
+      <LanguageHiragana class="pointer-events-none size-4" />
+    </button>
   </nav>
 </header>
 
+<script>
+  const languageToggle = document.querySelector<HTMLButtonElement>(".language-toggle");
+  const translations = {
+    es: {
+      "nav-home": "Inicio", "nav-projects": "Proyectos", "nav-about": "Sobre mí", "nav-certificates": "Certificados",
+      "language-label": "Idioma", "projects-title": "Proyectos", "about-title": "Mi Recorrido", "certificates-title": "Certificados", "hero-heading": "Ronaldo Moctezuma — desarrollador web",
+      "cv-open": "Ver CV", "cv-close": "Cerrar", "cv-title": "Currículum de Ronaldo Moctezuma", "cv-download": "Descargar PDF",
+      "projects-command": "cargando proyectos", "details": "Ver detalles", "project-link": "Ver proyecto", "all": "Todos", "filter-projects": "Filtrar proyectos",
+      "backend": "Backend", "frontend": "Frontend", "figma": "Figma", "redes": "Redes", "tech-used": "Tecnologías utilizadas:", "full-project": "Ver proyecto completo",
+      "cert-prev": "Certificado anterior", "cert-next": "Siguiente certificado", "main-nav": "Navegación principal", "project-modal-title": "Detalles del proyecto"
+    },
+    en: {
+      "nav-home": "Home", "nav-projects": "Projects", "nav-about": "About", "nav-certificates": "Certificates",
+      "language-label": "Language", "projects-title": "Selected work", "about-title": "My journey", "certificates-title": "Certificates", "hero-heading": "Ronaldo Moctezuma — web developer",
+      "cv-open": "View resume", "cv-close": "Close", "cv-title": "Ronaldo Moctezuma resume", "cv-download": "Download PDF",
+      "projects-command": "loading projects", "details": "View details", "project-link": "View project", "all": "All", "filter-projects": "Filter projects",
+      "backend": "Backend", "frontend": "Frontend", "figma": "Figma", "redes": "Networking", "tech-used": "Built with:", "full-project": "Open full project",
+      "cert-prev": "Previous certificate", "cert-next": "Next certificate", "main-nav": "Main navigation", "project-modal-title": "Project details"
+    }
+  };
 
+  let storedLanguage = null;
+  try { storedLanguage = window.localStorage.getItem("portfolio-language"); } catch { /* Storage may be disabled */ }
+  const initialLanguage = storedLanguage === "en" ? "en" : "es";
+
+  function setLanguage(language: "es" | "en") {
+    document.documentElement.lang = language;
+    const nextLanguageLabel = language === "en" ? "Switch language to Español" : "Cambiar idioma a English";
+    languageToggle?.setAttribute("data-active-language", language);
+    languageToggle?.setAttribute("aria-label", nextLanguageLabel);
+    languageToggle?.setAttribute("title", nextLanguageLabel);
+    languageToggle?.setAttribute("data-tooltip", nextLanguageLabel);
+    document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n as keyof typeof translations.es;
+      const value = translations[language][key];
+      if (value) element.textContent = value;
+    });
+    document.querySelectorAll<HTMLElement>("[data-copy-es][data-copy-en]").forEach((element) => {
+      element.textContent = language === "en" ? element.dataset.copyEn : element.dataset.copyEs;
+    });
+    document.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach((element) => {
+      const key = element.dataset.i18nAria as keyof typeof translations.es;
+      const value = translations[language][key];
+      if (value) element.setAttribute("aria-label", value);
+    });
+    document.querySelectorAll<HTMLElement>("[data-i18n-title]").forEach((element) => {
+      const key = element.dataset.i18nTitle as keyof typeof translations.es;
+      const value = translations[language][key];
+      if (value) element.setAttribute("title", value);
+    });
+    document.querySelectorAll<HTMLElement>("[data-alt-es][data-alt-en]").forEach((element) => {
+      element.setAttribute("alt", language === "en" ? element.dataset.altEn : element.dataset.altEs);
+    });
+    document.dispatchEvent(new CustomEvent("portfolio:languagechange", { detail: { language } }));
+    document.title = language === "en" ? "Ronaldo Moctezuma | Portfolio" : "Ronaldo Moctezuma | Portafolio";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", language === "en"
+      ? "Portfolio of Ronaldo Moctezuma: web development, backend, networking and interface design projects."
+      : "Portafolio de Ronaldo Moctezuma: proyectos de desarrollo web, backend, redes y diseño de interfaces.");
+    try { window.localStorage.setItem("portfolio-language", language); } catch { /* Keep the current page language */ }
+  }
+
+  languageToggle?.addEventListener("click", () => setLanguage(document.documentElement.lang === "en" ? "es" : "en"));
+  setLanguage(initialLanguage);
+</script>
+
+<style>
+  .language-toggle { position: relative; }
+  .language-toggle::after { position: absolute; z-index: 30; top: calc(100% + 10px); left: 50%; width: max-content; max-width: 15rem; transform: translate(-50%, -4px); border: 1px solid rgb(255 255 255 / .12); border-radius: 8px; background: #11151b; padding: 7px 10px; color: #f3f6fa; content: attr(data-tooltip); font-size: 11px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 160ms ease, transform 160ms ease; }
+  .language-toggle:is(:hover, :focus-visible)::after { transform: translate(-50%, 0); opacity: 1; }
+  .language-toggle[data-active-language="en"] { border-color: rgb(255 116 137 / .4); background: rgb(255 116 137 / .1); color: #ff91a2; }
+  @media (prefers-reduced-motion: reduce) { .language-toggle::after { transition: none; } }
+</style>

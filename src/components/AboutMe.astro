@@ -1,0 +1,16 @@
+---
+import { journey } from "src/constants/journey";
+import JourneyTimeline from "./JourneyTimeline.astro";
+import SectionHeading from "./SectionHeading.astro";
+---
+
+<section class="about-journey" aria-labelledby="about-title">
+  <SectionHeading number="02" id="about-title" kicker="RECORRIDO PROFESIONAL" kickerEn="CAREER JOURNEY" title="Construir, colaborar, avanzar." titleEn="Build, collaborate, move forward." subtitle="Cada etapa sumó una nueva forma de resolver problemas junto a otras personas." subtitleEn="Each milestone added a new way to solve problems with other people." />
+  <p class="about-hint" data-copy-es="Desliza el recorrido y selecciona un nodo para ver cada etapa" data-copy-en="Scroll the timeline and select a node to explore each milestone">Desliza el recorrido y selecciona un nodo para ver cada etapa</p>
+  <JourneyTimeline items={journey} />
+</section>
+
+<style>
+  .about-journey { position: relative; width: 100%; padding: clamp(3.5rem, 8vw, 7rem) 0 1rem; }
+  .about-hint { margin: 1.5rem 0 -1rem; color: #758597; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; }
+</style>

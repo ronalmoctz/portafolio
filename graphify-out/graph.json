@@ -1,0 +1,3754 @@
+{
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "nodes": [
+    {
+      "id": "astro_config",
+      "label": "astro.config.mjs",
+      "file_type": "code",
+      "source_file": "astro.config.mjs",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "package",
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_type",
+      "label": "type",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_dev",
+      "label": "dev",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_preview",
+      "label": "preview",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_astro",
+      "label": "astro",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies",
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_astrojs_react",
+      "label": "@astrojs/react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_astrojs_react",
+      "label": "@astrojs/react",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_astrojs_tailwind",
+      "label": "@astrojs/tailwind",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_astrojs_tailwind",
+      "label": "@astrojs/tailwind",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_fontsource_variable_source_serif_4",
+      "label": "@fontsource-variable/source-serif-4",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_fontsource_variable_source_serif_4",
+      "label": "@fontsource-variable/source-serif-4",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_types_react",
+      "label": "@types/react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_types_react",
+      "label": "@types/react",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_types_react_dom",
+      "label": "@types/react-dom",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_types_react_dom",
+      "label": "@types/react-dom",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_astro",
+      "label": "astro",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_astro",
+      "label": "astro",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_gsap",
+      "label": "gsap",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_gsap",
+      "label": "gsap",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_react",
+      "label": "react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_react",
+      "label": "react",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_react_compiler_runtime",
+      "label": "react-compiler-runtime",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_react_compiler_runtime",
+      "label": "react-compiler-runtime",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_react_dom",
+      "label": "react-dom",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_react_dom",
+      "label": "react-dom",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_tailwindcss",
+      "label": "tailwindcss",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_tailwindcss",
+      "label": "tailwindcss",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_three",
+      "label": "three",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_three",
+      "label": "three",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_devdependencies",
+      "label": "devDependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_devdependencies_types_three",
+      "label": "@types/three",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_types_three",
+      "label": "@types/three",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_aboutme",
+      "label": "AboutMe.astro",
+      "file_type": "code",
+      "source_file": "src/components/AboutMe.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_buttoncv",
+      "label": "ButtonCV.astro",
+      "file_type": "code",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_buttoncv_cvdialog",
+      "label": "cvDialog",
+      "file_type": "code",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_buttoncv_cvframe",
+      "label": "cvFrame",
+      "file_type": "code",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_buttoncv_opencvbutton",
+      "label": "openCvButton",
+      "file_type": "code",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_buttoncv_closecvbutton",
+      "label": "closeCvButton",
+      "file_type": "code",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_buttoncv_closecvdialog",
+      "label": "closeCvDialog()",
+      "file_type": "code",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L40",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "cv_ronaldo_moctezuma_pdf",
+      "label": "/CV/CV_RONALDO_MOCTEZUMA.pdf",
+      "file_type": "code",
+      "source_file": "CV_RONALDO_MOCTEZUMA.pdf",
+      "confidence": "EXTRACTED",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_certificatescarrousel",
+      "label": "CertificatesCarrousel.astro",
+      "file_type": "code",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_certificatescarrousel_updatecardlabels",
+      "label": "updateCardLabels()",
+      "file_type": "code",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L114",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_certificatescarrousel_opencertificate",
+      "label": "openCertificate()",
+      "file_type": "code",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L118",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_certificatescarrousel_restoreafterclose",
+      "label": "restoreAfterClose()",
+      "file_type": "code",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L131",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_certificatescarrousel_closecertificate",
+      "label": "closeCertificate()",
+      "file_type": "code",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L135",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_certificatescarrousel_scrollcarousel",
+      "label": "scrollCarousel()",
+      "file_type": "code",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L163",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_certificatescarrousel_updatebuttonstate",
+      "label": "updateButtonState()",
+      "file_type": "code",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L171",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_contactlinks",
+      "label": "ContactLinks.astro",
+      "file_type": "code",
+      "source_file": "src/components/ContactLinks.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_contactlinks_links",
+      "label": "LINKS",
+      "file_type": "code",
+      "source_file": "src/components/ContactLinks.astro",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_footer",
+      "label": "Footer.astro",
+      "file_type": "code",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_header",
+      "label": "Header.astro",
+      "file_type": "code",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_header_navitems",
+      "label": "navItems",
+      "file_type": "code",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_header_languagebuttons",
+      "label": "languageButtons",
+      "file_type": "code",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_header_translations",
+      "label": "translations",
+      "file_type": "code",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_header_setlanguage",
+      "label": "setLanguage()",
+      "file_type": "code",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L52",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro",
+      "label": "Intro.astro",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_createtexttexture",
+      "label": "createTextTexture()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L170",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_initializescene",
+      "label": "initializeScene()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L231",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_reloadtexture",
+      "label": "reloadTexture()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L270",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_animatescene",
+      "label": "animateScene()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L290",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_handlemousemove",
+      "label": "handleMouseMove()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L383",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_handlemouseenter",
+      "label": "handleMouseEnter()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L390",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_handlemouseleave",
+      "label": "handleMouseLeave()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L398",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_handletouchstart",
+      "label": "handleTouchStart()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L404",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_handletouchmove",
+      "label": "handleTouchMove()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L416",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_handletouchend",
+      "label": "handleTouchEnd()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L427",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_intro_onwindowresize",
+      "label": "onWindowResize()",
+      "file_type": "code",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L443",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "three",
+      "label": "three",
+      "file_type": "code",
+      "source_file": "three",
+      "confidence": "EXTRACTED",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_journeytimeline",
+      "label": "JourneyTimeline.astro",
+      "file_type": "code",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_journeytimeline_branches",
+      "label": "branches",
+      "file_type": "code",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_journeytimeline_buttons",
+      "label": "buttons",
+      "file_type": "code",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L85",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_journeytimeline_modal",
+      "label": "modal",
+      "file_type": "code",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L86",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_journeytimeline_modalbody",
+      "label": "modalBody",
+      "file_type": "code",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L87",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_journeytimeline_closebutton",
+      "label": "closeButton",
+      "file_type": "code",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L88",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_journeytimeline_openjourney",
+      "label": "openJourney()",
+      "file_type": "code",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L92",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_journeytimeline_closejourney",
+      "label": "closeJourney()",
+      "file_type": "code",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L127",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_modal",
+      "label": "Modal.astro",
+      "file_type": "code",
+      "source_file": "src/components/Modal.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_portfoliocard",
+      "label": "PortfolioCard.astro",
+      "file_type": "code",
+      "source_file": "src/components/PortfolioCard.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_preloader",
+      "label": "Preloader.astro",
+      "file_type": "code",
+      "source_file": "src/components/Preloader.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_projectscarrousel",
+      "label": "ProjectsCarrousel.astro",
+      "file_type": "code",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_projectscarrousel_url",
+      "label": "url",
+      "file_type": "code",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_projectscarrousel_categories",
+      "label": "categories",
+      "file_type": "code",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_projectscarrousel_updatelocalizedcards",
+      "label": "updateLocalizedCards()",
+      "file_type": "code",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L124",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_projectscarrousel_applyfilter",
+      "label": "applyFilter()",
+      "file_type": "code",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L153",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_projectscarrousel_openproject",
+      "label": "openProject()",
+      "file_type": "code",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L188",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_projectscarrousel_closemodal",
+      "label": "closeModal()",
+      "file_type": "code",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L206",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_scrollbrand",
+      "label": "ScrollBrand.astro",
+      "file_type": "code",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_scrollbrand_addanimation",
+      "label": "addAnimation()",
+      "file_type": "code",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L103",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_sectioncontainer",
+      "label": "SectionContainer.astro",
+      "file_type": "code",
+      "source_file": "src/components/SectionContainer.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_sectionheading",
+      "label": "SectionHeading.astro",
+      "file_type": "code",
+      "source_file": "src/components/SectionHeading.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_sociallink",
+      "label": "SocialLink.astro",
+      "file_type": "code",
+      "source_file": "src/components/SocialLink.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_themetoggle",
+      "label": "ThemeToggle.astro",
+      "file_type": "code",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_themetoggle_themes",
+      "label": "THEMES",
+      "file_type": "code",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_themetoggle_matchmedia",
+      "label": "matchMedia",
+      "file_type": "code",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L64",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_themetoggle_themesmenu",
+      "label": "themesMenu",
+      "file_type": "code",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L65",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_themetoggle_getthemepreference",
+      "label": "getThemePreference()",
+      "file_type": "code",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L67",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_themetoggle_updateicon",
+      "label": "updateIcon()",
+      "file_type": "code",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L77",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_themetoggle_updatetheme",
+      "label": "updateTheme()",
+      "file_type": "code",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L83",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_constants_certificates",
+      "label": "certificates.ts",
+      "file_type": "code",
+      "source_file": "src/constants/certificates.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_constants_certificates_certificatedata",
+      "label": "certificateData",
+      "file_type": "code",
+      "source_file": "src/constants/certificates.ts",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_constants_journey",
+      "label": "journey.ts",
+      "file_type": "code",
+      "source_file": "src/constants/journey.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_constants_journey_journey",
+      "label": "journey",
+      "file_type": "code",
+      "source_file": "src/constants/journey.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_constants_projects",
+      "label": "projects.ts",
+      "file_type": "code",
+      "source_file": "src/constants/projects.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_constants_projects_project",
+      "label": "project",
+      "file_type": "code",
+      "source_file": "src/constants/projects.ts",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_astroicon",
+      "label": "AstroIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/AstroIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_bashlicons",
+      "label": "Bashlicons.astro",
+      "file_type": "code",
+      "source_file": "src/icons/Bashlicons.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_cssiscon",
+      "label": "CSSIscon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/CSSIscon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_ciscoicon",
+      "label": "CiscoIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/CiscoIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_closeicon",
+      "label": "CloseIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/CloseIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_download",
+      "label": "Download.astro",
+      "file_type": "code",
+      "source_file": "src/icons/Download.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_expressicons",
+      "label": "ExpressIcons.astro",
+      "file_type": "code",
+      "source_file": "src/icons/ExpressIcons.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_figmaicon",
+      "label": "FigmaIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/FigmaIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_gitbashicons",
+      "label": "GitbashIcons.astro",
+      "file_type": "code",
+      "source_file": "src/icons/GitbashIcons.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_githubicon",
+      "label": "GithubIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/GithubIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_htmlicon",
+      "label": "HTMLIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/HTMLIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_javascripticon",
+      "label": "JavaScriptIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/JavaScriptIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_language_hiragana",
+      "label": "Language-hiragana.astro",
+      "file_type": "code",
+      "source_file": "src/icons/Language-hiragana.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_leftarrow",
+      "label": "LeftArrow.astro",
+      "file_type": "code",
+      "source_file": "src/icons/LeftArrow.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_linkedinicon",
+      "label": "LinkedinIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/LinkedinIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_menuicon",
+      "label": "MenuIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/MenuIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_moonicon",
+      "label": "MoonIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/MoonIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_mysqlicon",
+      "label": "MySQLIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/MySQLIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_openarrow",
+      "label": "OpenArrow.astro",
+      "file_type": "code",
+      "source_file": "src/icons/OpenArrow.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_reacticon",
+      "label": "ReactIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/ReactIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_rightarrow",
+      "label": "RightArrow.astro",
+      "file_type": "code",
+      "source_file": "src/icons/RightArrow.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_shareicon",
+      "label": "ShareIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/ShareIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_sunicon",
+      "label": "SunIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/SunIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_systemicon",
+      "label": "SystemIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/SystemIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_tailwindicon",
+      "label": "TailwindIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/TailwindIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_icons_xicon",
+      "label": "XIcon.astro",
+      "file_type": "code",
+      "source_file": "src/icons/XIcon.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_layouts_layout",
+      "label": "Layout.astro",
+      "file_type": "code",
+      "source_file": "src/layouts/Layout.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "source_serif_4",
+      "label": "@fontsource-variable/source-serif-4",
+      "file_type": "code",
+      "source_file": "@fontsource-variable/source-serif-4",
+      "confidence": "EXTRACTED",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_index",
+      "label": "index.astro",
+      "file_type": "code",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_script_heroanimation",
+      "label": "heroAnimation.js",
+      "file_type": "code",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_script_heroanimation_initheroanimation",
+      "label": "initHeroAnimation()",
+      "file_type": "code",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L3",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_script_heroanimation_initheroanimation_createtexttexture",
+      "label": "createTextTexture()",
+      "file_type": "code",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L43",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_script_heroanimation_initheroanimation_initializescene",
+      "label": "initializeScene()",
+      "file_type": "code",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L89",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_script_heroanimation_initheroanimation_reloadtexture",
+      "label": "reloadTexture()",
+      "file_type": "code",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L128",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_script_heroanimation_initheroanimation_animatescene",
+      "label": "animateScene()",
+      "file_type": "code",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L143",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_script_heroanimation_initheroanimation_handlemousemove",
+      "label": "handleMouseMove()",
+      "file_type": "code",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L166",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_script_heroanimation_initheroanimation_handlemouseenter",
+      "label": "handleMouseEnter()",
+      "file_type": "code",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L174",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_script_heroanimation_initheroanimation_handlemouseleave",
+      "label": "handleMouseLeave()",
+      "file_type": "code",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L183",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_script_heroanimation_initheroanimation_onwindowresize",
+      "label": "onWindowResize()",
+      "file_type": "code",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L189",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "tailwind_config",
+      "label": "tailwind.config.mjs",
+      "file_type": "code",
+      "source_file": "tailwind.config.mjs",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tailwindcss",
+      "label": "tailwindcss",
+      "file_type": "code",
+      "source_file": "tailwindcss",
+      "confidence": "EXTRACTED",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig",
+      "label": "tsconfig.json",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_extends",
+      "label": "extends",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_astro_tsconfigs_strict",
+      "label": "astro/tsconfigs/strict",
+      "file_type": "concept",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_include",
+      "label": "include",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_exclude",
+      "label": "exclude",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_compileroptions",
+      "label": "compilerOptions",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_compileroptions_baseurl",
+      "label": "baseUrl",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_compileroptions_paths",
+      "label": "paths",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_paths_components",
+      "label": "@components/*",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_paths_layouts",
+      "label": "@layouts/*",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_paths_assets",
+      "label": "@assets/*",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_paths_images",
+      "label": "@images/*",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_compileroptions_jsx",
+      "label": "jsx",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_compileroptions_jsximportsource",
+      "label": "jsxImportSource",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "readme",
+      "label": "README.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "readme_portafolio_personal_astro_three_js",
+      "label": "🚀 Portafolio Personal - Astro + Three.js",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "readme_características",
+      "label": "✨ Características",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "README.md",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "readme_estructura_del_proyecto",
+      "label": "📦 Estructura del Proyecto",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "README.md",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "readme_instalación_y_uso",
+      "label": "🧑‍💻 Instalación y uso",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "README.md",
+      "source_location": "L46",
+      "_origin": "ast"
+    },
+    {
+      "id": "readme_scripts_útiles",
+      "label": "🛠️ Scripts útiles",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "README.md",
+      "source_location": "L57",
+      "_origin": "ast"
+    },
+    {
+      "id": "readme_tecnologías_principales",
+      "label": "📚 Tecnologías principales",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "README.md",
+      "source_location": "L67",
+      "_origin": "ast"
+    },
+    {
+      "id": "readme_contacto",
+      "label": "💬 Contacto",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "README.md",
+      "source_location": "L75",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref",
+      "label": "ref",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "semantic"
+    },
+    {
+      "id": "src_assets_cisco_logo",
+      "label": "src_assets_cisco_logo",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "semantic"
+    },
+    {
+      "id": "src_assets_ndg_logo_p",
+      "label": "src_assets_ndg_logo_p",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "semantic"
+    }
+  ],
+  "links": [
+    {
+      "source": "astro_config",
+      "target": "ref_astro",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "astro.config.mjs",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "astro_config",
+      "target": "ref_astrojs_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "astro.config.mjs",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "astro_config",
+      "target": "ref_astrojs_tailwind",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "astro.config.mjs",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_type",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_scripts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_dev",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_build",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_preview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_astro",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_dependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_astrojs_react",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_astrojs_react",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_astrojs_tailwind",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_astrojs_tailwind",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_fontsource_variable_source_serif_4",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_fontsource_variable_source_serif_4",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_types_react",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_types_react",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_types_react_dom",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_types_react_dom",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_astro",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_astro",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_gsap",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_gsap",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_react",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_react",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_react_compiler_runtime",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_react_compiler_runtime",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_react_dom",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_react_dom",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_tailwindcss",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_tailwindcss",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_three",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_three",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_devdependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_devdependencies",
+      "target": "package_devdependencies_types_three",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_types_three",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_aboutme",
+      "target": "src_constants_journey",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/AboutMe.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_aboutme",
+      "target": "src_constants_journey_journey",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/AboutMe.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_aboutme",
+      "target": "src_components_journeytimeline",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/AboutMe.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_aboutme",
+      "target": "src_components_sectionheading",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/AboutMe.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_buttoncv",
+      "target": "src_icons_download",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_buttoncv",
+      "target": "ref",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_buttoncv",
+      "target": "src_components_buttoncv_cvdialog",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_buttoncv",
+      "target": "src_components_buttoncv_cvframe",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_buttoncv",
+      "target": "src_components_buttoncv_opencvbutton",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_buttoncv",
+      "target": "src_components_buttoncv_closecvbutton",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_buttoncv",
+      "target": "src_components_buttoncv_closecvdialog",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_buttoncv",
+      "target": "src_components_buttoncv_closecvdialog",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ButtonCV.astro",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_buttoncv",
+      "target": "cv_ronaldo_moctezuma_pdf",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ButtonCV.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_constants_certificates",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_constants_certificates_certificatedata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_icons_rightarrow",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_icons_leftarrow",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_sectioncontainer",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_portfoliocard",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_modal",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_sectionheading",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_updatecardlabels",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_opencertificate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L118",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_restoreafterclose",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_closecertificate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L135",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_scrollcarousel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L163",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_updatebuttonstate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L171",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_opencertificate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_closecertificate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L149",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_updatecardlabels",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L152",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_scrollcarousel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L199",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_certificatescarrousel",
+      "target": "src_components_certificatescarrousel_updatebuttonstate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CertificatesCarrousel.astro",
+      "source_location": "L213",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_contactlinks",
+      "target": "src_components_contactlinks_links",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ContactLinks.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_footer",
+      "target": "src_components_contactlinks",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_header",
+      "target": "src_icons_language_hiragana",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_header",
+      "target": "src_components_header_navitems",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_header",
+      "target": "src_components_header_languagebuttons",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_header",
+      "target": "src_components_header_translations",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_header",
+      "target": "src_components_header_setlanguage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_header",
+      "target": "src_components_header_setlanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Header.astro",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_buttoncv",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_sectioncontainer",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_createtexttexture",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L170",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_initializescene",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L231",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_reloadtexture",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L270",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_animatescene",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L290",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handlemousemove",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L383",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handlemouseenter",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L390",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handlemouseleave",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L398",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handletouchstart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L404",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handletouchmove",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L416",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handletouchend",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L427",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_onwindowresize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L443",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "ref_three",
+      "relation": "imports_from",
+      "context": "import",
+      "deferred": true,
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_initializescene",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L280",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_createtexttexture",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L281",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_animatescene",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L337",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handlemousemove",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L368",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handlemouseenter",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L369",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handlemouseleave",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L370",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handletouchstart",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L373",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handletouchmove",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L376",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_handletouchend",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L379",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro_reloadtexture",
+      "target": "src_components_intro_createtexttexture",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L271",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "src_components_intro_onwindowresize",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L438",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro_onwindowresize",
+      "target": "src_components_intro_reloadtexture",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "source_location": "L448",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_intro",
+      "target": "three",
+      "relation": "dynamic_import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Intro.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_journeytimeline",
+      "target": "src_components_journeytimeline_branches",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_journeytimeline",
+      "target": "src_components_modal",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_journeytimeline",
+      "target": "src_components_journeytimeline_buttons",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_journeytimeline",
+      "target": "src_components_journeytimeline_modal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_journeytimeline",
+      "target": "src_components_journeytimeline_modalbody",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_journeytimeline",
+      "target": "src_components_journeytimeline_closebutton",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_journeytimeline",
+      "target": "src_components_journeytimeline_openjourney",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_journeytimeline",
+      "target": "src_components_journeytimeline_closejourney",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L127",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_journeytimeline",
+      "target": "src_components_journeytimeline_openjourney",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_journeytimeline",
+      "target": "src_components_journeytimeline_closejourney",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/JourneyTimeline.astro",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_constants_projects",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_constants_projects_project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_modal",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_portfoliocard",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_sectionheading",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_url",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_categories",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_updatelocalizedcards",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_applyfilter",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_openproject",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L188",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_closemodal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L206",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_closemodal",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L213",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_updatelocalizedcards",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L225",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_applyfilter",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L226",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_openproject",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L212",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_projectscarrousel_closemodal",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L214",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_mysqlicon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_reacticon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_astroicon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_figmaicon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_cssiscon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_htmlicon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_tailwindicon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_bashlicons",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_gitbashicons",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_ciscoicon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_expressicons",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_icons_javascripticon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_scrollbrand",
+      "target": "src_components_scrollbrand_addanimation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ScrollBrand.astro",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle",
+      "target": "src_icons_sunicon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle",
+      "target": "src_icons_moonicon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle",
+      "target": "src_icons_systemicon",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle",
+      "target": "src_components_themetoggle_themes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle",
+      "target": "src_components_themetoggle_matchmedia",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle",
+      "target": "src_components_themetoggle_themesmenu",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle",
+      "target": "src_components_themetoggle_getthemepreference",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle",
+      "target": "src_components_themetoggle_updateicon",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle",
+      "target": "src_components_themetoggle_updatetheme",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle_getthemepreference",
+      "target": "src_components_themetoggle_matchmedia",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle_updatetheme",
+      "target": "src_components_themetoggle_getthemepreference",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle_updatetheme",
+      "target": "src_components_themetoggle_updateicon",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_themetoggle",
+      "target": "src_components_themetoggle_updatetheme",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ThemeToggle.astro",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_constants_certificates",
+      "target": "src_assets_cisco_logo",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/constants/certificates.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_constants_certificates",
+      "target": "src_assets_ndg_logo_p",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/constants/certificates.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_constants_certificates",
+      "target": "src_constants_certificates_certificatedata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/constants/certificates.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_constants_journey",
+      "target": "src_constants_journey_journey",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/constants/journey.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_constants_projects",
+      "target": "src_constants_projects_project",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/constants/projects.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_layout",
+      "target": "ref_fontsource_variable_source_serif_4",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/Layout.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_layout",
+      "target": "src_components_preloader",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/Layout.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_layout",
+      "target": "src_components_header",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/Layout.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_layout",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/Layout.astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_layout",
+      "target": "source_serif_4",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/Layout.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_components_sectioncontainer",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_components_intro",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_layouts_layout",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_components_scrollbrand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_components_projectscarrousel",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_components_aboutme",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_components_certificatescarrousel",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation",
+      "target": "ref_three",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation",
+      "target": "src_script_heroanimation_initheroanimation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_createtexttexture",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_initializescene",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_reloadtexture",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_animatescene",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_handlemousemove",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L166",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_handlemouseenter",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L174",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_handlemouseleave",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L183",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_onwindowresize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L189",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_initializescene",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L139",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_createtexttexture",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_animatescene",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_handlemousemove",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L162",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_handlemouseenter",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L163",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_handlemouseleave",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L164",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation",
+      "target": "src_script_heroanimation_initheroanimation_onwindowresize",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L188",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation_reloadtexture",
+      "target": "src_script_heroanimation_initheroanimation_createtexttexture",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_script_heroanimation_initheroanimation_onwindowresize",
+      "target": "src_script_heroanimation_initheroanimation_reloadtexture",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/script/heroAnimation.js",
+      "source_location": "L198",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tailwind_config",
+      "target": "tailwindcss",
+      "relation": "dynamic_import",
+      "confidence": "EXTRACTED",
+      "source_file": "tailwind.config.mjs",
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig",
+      "target": "tsconfig_extends",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig",
+      "target": "ref_astro_tsconfigs_strict",
+      "relation": "extends",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig",
+      "target": "tsconfig_include",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig",
+      "target": "tsconfig_exclude",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig",
+      "target": "tsconfig_compileroptions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig_compileroptions",
+      "target": "tsconfig_compileroptions_baseurl",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig_compileroptions",
+      "target": "tsconfig_compileroptions_paths",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig_compileroptions_paths",
+      "target": "tsconfig_paths_components",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig_compileroptions_paths",
+      "target": "tsconfig_paths_layouts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig_compileroptions_paths",
+      "target": "tsconfig_paths_assets",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig_compileroptions_paths",
+      "target": "tsconfig_paths_images",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig_compileroptions",
+      "target": "tsconfig_compileroptions_jsx",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig_compileroptions",
+      "target": "tsconfig_compileroptions_jsximportsource",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme",
+      "target": "readme_portafolio_personal_astro_three_js",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme_portafolio_personal_astro_three_js",
+      "target": "readme_características",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme_portafolio_personal_astro_three_js",
+      "target": "readme_estructura_del_proyecto",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme_portafolio_personal_astro_three_js",
+      "target": "readme_instalación_y_uso",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme_portafolio_personal_astro_three_js",
+      "target": "readme_scripts_útiles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme_portafolio_personal_astro_three_js",
+      "target": "readme_tecnologías_principales",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme_portafolio_personal_astro_three_js",
+      "target": "readme_contacto",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme",
+      "target": "home_ronal_dev_portafolio_linkedin_com_in_ronaldo_moctezuma_md",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_projectscarrousel",
+      "target": "src_components_themetoggle_matchmedia",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/ProjectsCarrousel.astro",
+      "source_location": "L96",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "directed": false
+}

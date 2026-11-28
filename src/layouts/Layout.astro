@@ -6,24 +6,20 @@ import Footer from "@components/Footer.astro";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
-      name="Portafolio para mostrar mis poryectos"
-      content="Portafolio de Ronaldo Moctezum"
+      name="description"
+      content="Portafolio de Ronaldo Moctezuma: proyectos de desarrollo web, backend, redes y diseño de interfaces."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>Ronaldo Moctezuma</title>
+    <title>Ronaldo Moctezuma | Portafolio</title>
   </head>
-  <body
-    
-  >
+  <body>
     <Preloader />
-    <div class="absolute inset-0 -z-10 h-full w-full items-center px-5 py-24">
-    </div>
     <Header />
     <main
       class="flex flex-col gap-10 sm:gap-16 md:gap-20 lg:gap-24 px-4 sm:px-8 md:px-16 xl:px-32"
@@ -40,8 +36,15 @@ import Footer from "@components/Footer.astro";
   }
 
   html {
-    font-family: "Source Serif 4 Variable", system-iu, sans-serif;
+    font-family: "Source Serif 4 Variable", system-ui, sans-serif;
+    overflow-x: clip;
     scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {

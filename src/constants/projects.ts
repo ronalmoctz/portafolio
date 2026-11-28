@@ -3,7 +3,7 @@
 export const project = [
   {
     title: "Houses Sale Landing",
-    image: "/house_project.png",
+    image: "/optimized/house_project.webp",
     description:
       "Landing page construida con Astro y Tailwind para exhibir inmuebles, enfocada en animaciones fluidas con GSAP y buenas prácticas de performance. Aprendí a componer timelines complejos y coordinar animaciones por secciones, optimizar imágenes (build estático), y aplicar un enfoque mobile-first real. También reforcé accesibilidad básica, estructura semántica y microinteracciones sin bloquear el hilo principal.",
     tags: ["Astro", "Tailwind", "GSAP", "Sharp"],
@@ -12,7 +12,7 @@ export const project = [
   },
   {
     title: "Java Practice Repo",
-    image: "/java_pract.png",
+    image: "/optimized/java_pract.webp",
     description:
       "Repositorio de prácticas en Java para afianzar fundamentos y patrones del lenguaje. Reforcé POO (clases, herencia, polimorfismo, encapsulamiento), manejo de excepciones, colecciones (List, Set, Map), enumeraciones y programación funcional con lambdas y Streams. El enfoque fue escribir ejemplos claros y reutilizables para consolidar conceptos base y flujos idiomáticos de Java.",
     tags: ["Java", "POO", "Excepciones", "Streams", "Lambdas", "Collections"],
@@ -21,7 +21,7 @@ export const project = [
   },
   {
     title: "UPFIM SICD",
-    image: "/upfim-web.png",
+    image: "/optimized/upfim-web.webp",
     description:
       "Sistema integral para la gestión de talleres, docentes y alumnos, desarrollado como parte de un proyecto universitario. Este reto marcó nuestra primera experiencia seria con tecnologías backend como Node.js, Express y MySQL. Implementamos autenticación segura con JWT y cookies de sesión, control de acceso por roles, y un sistema de tokens con refresh.Se diseñó con principios de clean code, bajo metodología SCRUM. En la base de datos trabajamos con procedimientos almacenados, triggers para auditoría y lógica de negocio, y soft deletes mediante campos ENUM, evitando eliminaciones físicas.Del lado frontend, usamos React con componentes reutilizables, TailwindCSS, Material UI y Axios para consumo de APIs RESTful. Incluimos documentación con Swagger y pruebas automatizadas básicas con Playwright. El control de versiones y colaboración se gestionaron en GitHub, utilizando issues y pull requests",
     tags: [
@@ -39,7 +39,7 @@ export const project = [
   },
   {
     title: "Modelo DB (MySQL)",
-    image: "/db-chart.png",
+    image: "/optimized/db-chart.webp",
     description:
       "Este proyecto representa el diseño lógico y estructural de la base de datos utilizada en el sistema SICD. Se elaboró un diagrama E-R detallado aplicando principios de normalización (1FN, 2FN y 3FN) para garantizar la integridad referencial, escalabilidad y eficiencia en las consultas SQL. El modelado fue realizado con herramientas como ChartDB y Write.io, lo que facilitó la documentación técnica y visual para el equipo. Además, se definieron claramente las claves primarias, foráneas, relaciones 1:N y N:M, así como restricciones y convenciones de nombres, sentando una base sólida para la implementación en MySQL. Este esquema fue clave para implementar procedimientos almacenados, triggers, y una lógica de soft deletes eficiente en el backend.",
     tags: ["MySQL", "Modelado DB", "Diagramas E-R", "Normalizacion", "Documentacion"],
@@ -48,7 +48,7 @@ export const project = [
   },
   {
     title: "Maqueta para Hackaton",
-    image: "/Hacktaon-img.png",
+    image: "/optimized/Hacktaon-img.webp",
     description:
       "Diseño de una interfaz centrada en el usuario para una aplicación que automatiza y optimiza el transporte público en el Estado de Hidalgo. Durante el hackathon, se priorizó la creación de wireframes funcionales, accesibles y con una experiencia de usuario limpia e intuitiva. El enfoque fue mobile-first, con componentes reutilizables y una estructura visual basada en principios de diseño minimalista, contrastes adecuados, y jerarquía clara para mejorar la navegabilidad. Se emplearon herramientas como Figma, aplicando patrones de UI modernos y accesibilidad WCAG para asegurar un diseño inclusivo. Este diseño sirvió como base para un prototipo navegable utilizado en las fases de presentación del proyecto ante jurados técnicos y UX reviewers.",
     tags: ["Figma", "UI/UX", "Wireframes", "Prototipos"],
@@ -57,7 +57,7 @@ export const project = [
   },
   {
     title: "Coleccion Cisco",
-    image: "/cisco-simulation.png",
+    image: "/optimized/cisco-simulation.webp",
     description:
       "Repositorio que reúne una serie de prácticas y simulaciones de redes desarrolladas en Cisco Packet Tracer, orientadas a la implementación de topologías funcionales, automatización de tareas y simulación de dispositivos IoT. Se trabajaron configuraciones de routing dinámico y estático (RIP, OSPF), segmentación mediante VLANs, NAT, DHCP, así como scripts básicos de automatización para escenarios comunes. Este conjunto de simulaciones sirvió para consolidar habilidades en infraestructura de redes, diseño lógico, troubleshooting y uso de CLI en dispositivos virtuales. El repositorio está organizado por niveles de complejidad e incluye diagramas y anotaciones para facilitar el aprendizaje y la reutilización de las prácticas.",
     tags: ["Cisco", "Redes", "Packet Tracer", "Automatizacion", "IoT"],
@@ -67,7 +67,7 @@ export const project = [
   },
   {
     title: "Granajas Rodriz Figma",
-    image: "/granjas-figma.png",
+    image: "/optimized/granjas-figma.webp",
     description:
       "Diseño completo de la interfaz para Granjas Rodriz, una plataforma orientada al sector agroalimentario. Este prototipo fue elaborado en Figma, enfocándose en una experiencia de usuario limpia y accesible, con wireframes estructurados, jerarquía visual clara y prototipos interactivos para simular el flujo de navegación. El diseño contempla componentes reutilizables, integra principios de usabilidad y accesibilidad para públicos no técnicos. Se priorizó la escalabilidad visual y la legibilidad para dispositivos de bajo rendimiento. Este proyecto refleja la aplicación de una buena UI/UX, diseño responsivo y estructuración de interfaces orientadas a producto real.",
     tags: ["Figma", "UI/UX", "Wireframes", "Prototipos"],
@@ -76,7 +76,7 @@ export const project = [
   },
   {
     title: "Granjas Rodriz Web",
-    image: "/granjas-web.png",
+    image: "/optimized/granjas-web.webp",
     description:
       "Landing page desarrollada con Astro y TailwindCSS, optimizada para alto rendimiento y tiempos de carga mínimos. El diseño es completamente responsivo, pensado tanto para escritorio como móviles, manteniendo una estética limpia y profesional. Este sitio fue construido con especial atención en la optimización SEO, uso mínimo de JavaScript en cliente y principios de accesibilidad. El objetivo fue brindar presencia digital a una PIME dedicada a la producción porcina, integrando contenido claro y visualmente atractivo que refleje la identidad de marca. Se aplicaron buenas prácticas de frontend moderno, con estructura escalable y lista para despliegue continuo.",
     tags: ["Astro", "Tailwind", "SEO", "Web Design"],
@@ -94,7 +94,7 @@ export const project = [
   },
   {
     title: "WEB-Books",
-    image: "/web-books.png",
+    image: "/optimized/web-books.webp",
     description:
       "Desarrollo del frontend completo para una aplicación de gestión de libros, consumiendo una API REST construida con Bun . Este cliente fue creado con React, utilizando Shadcn/UI, cmdk, y TailwindCSS para construir una UI moderna, accesible. La interfaz permite registrar libros, subir imágenes a través de Cloudinary, realizar búsquedas, validaciones visuales y mostrar feedback interactivo. Se diseñó pensando en rendimiento, buenas prácticas y experiencia de usuario fluida. El proyecto hace uso de hooks personalizados, manejo de estado limpio, integración con formularios dinámicos y separación de componentes reutilizables.",
     tags: ["React", "Tailwind", "ShadcnUI", "cmdk"],
@@ -103,7 +103,7 @@ export const project = [
   },
   {
     title: "Nueva UI/UX para Hotel Quinta Rivera",
-    image: "/quita_rivera.png",
+    image: "/optimized/quita_rivera.webp",
     description:
       "Rediseño integral de la interfaz y experiencia de usuario para el Hotel Quinta Rivera, centrado en mejorar la usabilidad, accesibilidad y navegación. El proyecto incluyó la creación de wireframes detallados y prototipos interactivos en Figma, optimizando la estructura de las secciones para facilitar la consulta de información relevante y mejorar la interacción del usuario con la plataforma. El enfoque estuvo en diseñar una experiencia intuitiva y atractiva, alineada con las necesidades del cliente y sus usuarios finales, garantizando coherencia visual y una navegación fluida.",
     tags: ["Figma", "UI/UX", "Wireframes"],

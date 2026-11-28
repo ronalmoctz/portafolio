@@ -1,481 +1,228 @@
 ---
 import { project } from "src/constants/projects";
 import Modal from "./Modal.astro";
+import PortfolioCard from "./PortfolioCard.astro";
+import SectionHeading from "./SectionHeading.astro";
 
 const url = new URL(Astro.url);
 const selectedCategory = url.searchParams.get("category") ?? "all";
-
-function normalizeCategory(str: string) {
-  return str.toLowerCase().replace(/[^a-z0-9]/g, "");
-}
+const categories = ["all", "backend", "frontend", "figma", "redes"];
 ---
 
-<section class="pt-20 md:pt-30 mx-auto ml-4 md:ml-8 mt-10 mb-10 pr-4 md:pr-0">
-  <h1
-    class="text-4xl bg-gradient-to-bl from-sky-500 via-sky-600 to-blue-800 md:text-7xl font-bold py-8 inline-block text-transparent bg-clip-text"
-  >
-    Proyectos
-  </h1>
-
-  <!-- Filtros - Acordeón para Mobile, Horizontal para Desktop -->
-  
-  <!-- Selector Acordeón (Mobile) -->
-  <div class="md:hidden mt-6 mb-8">
-    <button
-      id="category-dropdown-btn"
-      class="w-full flex items-center justify-between px-4 py-3 bg-neutral-800/50 backdrop-blur-sm border border-neutral-700 rounded-lg text-gray-200 hover:bg-neutral-800/70 transition-all duration-200"
-      aria-expanded="false"
-    >
-      <span class="flex items-center gap-2">
-        <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"></path>
-        </svg>
-        <span id="selected-category-text">All</span>
-      </span>
-      <svg
-        id="dropdown-arrow"
-        class="w-5 h-5 transition-transform duration-200"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-      </svg>
-    </button>
-    
-    <!-- Lista desplegable -->
-    <div
-      id="category-dropdown-list"
-      class="mt-2 bg-neutral-800/90 backdrop-blur-md border border-neutral-700 rounded-lg overflow-hidden max-h-0 opacity-0 transition-all duration-300 ease-out"
-    >
-      {
-        ["all", "backend", "frontend", "figma", "redes"].map((cat, index) => {
-          const isActive = normalizeCategory(selectedCategory) === cat;
-          return (
-            <button
-              class={`filter-btn-mobile w-full text-left px-4 py-3 transition-all duration-200 flex items-center gap-3 border-b border-neutral-700/50 last:border-b-0
-                ${isActive ? "bg-sky-500/10 text-sky-400" : "text-gray-300 hover:bg-neutral-700/50 hover:text-sky-400"}`}
-              data-category={cat}
-            >
-              <div class={`w-1.5 h-1.5 rounded-full transition-all ${isActive ? "bg-sky-500 scale-100" : "bg-neutral-600 scale-75"}`}></div>
-              <span class="text-sm">{cat.charAt(0).toUpperCase() + cat.slice(1)}</span>
-              {isActive && (
-                <svg class="w-4 h-4 ml-auto text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-              )}
-            </button>
-          );
-        })
-      }
-    </div>
+<section class="projects-section mx-auto mb-10 mt-10 w-full pt-20 md:pt-24" aria-labelledby="projects-title">
+  <SectionHeading number="01" id="projects-title" kicker="PROYECTOS SELECCIONADOS" kickerEn="SELECTED PROJECTS" title="Ideas hechas realidad." titleEn="Ideas brought to life." subtitle="Productos e interfaces que resuelven problemas con tecnología y diseño." subtitleEn="Products and interfaces that solve problems through technology and design." />
+  <div class="terminal-prompt mb-7 flex min-h-7 items-center gap-2 font-mono text-xs text-sky-200/80 sm:text-sm" aria-hidden="true">
+    <span class="prompt-marker">ronal@portfolio:~/work$</span>
+    <span id="typed-command" class="typed-command"></span><span class="terminal-caret"></span>
   </div>
 
-  <!-- Filtros Horizontales (Desktop) -->
-  <div class="hidden md:flex gap-6 mt-6 mb-8" id="category-filters">
-    {
-      ["all", "backend", "frontend", "figma", "redes"].map((cat) => {
-        const isActive = normalizeCategory(selectedCategory) === cat;
-        return (
-          <button
-            class={`filter-btn group relative text-sm px-1 transition-all 
-        ${isActive ? "text-sky-500 bg-sky-500/10" : "text-gray-200 hover:text-sky-400"}`}
-            data-category={cat}
-          >
-            {cat.charAt(0).toUpperCase() + cat.slice(1)}
-          </button>
-        );
-      })
-    }
+  <div id="category-filters" class="category-filters mb-8 flex gap-2 overflow-x-auto pb-2" aria-label="Filtrar proyectos" data-i18n-aria="filter-projects">
+    {categories.map((cat) => (
+      <button class:list={["filter-btn", selectedCategory === cat && "is-active"]} data-category={cat} aria-pressed={String(selectedCategory === cat)} data-i18n={cat}>
+        {cat === "all" ? "Todos" : cat === "redes" ? "Redes" : cat.charAt(0).toUpperCase() + cat.slice(1)}
+      </button>
+    ))}
   </div>
 
-  <!-- Proyectos -->
-  <div
-    class="grid gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
-    id="projects-container"
-  >
-    {
-      project.map((p, index) => (
-        <article
-          class={`project-card group bg-gray-700 rounded-2xl bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-20 w-full h-[400px] text-gray-300 relative transform transition-all duration-300 ease-out  hover:scale-[1.02]
-            ${selectedCategory !== "all" && !p.category.map((c) => c.toLowerCase()).includes(selectedCategory) ? "hidden opacity-0 -translate-y-4" : "block opacity-100 translate-y-0"}`}
-          data-categories={p.category.map((c) => c.toLowerCase()).join(",")}
-          data-project-id={`project-${index}`}
-          aria-label={`Ver detalles del proyecto ${p.title}`}
-        >
-          <div class="w-full h-full flex flex-col">
-            <div class="pt-4 px-4 w-full h-[350px] flex justify-center">
-              <img
-                src={p.image}
-                alt={p.title}
-                class="w-full h-[300px] object-cover rounded-2xl shadow"
-              />
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" id="projects-container">
+    {project.map((p, index) => (
+      <PortfolioCard class="project-card" data-categories={p.category.map((c) => c.toLowerCase()).join(",")} data-project-id={`project-${index}`}>
+        <div class="project-surface">
+          <div class="project-image-frame">
+            <img src={p.image} alt={p.title} loading="lazy" decoding="async" class="project-image" />
+          </div>
+          <div class="project-content">
+            <h3 class="project-title" data-project-title-index={index}>{p.title}</h3>
+            <p class="project-summary" data-project-summary-index={index}>{p.description.split(/(?<=[.!?])\s/)[0]}</p>
+            <div class="project-tags flex flex-wrap gap-2" aria-label="Tecnologías">
+              {p.tags.slice(0, 5).map((tag) => <span class="tech-tag" data-tag-original={tag}>{tag}</span>)}
+              {p.tags.length > 5 && <span class="tech-tag">+{p.tags.length - 5}</span>}
             </div>
-            <div class="px-4 pb-4 pt-2 relative flex flex-col gap-3">
-              <h1 class="font-semibold text-base">{p.title}</h1>
-            
-              <!-- Botones de acción -->
-              <div class="flex gap-2 mt-auto">
-                <button 
-                  class="view-details-btn flex-1 px-1 py-1 border border-neutral-700 dark:border-neutral-500 bg-neutral-900 text-neutral-100 text-xs md:text-sm rounded-full shadow-sm hover:bg-neutral-800 dark:hover:bg-neutral-600 transition-all duration-200 hover:scale-105 active:scale-95"
-                  data-project-index={index}
-                >
-                  Ver Detalles
-                </button>
-                {p.link && (
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="flex-1 text-center px-1 py-1 border border-neutral-700 dark:border-neutral-500 bg-neutral-900 text-neutral-100 text-xs md:text-sm rounded-full shadow-sm hover:bg-neutral-800 dark:hover:bg-neutral-600 transition-all duration-200 hover:scale-105 active:scale-95"
-                  >
-                    Ver Proyecto
-                  </a>
-                  
-                )}
-              </div>
+            <div class="card-actions mt-auto flex gap-2 pt-4">
+              <button class="view-details-btn" type="button" data-project-index={index} data-i18n="details">Ver detalles</button>
+              {p.link && <a class="view-project-btn" href={p.link} target="_blank" rel="noopener noreferrer" data-i18n="project-link">Ver proyecto</a>}
             </div>
           </div>
-        </article>
-      ))
-    }
+        </div>
+      </PortfolioCard>
+    ))}
   </div>
 </section>
 
-<!-- Modal para mostrar detalles del proyecto -->
 <Modal id="project-modal" />
 
 <style>
-  .filter-btn {
-    padding: 0 0.25rem;
-    position: relative;
-  }
-
-  .filter-btn::after {
-    content: "";
-    height: 1px;
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    background-color: transparent;
-    transition: all 0.2s ease-out;
-  }
-
-  .filter-btn::before {
-    content: "";
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    right: -6px;
-    bottom: -2px;
-    background-color: #38bdf8;
-    opacity: 0;
-    transition: all 0.2s ease-out;
-  }
-
-  .filter-btn:not(.text-sky-500):hover::after {
-    width: 0;
-  }
-
-  .filter-btn:not(.text-sky-500):hover::before {
-    opacity: 1;
-    animation: blink 0.4s infinite 0.1s;
-  }
-
-  /* Efecto permanente para botón activo */
-  .filter-btn.text-sky-500::before {
-    opacity: 1;
-    animation: blink 0.6s infinite;
-  }
-
-  @keyframes blink {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0;
-    }
-  }
-
-  /* Animaciones escalonadas para elementos del modal */
-  .modal-image-container {
-    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
-  }
-
-  .modal-text-container {
-    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards;
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Estilos para el acordeón mobile */
-  #category-dropdown-list {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
-  }
-
-  #category-dropdown-btn:active {
-    transform: scale(0.98);
-  }
-
-  .filter-btn-mobile:active {
-    transform: scale(0.97);
-  }
+  .prompt-marker { color: #ff5268; }
+  .typed-command { white-space: pre; }
+  .terminal-caret { width: 7px; height: 15px; background: #62c7ff; animation: caret-blink 900ms steps(2, jump-none) infinite; }
+  .project-surface { display: flex; min-height: 100%; height: 100%; flex-direction: column; overflow: hidden; background: transparent; }
+  .project-image-frame { aspect-ratio: 1.75; overflow: hidden; margin: 14px 14px 0; border-radius: 14px; background: #111827; }
+  .project-image { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; box-shadow: 0 4px 12px rgb(0 0 0 / .24); transition: transform 360ms cubic-bezier(.23,1,.32,1); }
+  .project-card:hover .project-image { transform: scale(1.025); }
+  .project-content { display: flex; flex: 1; flex-direction: column; padding: 15px 16px 16px; }
+  .project-title { display: -webkit-box; overflow: hidden; min-height: 2.8em; margin: 0 0 6px; color: #f3f4f6; font-size: 1rem; font-weight: 650; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .project-summary { display: -webkit-box; overflow: hidden; margin: 0 0 12px; color: #aeb9c8; font-size: .84rem; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .tech-tag { border: 1px solid rgb(255 255 255 / .12); border-radius: 999px; background: rgb(17 24 39 / .58); padding: 4px 9px; color: #d1d5db; font: 10px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .card-actions button, .card-actions a { display: inline-flex; min-height: 39px; flex: 1; align-items: center; justify-content: center; border: 1px solid rgb(255 255 255 / .2); border-radius: 999px; padding: 8px 12px; color: #f3f4f6; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease; }
+  .card-actions button { border-color: rgb(255 82 104 / .5); color: #ff9aa9; }
+  .card-actions button:hover { background: rgb(255 82 104 / .1); border-color: #ff5268; }
+  .card-actions a:hover { background: rgb(67 169 255 / .1); border-color: #60bfff; color: #fff; }
+  .card-actions button:active, .card-actions a:active { transform: scale(.98); }
+  .card-actions button, .card-actions a { white-space: nowrap; }
+  .filter-btn { flex: 0 0 auto; border: 1px solid rgb(255 255 255 / .14); border-radius: 999px; padding: 8px 13px; color: #b8c1ce; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; transition: color 160ms ease, background 160ms ease, border-color 160ms ease; }
+  .filter-btn:hover, .filter-btn.is-active { border-color: rgb(72 169 255 / .65); background: rgb(43 124 190 / .12); color: #8dd4ff; }
+  .project-card { min-width: 0; transition: opacity 240ms cubic-bezier(.23,1,.32,1), transform 300ms cubic-bezier(.23,1,.32,1), filter 260ms ease; }
+  :global(body.project-motion-ready) .project-card { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(12px); clip-path: inset(7% 5% round 20px); }
+  :global(body.project-motion-ready) .project-card::after { position: absolute; z-index: 2; inset: 0; border-radius: inherit; background: #05070b; content: ""; opacity: .82; pointer-events: none; transition: opacity 420ms ease; }
+  :global(body.project-motion-ready) .project-card[data-revealed="true"] { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); clip-path: inset(0 round 20px); }
+  :global(body.project-motion-ready) .project-card[data-revealed="true"]::after { opacity: 0; }
+  .project-card[hidden] { display: none; }
+  .projects-section { scroll-margin-top: 90px; }
+  @media (min-width: 768px) { .project-surface { min-height: 500px; } }
+  @media (max-width: 380px) { .card-actions button, .card-actions a { padding-inline: 7px; font-size: 10px; } }
+  @keyframes caret-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } :global(body.project-motion-ready) .project-card { opacity: 1; transform: none; filter: none; clip-path: none; } :global(body.project-motion-ready) .project-card::after { opacity: 0; } }
 </style>
 
 <script define:vars={{ projects: project }}>
   document.addEventListener("DOMContentLoaded", () => {
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const filterButtonsMobile = document.querySelectorAll(".filter-btn-mobile");
-    const projectCards = document.querySelectorAll(".project-card");
+    const cards = [...document.querySelectorAll(".project-card")];
+    const filterButtons = [...document.querySelectorAll(".filter-btn")];
     const modal = document.getElementById("project-modal");
     const modalBody = document.getElementById("project-modal-body");
     const closeBtn = document.getElementById("close-project-modal");
-    const viewDetailsButtons = document.querySelectorAll(".view-details-btn");
-    
-    // Elementos del acordeón mobile
-    const dropdownBtn = document.getElementById("category-dropdown-btn");
-    const dropdownList = document.getElementById("category-dropdown-list");
-    const dropdownArrow = document.getElementById("dropdown-arrow");
-    const selectedCategoryText = document.getElementById("selected-category-text");
-
-    // Función para aplicar filtros - Actualizada para mobile y desktop
-    function applyFilter(category) {
-      // Actualizar botones desktop
-      filterButtons.forEach((btn) => {
-        btn.classList.remove("text-sky-500", "bg-sky-500/10");
-        btn.classList.add("text-gray-200");
-        if (btn.dataset.category === category) {
-          btn.classList.remove("text-gray-200");
-          btn.classList.add("text-sky-500", "bg-sky-500/10");
+    const detailButtons = [...document.querySelectorAll(".view-details-btn")];
+    const summaryNodes = [...document.querySelectorAll(".project-summary")];
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const englishDescriptions = [
+      "A responsive real estate landing page built with Astro and Tailwind. GSAP section timelines, optimized static images, semantic markup and a mobile-first layout keep the experience fluid and lightweight.",
+      "A Java practice repository covering object-oriented programming, exceptions, collections, enums, lambdas and Streams through clear, reusable examples.",
+      "A university system for managing workshops, teachers and students. It combines React, Node, Express and MySQL with role-based JWT sessions, REST APIs, Swagger documentation and Playwright checks.",
+      "The relational data model for SICD, designed with normalization, referential integrity, clear relationships and documented constraints to support efficient queries and maintainable business logic.",
+      "A user-centered interface concept for improving public transport in Hidalgo. The Figma prototype focuses on accessible wireframes, clear navigation and a mobile-first experience.",
+      "A set of Cisco Packet Tracer network labs covering routing, VLANs, NAT, DHCP and IoT scenarios, organized to support troubleshooting and hands-on learning.",
+      "A complete Figma interface concept for an agricultural platform, with reusable components, clear hierarchy, interactive prototypes and accessible responsive layouts.",
+      "A responsive Astro and Tailwind website for a local pork producer, built with a focus on SEO, accessibility, fast loading and minimal client-side JavaScript.",
+      "A REST API for book management built with Bun, Express and TypeScript. It includes PostgreSQL, Cloudinary uploads, validation, layered services and custom error handling.",
+      "A React client for managing books through a REST API, with accessible Shadcn UI components, image uploads, search, validation and reusable form patterns.",
+      "A hotel website redesign focused on usability and clear navigation, with structured Figma wireframes and interactive prototypes aligned with guest needs.",
+      "A modular REST API for an artisan bakery, with TypeScript, Express, JWT, Zod validation, rate limiting, Swagger documentation and SQLite on Turso."
+    ];
+    const englishTitles = ["Houses Sale Landing", "Java Practice Repo", "UPFIM SICD", "MySQL Database Model", "Public Transport Hackathon", "Cisco Networking Collection", "Granjas Rodriz — Figma", "Granjas Rodriz Website", "API-Books", "WEB-Books", "Hotel Quinta Rivera UI/UX", "Artisan Bakery API"];
+    const englishTags = {
+      "POO": "OOP", "Excepciones": "Exceptions", "Colecciones": "Collections", "Modelado DB": "DB Modeling",
+      "Diagramas E-R": "ER Diagrams", "Normalizacion": "Normalization", "Documentacion": "Documentation",
+      "Automatizacion": "Automation", "Redes": "Networking", "Prototipos": "Prototypes", "Liderazgo": "Leadership",
+      "Automatización": "Automation", "Entidad-Relación": "Entity–relationship", "Sqlite(Turso)": "SQLite (Turso)"
+    };
+    let language = document.documentElement.lang === "en" ? "en" : "es";
+    let returnFocusTo = null;
+    const categoryNames = {
+      es: { all: "Todos", backend: "Backend", frontend: "Frontend", figma: "Figma", redes: "Redes" },
+      en: { all: "All", backend: "Backend", frontend: "Frontend", figma: "Figma", redes: "Networking" }
+    };
+    function updateLocalizedCards() {
+      cards.forEach((card, index) => {
+        const title = language === "en" ? englishTitles[index] : projects[index].title;
+        const titleNode = card.querySelector(".project-title");
+        const image = card.querySelector("img");
+        if (titleNode) titleNode.textContent = title;
+        if (summaryNodes[index]) {
+          const summary = language === "en" ? englishDescriptions[index] : projects[index].description;
+          summaryNodes[index].textContent = summary.split(/(?<=[.!?])\s/)[0];
         }
-      });
-
-      // Actualizar botones mobile
-      filterButtonsMobile.forEach((btn) => {
-        btn.classList.remove("bg-sky-500/10", "text-sky-400");
-        btn.classList.add("text-gray-300");
-        if (btn.dataset.category === category) {
-          btn.classList.remove("text-gray-300");
-          btn.classList.add("bg-sky-500/10", "text-sky-400");
-        }
-      });
-
-      // Actualizar texto del selector mobile
-      if (selectedCategoryText) {
-        selectedCategoryText.textContent = category.charAt(0).toUpperCase() + category.slice(1);
-      }
-
-      // Filtrar proyectos
-      projectCards.forEach((card) => {
-        const cardCategories = card.dataset.categories.split(",");
-        if (category === "all" || cardCategories.includes(category)) {
-          card.classList.remove("hidden", "opacity-0", "-translate-y-4");
-          card.classList.add("block", "opacity-100", "translate-y-0");
-        } else {
-          card.classList.add("hidden", "opacity-0", "-translate-y-4");
-          card.classList.remove("block", "opacity-100", "translate-y-0");
-        }
-      });
-
-      // Actualizar URL
-      const newUrl = category === "all"
-        ? `${window.location.pathname}`
-        : `${window.location.pathname}?category=${category}`;
-      window.history.replaceState({ category }, "", newUrl);
-    }
-
-    // Función para toggle del acordeón mobile
-    function toggleDropdown() {
-      const isExpanded = dropdownBtn.getAttribute("aria-expanded") === "true";
-      
-      if (isExpanded) {
-        // Cerrar
-        dropdownList.style.maxHeight = "0";
-        dropdownList.style.opacity = "0";
-        dropdownBtn.setAttribute("aria-expanded", "false");
-        dropdownArrow.style.transform = "rotate(0deg)";
-      } else {
-        // Abrir
-        dropdownList.style.maxHeight = dropdownList.scrollHeight + "px";
-        dropdownList.style.opacity = "1";
-        dropdownBtn.setAttribute("aria-expanded", "true");
-        dropdownArrow.style.transform = "rotate(180deg)";
-      }
-    }
-
-    // Event listener para el botón del acordeón
-    if (dropdownBtn) {
-      dropdownBtn.addEventListener("click", toggleDropdown);
-    }
-
-    // Event listeners para botones mobile
-    filterButtonsMobile.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyFilter(btn.dataset.category);
-        toggleDropdown(); // Cerrar acordeón después de seleccionar
-      });
-    });
-
-    // Cerrar dropdown al hacer clic fuera
-    document.addEventListener("click", (e) => {
-      if (dropdownBtn && dropdownList) {
-        const isExpanded = dropdownBtn.getAttribute("aria-expanded") === "true";
-        if (isExpanded && !dropdownBtn.contains(e.target) && !dropdownList.contains(e.target)) {
-          toggleDropdown();
-        }
-      }
-    });
-
-    // Función para abrir modal con detalles del proyecto
-    function openProjectModal(projectIndex) {
-      const project = projects[projectIndex];
-      
-      const modalContent = `
-            <section class="flex flex-col gap-y-6 px-4 py-4 md:px-10">
-              <!-- Imagen responsiva -->
-              <div class="text-center modal-image-container">
-                <div class="w-full max-w-2xl mx-auto">
-                  <img
-                    src="${project.image}"
-                    alt="${project.title}"
-                    class="w-full h-auto max-h-[45vh] object-cover rounded-xl shadow-lg"
-                  />
-                </div>
-              </div>
-
-              <!-- Título y descripción -->
-              <div class="flex flex-col gap-y-3 text-center md:text-left modal-text-container">
-                <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white break-words">
-                  ${project.title}
-                </h1>
-                <p class="text-gray-700 dark:text-gray-300 text-base md:text-lg leading-relaxed break-words whitespace-normal" style="hyphens:auto;">
-                  ${project.description}
-                </p>
-              </div>
-
-              <!-- Tags -->
-              ${
-                project.tags?.length > 0
-                  ? `
-                <div class="flex flex-col gap-y-3">
-                  <h3 class="text-base md:text-lg font-semibold text-gray-900 dark:text-white">
-                    Tecnologías utilizadas:
-                  </h3>
-                  <div class="flex flex-wrap gap-2">
-                    ${project.tags
-                      .map(
-                        (tag) => `
-                      <span class="px-3 py-1 border border-neutral-700 dark:border-neutral-500 bg-neutral-800 text-neutral-100 text-xs md:text-sm rounded-full shadow-sm">
-                        ${tag}
-                      </span>`
-                      )
-                      .join("")}
-                  </div>
-                </div>`
-                  : ``
-              }
-
-              <!-- Enlace con hover animado -->
-              ${
-                project.link
-                  ? `
-                <div class="pt-4 md:pt-6 border-t border-gray-200 dark:border-gray-700 text-center md:text-left">
-                  <a
-                    href="${project.link}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 font-medium text-gray-700 dark:text-gray-300 break-words
-                          relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px]
-                          after:w-0 after:bg-sky-500 after:transition-all after:duration-200
-                          hover:after:w-full"
-                  >
-                    <span>Ver Proyecto Completo</span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="18" height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M9 15l6 -6" />
-                      <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" />
-                      <path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" />
-                    </svg>
-                  </a>
-                </div>`
-                  : ``
-              }
-            </section>
-      `;
-      
-      modalBody.innerHTML = modalContent;
-      
-      // Pequeño delay para que el navegador renderice el contenido antes de animar
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          modal.classList.add("modal-active");
-          document.body.style.overflow = "hidden";
+        if (image) image.alt = title;
+        card.querySelectorAll(".tech-tag[data-tag-original]").forEach((tag) => {
+          const original = tag.dataset.tagOriginal;
+          tag.textContent = language === "en" ? englishTags[original] || original : original;
         });
       });
+      filterButtons.forEach((button) => {
+        button.textContent = categoryNames[language][button.dataset.category];
+      });
     }
 
-    // Función para cerrar modal con transición suave
+    const revealObserver = reduceMotion ? null : new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.dataset.revealed = String(entry.isIntersecting));
+    }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+    if (revealObserver) {
+      document.body.classList.add("project-motion-ready");
+      cards.forEach((card) => revealObserver.observe(card));
+    }
+
+    function applyFilter(category) {
+      filterButtons.forEach((button) => {
+        const active = button.dataset.category === category;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      cards.forEach((card) => {
+        const matches = category === "all" || card.dataset.categories.split(",").includes(category);
+        card.hidden = !matches;
+        if (matches && !revealObserver) card.dataset.revealed = "true";
+      });
+      const nextUrl = category === "all" ? location.pathname : `${location.pathname}?category=${category}`;
+      history.replaceState({ category }, "", nextUrl);
+    }
+    filterButtons.forEach((button) => button.addEventListener("click", () => applyFilter(button.dataset.category)));
+
+    const typedCommand = document.getElementById("typed-command");
+    const command = { es: "ls -la", en: "ls -la" };
+    let typingStarted = false;
+    const typeCommand = () => {
+      if (typingStarted || !typedCommand) return;
+      typingStarted = true;
+      if (reduceMotion) { typedCommand.textContent = command[language]; return; }
+      const text = command[language];
+      let cursor = 0;
+      const timer = setInterval(() => {
+        typedCommand.textContent = text.slice(0, ++cursor);
+        if (cursor >= text.length) clearInterval(timer);
+      }, 72);
+    };
+    const typeObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { typeCommand(); typeObserver.disconnect(); }
+    }, { threshold: 0.35 });
+    typeObserver.observe(document.querySelector(".terminal-prompt"));
+
+    function openProject(index, trigger) {
+      const item = projects[index];
+      const title = language === "en" ? englishTitles[index] : item.title;
+      const description = language === "en" ? englishDescriptions[index] : item.description;
+      returnFocusTo = trigger;
+      modal.setAttribute("aria-label", language === "en" ? "Project details" : "Detalles del proyecto");
+      modal.querySelector(".modal-header-path").textContent = `ronal@portfolio:~/projects/${String(index + 1).padStart(2, "0")}`;
+      modal.removeAttribute("data-closing");
+      modalBody.innerHTML = `
+        <section class="project-detail">
+          <div class="project-detail-image"><img src="${item.image}" alt="${title}" loading="lazy" decoding="async"></div>
+          <div class="project-detail-copy"><p class="detail-path">ronal@portfolio:~/projects/${String(index + 1).padStart(2, "0")}</p><h2>${title}</h2><p class="detail-description">${description}</p></div>
+          <div class="project-detail-tags"><h3>${language === "en" ? "Built with:" : "Tecnologías utilizadas:"}</h3><div>${item.tags.map((tag) => `<span>${language === "en" ? englishTags[tag] || tag : tag}</span>`).join("")}</div></div>
+          ${item.link ? `<a class="detail-link" href="${item.link}" target="_blank" rel="noopener noreferrer">${language === "en" ? "Open full project" : "Ver proyecto completo"} <span aria-hidden="true">↗</span></a>` : ""}
+        </section>`;
+      modal.showModal();
+      closeBtn?.focus();
+    }
     function closeModal() {
-      // Remover la clase activa para iniciar la animación de cierre
-      modal.classList.remove("modal-active");
-      
-      // Esperar a que termine la animación antes de ocultar completamente
-      setTimeout(() => {
-        document.body.style.overflow = "auto";
-      }, 300); // Duración de la animación de cierre
+      if (!modal.open) return;
+      if (reduceMotion) { modal.close(); return; }
+      modal.setAttribute("data-closing", "");
+      window.setTimeout(() => { if (modal.open) modal.close(); }, 270);
     }
-
-    // Event listeners
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialCategory = urlParams.get("category") || "all";
-    applyFilter(initialCategory);
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyFilter(btn.dataset.category);
-      });
-    });
-
-    viewDetailsButtons.forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const projectIndex = parseInt(btn.dataset.projectIndex);
-        openProjectModal(projectIndex);
-      });
-    });
-
+    detailButtons.forEach((button) => button.addEventListener("click", () => openProject(Number(button.dataset.projectIndex), button)));
     closeBtn?.addEventListener("click", closeModal);
-    
-    modal?.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        closeModal();
-      }
+    modal?.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+    modal?.addEventListener("cancel", (event) => { event.preventDefault(); closeModal(); });
+    modal?.addEventListener("close", () => {
+      returnFocusTo?.focus();
+      returnFocusTo = null;
     });
-
-    // Cerrar modal con tecla Escape
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("modal-active")) {
-        closeModal();
-      }
+    document.addEventListener("portfolio:languagechange", (event) => {
+      language = event.detail.language;
+      updateLocalizedCards();
+      if (typedCommand && typingStarted) typedCommand.textContent = command[language];
     });
+    updateLocalizedCards();
+    applyFilter(new URLSearchParams(location.search).get("category") || "all");
   });
 </script>

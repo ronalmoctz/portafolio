@@ -1,0 +1,150 @@
+---
+const { items = [] } = Astro.props;
+const branches = items.map((_, index) => {
+  const x = items.length === 1 ? 500 : 100 + index * (800 / (items.length - 1));
+  return `M${x} 500V${index % 2 === 0 ? 370 : 630}`;
+});
+const flowPath = `M0 500H1000 ${branches.join(" ")}`;
+import Modal from "./Modal.astro";
+---
+
+<section class="journey-timeline" aria-labelledby="about-title" tabindex="0">
+  <svg class="journey-wires" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="journey-wire-gradient" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#63c8ff" /><stop offset=".48" stop-color="#ff657f" /><stop offset="1" stop-color="#63c8ff" /></linearGradient>
+      <radialGradient id="journey-wire-glow"><stop stop-color="#2d8bcc" stop-opacity=".16" /><stop offset="1" stop-color="#2d8bcc" stop-opacity="0" /></radialGradient>
+    </defs>
+    <ellipse cx="500" cy="500" rx="490" ry="360" fill="url(#journey-wire-glow)" />
+    <path class="journey-wire-base" pathLength="1" d={flowPath} />
+    <path class="journey-wire-flow" d={flowPath} />
+  </svg>
+  <ol class="journey-flow" style={`--journey-count: ${items.length}`}>
+    {items.map((item, index) => (
+      <li class="journey-step" data-side={index % 2 === 0 ? "top" : "bottom"}>
+        <span class="journey-node" aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span></span>
+        <button
+          type="button"
+          class="journey-card"
+          style={`--step-index: ${index}`}
+          aria-haspopup="dialog"
+          aria-controls="journey-modal"
+          data-title-es={item.title}
+          data-title-en={item.titleEn}
+          data-step={String(index + 1).padStart(2, "0")}
+          data-detail-es={item.detail}
+          data-detail-en={item.detailEn}
+          data-labels-es={JSON.stringify(item.labels)}
+          data-labels-en={JSON.stringify(item.labelsEn)}
+        >
+          <span class="journey-card-title" data-copy-es={item.title} data-copy-en={item.titleEn}>{item.title}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<Modal id="journey-modal" maxWidth="max-w-3xl" headerPath="ronal@portfolio:~ / journey.log" ariaLabel="Detalle del recorrido" />
+
+<style>
+  .journey-timeline { position: relative; width: 100%; margin-top: clamp(2rem, 5vw, 4rem); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; scrollbar-width: none; isolation: isolate; }
+  .journey-timeline::-webkit-scrollbar { display: none; }
+  .journey-flow { position: relative; z-index: 1; display: grid; height: 540px; grid-template-columns: repeat(var(--journey-count), minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) 58px minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+  .journey-wires { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: 540px; overflow: visible; pointer-events: none; }
+  .journey-wire-base, .journey-wire-flow { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .journey-wire-base { stroke: rgb(126 157 183 / .25); stroke-width: 1.2; }
+  .journey-timeline[data-animate="true"] .journey-wire-base { stroke-dasharray: 1; stroke-dashoffset: 1; animation: journey-draw 1.2s cubic-bezier(.22,1,.36,1) forwards; }
+  .journey-wire-flow { stroke: url(#journey-wire-gradient); stroke-width: 1.5; stroke-dasharray: 2 12; animation: journey-flow 2.6s linear infinite; animation-play-state: paused; opacity: .82; filter: drop-shadow(0 0 5px rgb(82 164 223 / .45)); }
+  .journey-timeline[data-in-view="true"] .journey-wire-flow { animation-play-state: running; }
+  .journey-step { position: relative; display: grid; min-width: 0; grid-template-rows: minmax(0, 1fr) 58px minmax(0, 1fr); scroll-snap-align: center; }
+  .journey-node { z-index: 1; display: grid; width: 42px; height: 42px; grid-column: 1; grid-row: 2; place-items: center; justify-self: center; align-self: center; border: 1px solid rgb(131 202 247 / .68); border-radius: 50%; background: #080d13; box-shadow: 0 0 0 7px rgb(7 11 16 / .78), 0 0 28px rgb(63 160 226 / .22); color: #a7ddff; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; transition: border-color 260ms ease, color 260ms ease, box-shadow 260ms ease; }
+  .journey-step:nth-child(odd) .journey-node { border-color: rgb(255 107 127 / .7); color: #ff9aa8; }
+  .journey-card { position: relative; display: grid; width: min(calc(100% - 20px), 230px); min-height: 88px; place-items: center start; align-self: center; justify-self: center; border: 1px solid rgb(151 177 203 / .16); border-radius: 17px; background: linear-gradient(145deg, rgb(17 23 31 / .96), rgb(8 12 17 / .94)); padding: clamp(14px, 1.8vw, 20px); color: #e9f2fa; text-align: left; box-shadow: 0 24px 70px rgb(0 0 0 / .18); backdrop-filter: blur(16px); transition: border-color 260ms ease, background-color 260ms ease, transform 320ms cubic-bezier(.23,1,.32,1), box-shadow 260ms ease; cursor: pointer; }
+  .journey-step[data-side="top"] .journey-card { grid-row: 1; }
+  .journey-step[data-side="bottom"] .journey-card { grid-row: 3; }
+  .journey-step[data-side="top"] .journey-card::after, .journey-step[data-side="bottom"] .journey-card::before { position: absolute; left: 50%; width: 1px; height: 12px; background: linear-gradient(to bottom, #66c8ff, #ff667f); content: ""; opacity: .7; }
+  .journey-step[data-side="top"] .journey-card::after { bottom: -13px; }
+  .journey-step[data-side="bottom"] .journey-card::before { top: -13px; }
+  .journey-card-title { max-width: 34ch; color: #f1f7fd; font-size: clamp(1rem, 1.7vw, 1.2rem); font-weight: 620; letter-spacing: -.025em; line-height: 1.3; }
+  .journey-timeline[data-animate="true"] .journey-card { animation: journey-card-reveal 600ms ease-out calc(var(--step-index) * 110ms) both; }
+  @media (hover: hover) and (pointer: fine) {
+    .journey-step:hover .journey-node { border-color: #9cddff; color: #d9f1ff; box-shadow: 0 0 0 7px rgb(7 11 16 / .78), 0 0 34px rgb(78 176 238 / .48); }
+    .journey-step:hover .journey-card { transform: translateY(-3px); border-color: rgb(98 190 244 / .46); background-color: rgb(16 25 35 / .98); box-shadow: 0 28px 70px rgb(0 0 0 / .35), 0 0 45px rgb(55 136 195 / .08); }
+  }
+  .journey-step:focus-within .journey-node { border-color: #9cddff; color: #d9f1ff; box-shadow: 0 0 0 7px rgb(7 11 16 / .78), 0 0 34px rgb(78 176 238 / .48); }
+  .journey-step:focus-within .journey-card { transform: translateY(-3px); border-color: rgb(98 190 244 / .46); background-color: rgb(16 25 35 / .98); box-shadow: 0 28px 70px rgb(0 0 0 / .35), 0 0 45px rgb(55 136 195 / .08); }
+  .journey-card:focus-visible { outline: 2px solid #89d1ff; outline-offset: 4px; }
+  @keyframes journey-flow { to { stroke-dashoffset: -28; } }
+  @keyframes journey-draw { to { stroke-dashoffset: 0; } }
+  @keyframes journey-card-reveal { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
+  @media (max-width: 900px) { .journey-flow, .journey-wires { min-width: 900px; } .journey-wires { width: 900px; } }
+  @media (prefers-reduced-motion: reduce) { .journey-wire-flow, .journey-timeline[data-animate="true"] .journey-wire-base, .journey-timeline[data-animate="true"] .journey-card { animation: none; opacity: 1; filter: none; } .journey-card, .journey-node { transition-duration: .01ms; } }
+</style>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".journey-card")];
+  const modal = document.getElementById("journey-modal");
+  const modalBody = document.getElementById("journey-modal-body");
+  const closeButton = document.getElementById("close-journey-modal");
+  let returnFocusTo: HTMLButtonElement | null = null;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const timeline = document.querySelector<HTMLElement>(".journey-timeline");
+
+  if (timeline && !reducedMotion) {
+    const revealTimeline = new IntersectionObserver(([entry]) => {
+      timeline.dataset.inView = String(entry.isIntersecting);
+      if (entry.isIntersecting) timeline.dataset.animate = "true";
+    }, { threshold: 0.2 });
+    revealTimeline.observe(timeline);
+  }
+
+  const openJourney = (button: HTMLButtonElement) => {
+    if (!(modal instanceof HTMLDialogElement) || !modalBody) return;
+    const language = document.documentElement.lang === "en" ? "en" : "es";
+    const title = button.dataset[language === "en" ? "titleEn" : "titleEs"] ?? "";
+    const detail = button.dataset[language === "en" ? "detailEn" : "detailEs"] ?? "";
+    const labels = JSON.parse(button.dataset[language === "en" ? "labelsEn" : "labelsEs"] ?? "[]") as string[];
+    returnFocusTo = button;
+    modal.setAttribute("aria-label", language === "en" ? "Journey milestone details" : "Detalle de etapa del recorrido");
+    modal.querySelector(".modal-header-path")!.textContent = `ronal@portfolio:~/journey/${button.dataset.step ?? "00"}.log`;
+    const section = document.createElement("section");
+    section.className = "journey-detail";
+    const kicker = document.createElement("p");
+    kicker.className = "detail-path";
+    kicker.textContent = language === "en" ? "CAREER / MILESTONE" : "TRAYECTORIA / ETAPA";
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    const paragraph = document.createElement("p");
+    paragraph.className = "detail-description";
+    paragraph.textContent = detail;
+    const tagHeading = document.createElement("h3");
+    tagHeading.textContent = language === "en" ? "Skills and tools" : "Habilidades y herramientas";
+    const tagList = document.createElement("div");
+    tagList.className = "journey-detail-tags";
+    labels.forEach((label) => {
+      const tag = document.createElement("span");
+      tag.textContent = label;
+      tagList.append(tag);
+    });
+    section.append(kicker, heading, paragraph, tagHeading, tagList);
+    modalBody.replaceChildren(section);
+    modal.removeAttribute("data-closing");
+    modal.showModal();
+    closeButton?.focus();
+  };
+
+  const closeJourney = () => {
+    if (!(modal instanceof HTMLDialogElement) || !modal.open) return;
+    if (reducedMotion) { modal.close(); return; }
+    modal.setAttribute("data-closing", "");
+    window.setTimeout(() => { if (modal.open) modal.close(); }, 270);
+  };
+
+  buttons.forEach((button) => button.addEventListener("click", () => openJourney(button)));
+  closeButton?.addEventListener("click", closeJourney);
+  modal?.addEventListener("click", (event) => { if (event.target === modal) closeJourney(); });
+  modal?.addEventListener("cancel", (event) => { event.preventDefault(); closeJourney(); });
+  modal?.addEventListener("close", () => {
+    returnFocusTo?.focus();
+    returnFocusTo = null;
+  });
+</script>

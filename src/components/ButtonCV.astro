@@ -3,14 +3,67 @@ import Download from "src/icons/Download.astro";
 import perosnalCV from "/CV/CV_RONALDO_MOCTEZUMA.pdf";
 ---
 
-<a
-  href={perosnalCV}
-  target="_blank"
-  rel="noopener noreferrer"
-  class="bg-gray-200 rounded-full italic text-slate-950 px-3 py-2
-         transition-all duration-300 ease-in-out
-         hover:bg-gray-300 hover:shadow-lg hover:scale-105"
->
-  <Download class="w-6 h-6 inline-block" />
-  <span>download CV</span>
-</a>
+<button id="open-cv" type="button" aria-haspopup="dialog" aria-controls="cv-dialog" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-neutral-900/80 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-black/25 transition duration-200 hover:-translate-y-0.5 hover:border-sky-300/70 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300 active:scale-[.98]">
+  <Download class="h-5 w-5 text-sky-300" />
+  <span data-i18n="cv-open">Ver CV</span>
+</button>
+
+<dialog id="cv-dialog" aria-labelledby="cv-dialog-title" class="cv-dialog m-auto w-[min(92vw,1000px)] max-w-none overflow-hidden rounded-2xl border border-white/12 bg-[#101113] p-0 text-white shadow-[0_32px_100px_-35px_rgba(0,0,0,.9)]">
+  <div class="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-6">
+    <h2 id="cv-dialog-title" class="text-sm font-semibold sm:text-base" data-i18n="cv-title">Currículum de Ronaldo Moctezuma</h2>
+    <div class="flex items-center gap-2">
+      <a href={perosnalCV} download class="hidden rounded-full border border-white/15 px-3 py-2 text-xs text-white/80 transition hover:border-sky-300/60 hover:text-white sm:inline-flex" data-i18n="cv-download">Descargar PDF</a>
+      <button id="close-cv" class="rounded-full border border-white/15 p-2 text-white/70 transition hover:border-red-300/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300" type="button" aria-label="Cerrar" data-i18n-aria="cv-close">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+  </div>
+  <div class="cv-frame-wrap p-2 sm:p-4">
+    <iframe id="cv-frame" title="Currículum de Ronaldo Moctezuma" data-i18n-title="cv-title" class="h-[min(76vh,860px)] w-full rounded-xl bg-neutral-900" loading="lazy"></iframe>
+  </div>
+</dialog>
+
+<script define:vars={{ pdfUrl: perosnalCV }}>
+  const cvDialog = document.querySelector("#cv-dialog");
+  const cvFrame = document.querySelector("#cv-frame");
+  const openCvButton = document.querySelector("#open-cv");
+  const closeCvButton = document.querySelector("#close-cv");
+  const prefersLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let returnFocusToCv = null;
+  openCvButton?.addEventListener("click", () => {
+    if (!cvFrame.src) cvFrame.src = `${pdfUrl}#toolbar=0&navpanes=0&view=FitH`;
+    returnFocusToCv = openCvButton;
+    cvDialog.removeAttribute("data-closing");
+    cvDialog.showModal();
+    closeCvButton?.focus();
+  });
+  const closeCvDialog = () => {
+    if (!cvDialog.open) return;
+    if (prefersLessMotion) { cvDialog.close(); return; }
+    cvDialog.setAttribute("data-closing", "");
+    window.setTimeout(() => { if (cvDialog.open) cvDialog.close(); }, 270);
+  };
+  closeCvButton?.addEventListener("click", closeCvDialog);
+  cvDialog.addEventListener("click", (event) => {
+    if (event.target === cvDialog) closeCvDialog();
+  });
+  cvDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeCvDialog();
+  });
+  cvDialog.addEventListener("close", () => {
+    returnFocusToCv?.focus();
+    returnFocusToCv = null;
+  });
+</script>
+
+<style>
+  .cv-dialog { overscroll-behavior: contain; opacity: 0; transform: translateY(18px) scale(.98); filter: blur(10px); clip-path: inset(6% 4% round 25px); transition: opacity 300ms cubic-bezier(.23,1,.32,1), transform 300ms cubic-bezier(.23,1,.32,1), filter 280ms ease, clip-path 300ms cubic-bezier(.23,1,.32,1), overlay 300ms, display 300ms; transition-behavior: allow-discrete; }
+  .cv-dialog[open] { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); clip-path: inset(0 round 16px); }
+  .cv-dialog[open][data-closing] { opacity: 0; transform: translateY(18px) scale(.98); filter: blur(10px); clip-path: inset(6% 4% round 25px); transition-duration: 260ms; transition-timing-function: cubic-bezier(.4,0,1,1); }
+  .cv-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgb(0 0 0 / .78); backdrop-filter: blur(10px); transition: background-color 280ms ease, backdrop-filter 280ms ease, overlay 280ms, display 280ms; transition-behavior: allow-discrete; }
+  .cv-dialog:not([open])::backdrop { background: transparent; backdrop-filter: blur(0); }
+  .cv-dialog[open][data-closing]::backdrop { background: transparent; backdrop-filter: blur(0); transition-duration: 220ms; transition-timing-function: ease-in; }
+  @starting-style { .cv-dialog[open] { opacity: 0; transform: translateY(18px) scale(.98); filter: blur(10px); clip-path: inset(6% 4% round 25px); } .cv-dialog[open]::backdrop { background: transparent; backdrop-filter: blur(0); } }
+  @media (prefers-reduced-motion: reduce) { .cv-dialog, .cv-dialog::backdrop { transition: none; transform: none; filter: none; clip-path: none; } }
+</style>
