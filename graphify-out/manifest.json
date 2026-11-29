@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "astro.config.mjs": {
-    "mtime": 1753286601.353725,
-    "seen": 1791638513.108968,
-    "ast_hash": "96f227d0c90ab1e76628219df01c8719",
+    "mtime": 1795912347.3149152,
+    "seen": 1795912362.4406445,
+    "ast_hash": "4755de95c00bbd8f1e7b530a3cefd388",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1759864495.7269537,
-    "seen": 1791638513.1089692,
-    "ast_hash": "5f45030e1a4e95e4eea597cb1c4d00bc",
+    "mtime": 1795914407.713705,
+    "seen": 1795914457.7688782,
+    "ast_hash": "19965ea4fa04a9fd739497c5cab0e4a8",
     "semantic_hash": ""
   },
   "src/components/ButtonCV.astro": {
@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "src/components/CertificatesCarrousel.astro": {
-    "mtime": 1792242182.3246403,
-    "seen": 1792242511.0167818,
-    "ast_hash": "02a934639155223935003b5720d24b56",
+    "mtime": 1795914089.4017873,
+    "seen": 1795914136.1916146,
+    "ast_hash": "2ce3630acb99b539b6618dea3da0763d",
     "semantic_hash": ""
   },
   "src/components/ContactLinks.astro": {
-    "mtime": 1753286601.397027,
-    "seen": 1791638513.108974,
-    "ast_hash": "711cd18ec027f59b921bef035a6b04d3",
+    "mtime": 1795910691.4114983,
+    "seen": 1795912362.4406526,
+    "ast_hash": "df0455980e4135a7844233557f1e23a6",
     "semantic_hash": ""
   },
   "src/components/Footer.astro": {
@@ -48,21 +48,21 @@
     "semantic_hash": ""
   },
   "src/components/Header.astro": {
-    "mtime": 1791638564.847393,
-    "seen": 1791638574.73206,
-    "ast_hash": "d24a6d08204cc8cd7c5b61fb0f1d5352",
+    "mtime": 1792243030.3360262,
+    "seen": 1795912362.4406548,
+    "ast_hash": "215822e0ed9e1c9a018c2ffe117b2cdc",
     "semantic_hash": ""
   },
   "src/components/Intro.astro": {
-    "mtime": 1791642819.6991315,
-    "seen": 1791643106.9846106,
-    "ast_hash": "e7daf241497cbed387a044b310ce7d90",
+    "mtime": 1795913904.1687722,
+    "seen": 1795914136.191627,
+    "ast_hash": "ef960989ff84feb74c9e1c5837508396",
     "semantic_hash": ""
   },
   "src/components/Modal.astro": {
-    "mtime": 1792242185.4838405,
-    "seen": 1792242511.0168009,
-    "ast_hash": "651322b68bdbcc9446a0f1aff76bf820",
+    "mtime": 1795914089.4797325,
+    "seen": 1795914136.1916335,
+    "ast_hash": "72cae43beebfcf79636381d04c2961da",
     "semantic_hash": ""
   },
   "src/components/Preloader.astro": {
@@ -72,15 +72,15 @@
     "semantic_hash": ""
   },
   "src/components/ProjectsCarrousel.astro": {
-    "mtime": 1792242175.905635,
-    "seen": 1792242511.0168104,
-    "ast_hash": "4a79458c6ced90d1f77d34b9d2410ffc",
+    "mtime": 1795914089.3277392,
+    "seen": 1795914136.1916401,
+    "ast_hash": "7325be707bb9230390bf657f20538b66",
     "semantic_hash": ""
   },
   "src/components/ScrollBrand.astro": {
-    "mtime": 1791124820.898401,
-    "seen": 1791638513.1089823,
-    "ast_hash": "9a6e292a2b76a724564117a942009c87",
+    "mtime": 1792243154.765437,
+    "seen": 1795912362.4406636,
+    "ast_hash": "895081c219b7080b3fcc350b0c4772b0",
     "semantic_hash": ""
   },
   "src/components/SectionContainer.astro": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "src/layouts/Layout.astro": {
-    "mtime": 1792242316.4135487,
-    "seen": 1792242511.0169137,
-    "ast_hash": "3c1167bd400669ac2bf8d746898e6166",
+    "mtime": 1795912347.3671756,
+    "seen": 1795912362.440712,
+    "ast_hash": "58351dcbdc89244d0de535c49de8c18c",
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
@@ -281,22 +281,10 @@
     "ast_hash": "c5e4feeda235ae43c363d0fbb24ab129",
     "semantic_hash": ""
   },
-  "src/script/heroAnimation.js": {
-    "mtime": 1753286601.397027,
-    "seen": 1791638513.10902,
-    "ast_hash": "d10fc878406c5a31e892cb78862df15d",
-    "semantic_hash": ""
-  },
-  "tailwind.config.mjs": {
-    "mtime": 1753286601.397027,
-    "seen": 1791638513.109021,
-    "ast_hash": "4108f02387abab4c61b10aecbf27f335",
-    "semantic_hash": ""
-  },
   "tsconfig.json": {
-    "mtime": 1753286601.397027,
-    "seen": 1791638513.1090217,
-    "ast_hash": "9e3939b535a72e11cc6943fc09b5919b",
+    "mtime": 1795912265.5597134,
+    "seen": 1795912362.4407153,
+    "ast_hash": "f616072c6f3a80ca7d1b5f73e22a4989",
     "semantic_hash": ""
   },
   "README.md": {
@@ -474,15 +462,15 @@
     "semantic_hash": ""
   },
   "src/components/AboutMe.astro": {
-    "mtime": 1792242109.6126118,
-    "seen": 1792242511.0167742,
-    "ast_hash": "570fccb19b4446d0b80ea4a951c5f029",
+    "mtime": 1795912216.283215,
+    "seen": 1795912362.440648,
+    "ast_hash": "43a64b1f6b70405d34766d898eee3add",
     "semantic_hash": ""
   },
   "src/components/JourneyTimeline.astro": {
-    "mtime": 1792242532.885456,
-    "seen": 1792242540.2232685,
-    "ast_hash": "8a66ad5cb7fc48c560852d4a22457464",
+    "mtime": 1795914451.2847626,
+    "seen": 1795914457.768889,
+    "ast_hash": "1bbf3477cecf9743ac7c39284ebc530d",
     "semantic_hash": ""
   },
   "src/constants/journey.ts": {

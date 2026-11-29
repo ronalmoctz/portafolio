@@ -192,7 +192,6 @@ const categories = ["all", "backend", "frontend", "figma", "redes"];
       returnFocusTo = trigger;
       modal.setAttribute("aria-label", language === "en" ? "Project details" : "Detalles del proyecto");
       modal.querySelector(".modal-header-path").textContent = `ronal@portfolio:~/projects/${String(index + 1).padStart(2, "0")}`;
-      modal.removeAttribute("data-closing");
       modalBody.innerHTML = `
         <section class="project-detail">
           <div class="project-detail-image"><img src="${item.image}" alt="${title}" loading="lazy" decoding="async"></div>
@@ -205,14 +204,11 @@ const categories = ["all", "backend", "frontend", "figma", "redes"];
     }
     function closeModal() {
       if (!modal.open) return;
-      if (reduceMotion) { modal.close(); return; }
-      modal.setAttribute("data-closing", "");
-      window.setTimeout(() => { if (modal.open) modal.close(); }, 270);
+      modal.close();
     }
     detailButtons.forEach((button) => button.addEventListener("click", () => openProject(Number(button.dataset.projectIndex), button)));
     closeBtn?.addEventListener("click", closeModal);
     modal?.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
-    modal?.addEventListener("cancel", (event) => { event.preventDefault(); closeModal(); });
     modal?.addEventListener("close", () => {
       returnFocusTo?.focus();
       returnFocusTo = null;

@@ -123,7 +123,6 @@ import SectionHeading from "./SectionHeading.astro";
       activeTrigger = trigger;
       modal.setAttribute("aria-label", isEnglish ? "Full certificate" : "Certificado completo");
       modal.querySelector(".modal-header-path").textContent = `ronal@portfolio:~/certificates/${String(index + 1).padStart(2, "0")}`;
-      modal.removeAttribute("data-closing");
       modalBody.innerHTML = `<figure class="certificate-detail"><img src="${item.image}" alt="${title}" decoding="async"><figcaption><h2>${title}</h2><p>${description}</p></figcaption></figure>`;
       modal.showModal();
       closeButton?.focus();
@@ -134,9 +133,7 @@ import SectionHeading from "./SectionHeading.astro";
     }
     function closeCertificate() {
       if (!modal.open) return;
-      if (reduceMotion) { modal.close(); return; }
-      modal.setAttribute("data-closing", "");
-      window.setTimeout(() => { if (modal.open) modal.close(); }, 270);
+      modal.close();
     }
     certificates.forEach((card) => {
       const open = () => openCertificate(Number(card.dataset.certificateIndex), card);
@@ -147,7 +144,6 @@ import SectionHeading from "./SectionHeading.astro";
     });
     closeButton?.addEventListener("click", closeCertificate);
     modal?.addEventListener("click", (event) => { if (event.target === modal) closeCertificate(); });
-    modal?.addEventListener("cancel", (event) => { event.preventDefault(); closeCertificate(); });
     modal?.addEventListener("close", restoreAfterClose);
     document.addEventListener("portfolio:languagechange", (event) => updateCardLabels(event.detail.language));
     updateCardLabels();

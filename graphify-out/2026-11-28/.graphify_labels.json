@@ -1,0 +1,22 @@
+{
+  "0": "package.json",
+  "1": "CertificatesCarrousel.astro",
+  "2": "Layout.astro",
+  "3": "ScrollBrand.astro",
+  "4": "Intro.astro",
+  "5": "tsconfig.json",
+  "6": "scripts",
+  "7": "JourneyTimeline.astro",
+  "8": "ProjectsCarrousel.astro",
+  "9": "ThemeToggle.astro",
+  "10": "ButtonCV.astro",
+  "11": "🚀 Portafolio Personal - Astro + Three.js",
+  "12": "SocialLink.astro",
+  "13": "CloseIcon.astro",
+  "14": "GithubIcon.astro",
+  "15": "LinkedinIcon.astro",
+  "16": "MenuIcon.astro",
+  "17": "OpenArrow.astro",
+  "18": "ShareIcon.astro",
+  "19": "XIcon.astro"
+}

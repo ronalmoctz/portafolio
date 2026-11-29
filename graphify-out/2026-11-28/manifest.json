@@ -1,0 +1,536 @@
+{
+  ".vscode/extensions.json": {
+    "mtime": 1753286601.353725,
+    "seen": 1791638513.1089609,
+    "ast_hash": "3adedb22d082dbd1ebb00b75d21403aa",
+    "semantic_hash": ""
+  },
+  ".vscode/launch.json": {
+    "mtime": 1753286601.353725,
+    "seen": 1791638513.1089656,
+    "ast_hash": "60493763dcbc2d109e57da86d997602a",
+    "semantic_hash": ""
+  },
+  "astro.config.mjs": {
+    "mtime": 1795912347.3149152,
+    "seen": 1795912362.4406445,
+    "ast_hash": "4755de95c00bbd8f1e7b530a3cefd388",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1795913904.2661755,
+    "seen": 1795914136.1916025,
+    "ast_hash": "14e544bf5ac806ccac6857b7c8bb2443",
+    "semantic_hash": ""
+  },
+  "src/components/ButtonCV.astro": {
+    "mtime": 1792242316.466349,
+    "seen": 1792242511.0167787,
+    "ast_hash": "e92f62f047372c4e06b7d8dfbaeb2069",
+    "semantic_hash": ""
+  },
+  "src/components/CertificatesCarrousel.astro": {
+    "mtime": 1795914089.4017873,
+    "seen": 1795914136.1916146,
+    "ast_hash": "2ce3630acb99b539b6618dea3da0763d",
+    "semantic_hash": ""
+  },
+  "src/components/ContactLinks.astro": {
+    "mtime": 1795910691.4114983,
+    "seen": 1795912362.4406526,
+    "ast_hash": "df0455980e4135a7844233557f1e23a6",
+    "semantic_hash": ""
+  },
+  "src/components/Footer.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1089754,
+    "ast_hash": "45a738a4a886106765e70ab733cc571d",
+    "semantic_hash": ""
+  },
+  "src/components/Header.astro": {
+    "mtime": 1792243030.3360262,
+    "seen": 1795912362.4406548,
+    "ast_hash": "215822e0ed9e1c9a018c2ffe117b2cdc",
+    "semantic_hash": ""
+  },
+  "src/components/Intro.astro": {
+    "mtime": 1795913904.1687722,
+    "seen": 1795914136.191627,
+    "ast_hash": "ef960989ff84feb74c9e1c5837508396",
+    "semantic_hash": ""
+  },
+  "src/components/Modal.astro": {
+    "mtime": 1795914089.4797325,
+    "seen": 1795914136.1916335,
+    "ast_hash": "72cae43beebfcf79636381d04c2961da",
+    "semantic_hash": ""
+  },
+  "src/components/Preloader.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.10898,
+    "ast_hash": "ce19a59ef2c3b1b057fe1ee68b949fea",
+    "semantic_hash": ""
+  },
+  "src/components/ProjectsCarrousel.astro": {
+    "mtime": 1795914089.3277392,
+    "seen": 1795914136.1916401,
+    "ast_hash": "7325be707bb9230390bf657f20538b66",
+    "semantic_hash": ""
+  },
+  "src/components/ScrollBrand.astro": {
+    "mtime": 1792243154.765437,
+    "seen": 1795912362.4406636,
+    "ast_hash": "895081c219b7080b3fcc350b0c4772b0",
+    "semantic_hash": ""
+  },
+  "src/components/SectionContainer.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1089833,
+    "ast_hash": "602effc834c94f7bb98f2d23c8d53eb6",
+    "semantic_hash": ""
+  },
+  "src/components/SocialLink.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1089842,
+    "ast_hash": "104b8e04a1d7005a20bb86beab6b5a1d",
+    "semantic_hash": ""
+  },
+  "src/components/ThemeToggle.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1089854,
+    "ast_hash": "13dee20ae3e591480821a5456f5fca86",
+    "semantic_hash": ""
+  },
+  "src/constants/certificates.ts": {
+    "mtime": 1791122990.3188453,
+    "seen": 1791638513.1089876,
+    "ast_hash": "3acc230eac9b578ab4e215c9d5ca0f4a",
+    "semantic_hash": ""
+  },
+  "src/constants/projects.ts": {
+    "mtime": 1791120175.5674946,
+    "seen": 1791638513.108989,
+    "ast_hash": "c2653d4f12ea16ee243be2cdbc7b5095",
+    "semantic_hash": ""
+  },
+  "src/icons/AstroIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.10899,
+    "ast_hash": "d684d03c9b7a236bba2bf7bdf5b03ffc",
+    "semantic_hash": ""
+  },
+  "src/icons/Bashlicons.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1089911,
+    "ast_hash": "f75a8f62d7baf5761518b9f817044784",
+    "semantic_hash": ""
+  },
+  "src/icons/CSSIscon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1089923,
+    "ast_hash": "410bd408e04c682f150fcd931f4cf2ee",
+    "semantic_hash": ""
+  },
+  "src/icons/CiscoIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1089933,
+    "ast_hash": "d73430d49a7916be517f938fbf74e5b5",
+    "semantic_hash": ""
+  },
+  "src/icons/CloseIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1089942,
+    "ast_hash": "6be2944b7d9367b38f3383db5638c4e4",
+    "semantic_hash": ""
+  },
+  "src/icons/Download.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.108995,
+    "ast_hash": "a2dbf0a3f204d079c55b8ceda1f6c1a4",
+    "semantic_hash": ""
+  },
+  "src/icons/ExpressIcons.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1089962,
+    "ast_hash": "40c15aabe2760ff9caf75a13f8107dc7",
+    "semantic_hash": ""
+  },
+  "src/icons/FigmaIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.108997,
+    "ast_hash": "cda3da72415f2cb52fcda840f81caca6",
+    "semantic_hash": ""
+  },
+  "src/icons/GitbashIcons.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.108998,
+    "ast_hash": "90d698c77fa2566f95828e12c035f5c6",
+    "semantic_hash": ""
+  },
+  "src/icons/GithubIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1089995,
+    "ast_hash": "2188adceac29e0c9d239f52e86a45ab6",
+    "semantic_hash": ""
+  },
+  "src/icons/HTMLIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090004,
+    "ast_hash": "bb9fc2b68c105cefc01e4397a690e9e4",
+    "semantic_hash": ""
+  },
+  "src/icons/JavaScriptIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090014,
+    "ast_hash": "cf0d78731b9fdd961e2bf4e5fad3e528",
+    "semantic_hash": ""
+  },
+  "src/icons/Language-hiragana.astro": {
+    "mtime": 1791121718.5155957,
+    "seen": 1791638513.1090026,
+    "ast_hash": "68d703deeb8c6720d7b0cbea3675e251",
+    "semantic_hash": ""
+  },
+  "src/icons/LeftArrow.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090038,
+    "ast_hash": "f6b239786f3575925ed8dd768259e496",
+    "semantic_hash": ""
+  },
+  "src/icons/LinkedinIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090047,
+    "ast_hash": "26bb7f60523a721997a1aa99111bbe82",
+    "semantic_hash": ""
+  },
+  "src/icons/MenuIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.109006,
+    "ast_hash": "e21bc7fbb307f37f6f1ef5d5bbc20b78",
+    "semantic_hash": ""
+  },
+  "src/icons/MoonIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.109007,
+    "ast_hash": "138a53771c01335c96750bf2360bd3f9",
+    "semantic_hash": ""
+  },
+  "src/icons/MySQLIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090076,
+    "ast_hash": "0742cd550e5d774abebe6857e6b073e6",
+    "semantic_hash": ""
+  },
+  "src/icons/OpenArrow.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090086,
+    "ast_hash": "58a1d18ae4fb7ddc689e70f427144dd2",
+    "semantic_hash": ""
+  },
+  "src/icons/ReactIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090097,
+    "ast_hash": "af8d4832b34c1b06bba6ce5d836fddd9",
+    "semantic_hash": ""
+  },
+  "src/icons/RightArrow.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090105,
+    "ast_hash": "b5f37e682dd361d921afc93021558e50",
+    "semantic_hash": ""
+  },
+  "src/icons/ShareIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090114,
+    "ast_hash": "efdb49170cacef0cf5a96405b6635898",
+    "semantic_hash": ""
+  },
+  "src/icons/SunIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090138,
+    "ast_hash": "fa5f054533a1bd7f5a07de1114c9ee4d",
+    "semantic_hash": ""
+  },
+  "src/icons/SystemIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090145,
+    "ast_hash": "b785bbb051a2af1a059d403387aaa404",
+    "semantic_hash": ""
+  },
+  "src/icons/TailwindIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090155,
+    "ast_hash": "fb3587af25000d2c79ded13593e49492",
+    "semantic_hash": ""
+  },
+  "src/icons/XIcon.astro": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090167,
+    "ast_hash": "ff7a8c9af1ea8d51f00a3b9be8ac0cc7",
+    "semantic_hash": ""
+  },
+  "src/layouts/Layout.astro": {
+    "mtime": 1795912347.3671756,
+    "seen": 1795912362.440712,
+    "ast_hash": "58351dcbdc89244d0de535c49de8c18c",
+    "semantic_hash": ""
+  },
+  "src/pages/index.astro": {
+    "mtime": 1791643803.9288878,
+    "seen": 1791643828.8951085,
+    "ast_hash": "c5e4feeda235ae43c363d0fbb24ab129",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1795912265.5597134,
+    "seen": 1795912362.4407153,
+    "ast_hash": "f616072c6f3a80ca7d1b5f73e22a4989",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1753289099.613894,
+    "seen": 1791638513.1090226,
+    "ast_hash": "b6a51a154083a6e10b055c925ba01d57",
+    "semantic_hash": ""
+  },
+  "public/CV/CV_RONALDO_MOCTEZUMA.pdf": {
+    "mtime": 1753287008.5016868,
+    "seen": 1791638513.1090238,
+    "ast_hash": "28cffbd6de8e478f71544bb3b8be95f4",
+    "semantic_hash": ""
+  },
+  "public/api-integration.webp": {
+    "mtime": 1753286601.358055,
+    "seen": 1791638513.1090245,
+    "ast_hash": "858cb82b47e57d025fde0a36e8dcf0f8",
+    "semantic_hash": ""
+  },
+  "public/favicon.svg": {
+    "mtime": 1753286601.3667157,
+    "seen": 1791638513.1090257,
+    "ast_hash": "4cb2bdc614cfef3ec4a33a8661edb5dd",
+    "semantic_hash": ""
+  },
+  "public/optimized/Hacktaon-img.webp": {
+    "mtime": 1791120184.6789255,
+    "seen": 1791638513.109027,
+    "ast_hash": "abc23aa1ffcc666b4e18812025180ff6",
+    "semantic_hash": ""
+  },
+  "public/optimized/ccna-empresarial.webp": {
+    "mtime": 1791120184.8392155,
+    "seen": 1791638513.1090279,
+    "ast_hash": "8b362d33453bb0a7eb0e1725f3ff523b",
+    "semantic_hash": ""
+  },
+  "public/optimized/cisco-iot.webp": {
+    "mtime": 1791120184.790876,
+    "seen": 1791638513.1090288,
+    "ast_hash": "ed87b40464c2a48f48fd1ac2e06df7c6",
+    "semantic_hash": ""
+  },
+  "public/optimized/cisco-simulation.webp": {
+    "mtime": 1791120184.7263067,
+    "seen": 1791638513.1090298,
+    "ast_hash": "ed86fdb234950a56a423113f0d12b819",
+    "semantic_hash": ""
+  },
+  "public/optimized/db-chart.webp": {
+    "mtime": 1791120184.6394904,
+    "seen": 1791638513.109031,
+    "ast_hash": "cc6c0398558b4f8b3f9379ba53abdf1a",
+    "semantic_hash": ""
+  },
+  "public/optimized/granjas-figma.webp": {
+    "mtime": 1791120184.7245157,
+    "seen": 1791638513.109032,
+    "ast_hash": "5232165924cdb17e1e98b5d4bb1f8650",
+    "semantic_hash": ""
+  },
+  "public/optimized/granjas-web.webp": {
+    "mtime": 1791120184.7358754,
+    "seen": 1791638513.1090329,
+    "ast_hash": "ef84dd070a5a28538634fac77402ef97",
+    "semantic_hash": ""
+  },
+  "public/optimized/house_project.webp": {
+    "mtime": 1791120184.6928852,
+    "seen": 1791638513.109034,
+    "ast_hash": "7ee55276092b3651b8a5bad1cc04ecd2",
+    "semantic_hash": ""
+  },
+  "public/optimized/intro-ccna.webp": {
+    "mtime": 1791120184.8598406,
+    "seen": 1791638513.109035,
+    "ast_hash": "3a971f8c06c2a6968145e40dbefc6f02",
+    "semantic_hash": ""
+  },
+  "public/optimized/java_pract.webp": {
+    "mtime": 1791120184.6514904,
+    "seen": 1791638513.1090357,
+    "ast_hash": "b44ea9a19a6014dd810aa2fddd896fd7",
+    "semantic_hash": ""
+  },
+  "public/optimized/linux-cisco.webp": {
+    "mtime": 1791120184.8042035,
+    "seen": 1791638513.1090367,
+    "ast_hash": "2bbe925a9bf7828b853cf5cfe1cf2c18",
+    "semantic_hash": ""
+  },
+  "public/optimized/python-cisco.webp": {
+    "mtime": 1791120184.876315,
+    "seen": 1791638513.109038,
+    "ast_hash": "8130dcddf8ae70f52eec8ee0ca64e7c6",
+    "semantic_hash": ""
+  },
+  "public/optimized/quita_rivera.webp": {
+    "mtime": 1791120184.921875,
+    "seen": 1791638513.109039,
+    "ast_hash": "d29ffb9327e0bf71246e1b37b199ef44",
+    "semantic_hash": ""
+  },
+  "public/optimized/secusity-cisco.webp": {
+    "mtime": 1791120184.8392155,
+    "seen": 1791638513.10904,
+    "ast_hash": "ecd2afb41864a8f0455b14409f1e9100",
+    "semantic_hash": ""
+  },
+  "public/optimized/upfim-web.webp": {
+    "mtime": 1791120184.6274252,
+    "seen": 1791638513.109041,
+    "ast_hash": "3aaca1b4b66a6e50345b48fe5a253dc2",
+    "semantic_hash": ""
+  },
+  "public/optimized/web-books.webp": {
+    "mtime": 1791120184.990703,
+    "seen": 1791638513.109042,
+    "ast_hash": "425e8a797ea3cae70ed0cfb07219ee99",
+    "semantic_hash": ""
+  },
+  "public/profile-photo.webp": {
+    "mtime": 1753286601.3710458,
+    "seen": 1791638513.109043,
+    "ast_hash": "b63e324227b81c1b71b0f0f7032402ec",
+    "semantic_hash": ""
+  },
+  "public/rest-api.webp": {
+    "mtime": 1753461597.0660968,
+    "seen": 1791638513.1090436,
+    "ast_hash": "330cbd47d3df1171bd3fa88d4ab24961",
+    "semantic_hash": ""
+  },
+  "src/assets/Cisco_logo.webp": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090448,
+    "ast_hash": "d07bbc97f7bc9b002cf1cc9aa147fecd",
+    "semantic_hash": ""
+  },
+  "src/assets/CloseIcon.svg": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090457,
+    "ast_hash": "247d506b184930d8dce071b0914f4485",
+    "semantic_hash": ""
+  },
+  "src/assets/LinkIcon.svg": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090467,
+    "ast_hash": "9cde014989fe14d26c23917eb728c937",
+    "semantic_hash": ""
+  },
+  "src/assets/TOEFL_logo_2024.webp": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.109048,
+    "ast_hash": "be27f816056938b0b6c0016a00ae1826",
+    "semantic_hash": ""
+  },
+  "src/assets/astro.svg": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.109049,
+    "ast_hash": "d26c3520f1f016bad745392df8b5fae5",
+    "semantic_hash": ""
+  },
+  "src/assets/ndg_logo_p.webp": {
+    "mtime": 1753286601.397027,
+    "seen": 1791638513.1090498,
+    "ast_hash": "ce60e28012f1238529c75e2bcbd0b1d2",
+    "semantic_hash": ""
+  },
+  "src/components/PortfolioCard.astro": {
+    "mtime": 1791643211.8050568,
+    "seen": 1791643215.5039725,
+    "ast_hash": "1717a0cfcf2e728616915b06e564e30f",
+    "semantic_hash": ""
+  },
+  "src/components/AboutMe.astro": {
+    "mtime": 1795912216.283215,
+    "seen": 1795912362.440648,
+    "ast_hash": "43a64b1f6b70405d34766d898eee3add",
+    "semantic_hash": ""
+  },
+  "src/components/JourneyTimeline.astro": {
+    "mtime": 1795914079.1682036,
+    "seen": 1795914136.1916304,
+    "ast_hash": "b2bca4cfed4e12195cd9299266634dd3",
+    "semantic_hash": ""
+  },
+  "src/constants/journey.ts": {
+    "mtime": 1792241289.5992563,
+    "seen": 1792241420.3868136,
+    "ast_hash": "31a63c5373722526252482176c47891e",
+    "semantic_hash": ""
+  },
+  "src/components/SectionHeading.astro": {
+    "mtime": 1792242101.5386117,
+    "seen": 1792242511.0168216,
+    "ast_hash": "c8420600d1fb9a8e039948d4273ed40d",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-11-29T00-59-08-615Z.yml": {
+    "mtime": 1795913948.6172214,
+    "seen": 1795914136.1917384,
+    "ast_hash": "3a2054cc535301fff516702f475b8015",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-11-29T00-59-47-450Z.yml": {
+    "mtime": 1795913987.452267,
+    "seen": 1795914136.191741,
+    "ast_hash": "dfdf8286cc4882047fc7107185074bd2",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-11-29T01-00-22-937Z.yml": {
+    "mtime": 1795914022.9383986,
+    "seen": 1795914136.1917431,
+    "ast_hash": "a4a37b6cbc42391a46ed5c0df8ff04c3",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-11-29T01-00-35-653Z.yml": {
+    "mtime": 1795914035.654931,
+    "seen": 1795914136.191745,
+    "ast_hash": "63b016506bd650f7d0bfb3d5c0019036",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/element-2026-11-29T00-59-19-746Z.png": {
+    "mtime": 1795913959.7486944,
+    "seen": 1795914136.191754,
+    "ast_hash": "94d3107f2ad269beb8e0456d1abc2ed9",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/element-2026-11-29T00-59-19-928Z.png": {
+    "mtime": 1795913959.9295878,
+    "seen": 1795914136.1917622,
+    "ast_hash": "410fae2bac531e23752969c1ffd2ecd4",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/element-2026-11-29T00-59-51-471Z.png": {
+    "mtime": 1795913991.4728334,
+    "seen": 1795914136.1917653,
+    "ast_hash": "fb209b44f638d58384df1a525b0492c5",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/element-2026-11-29T01-00-46-898Z.png": {
+    "mtime": 1795914046.8994222,
+    "seen": 1795914136.1917675,
+    "ast_hash": "4ab743ce7e4433a170d9c54b76b1c375",
+    "semantic_hash": ""
+  }
+}

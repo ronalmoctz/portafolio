@@ -15,15 +15,13 @@ const { id = "modal", maxWidth = "max-w-3xl", headerPath = "ronal@portfolio:~ / 
 </dialog>
 
 <style is:global>
-  .modal-overlay { position: fixed; inset: 0; display: none; width: auto; height: auto; max-width: none; max-height: none; margin: auto; padding: clamp(12px, 3vw, 28px); place-items: center; overflow: hidden; overscroll-behavior: contain; border: 0; background: transparent; color: inherit; opacity: 0; transition: opacity 280ms cubic-bezier(.23,1,.32,1), display 280ms, overlay 280ms; transition-behavior: allow-discrete; }
+  .modal-overlay { position: fixed; inset: 0; display: none; width: auto; height: auto; max-width: none; max-height: none; margin: auto; padding: clamp(12px, 3vw, 28px); place-items: center; overflow: hidden; overscroll-behavior: contain; border: 0; background: transparent; color: inherit; opacity: 0; transition: opacity 180ms cubic-bezier(.4,0,1,1), display 180ms, overlay 180ms; transition-behavior: allow-discrete; }
   .modal-overlay[open] { display: grid; opacity: 1; }
-  .modal-overlay[open][data-closing] { opacity: 0; transition-duration: 220ms; transition-timing-function: cubic-bezier(.4,0,1,1); }
-  .modal-overlay::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgb(0 0 0 / .78); backdrop-filter: blur(10px); transition: background-color 280ms ease, backdrop-filter 280ms ease, display 280ms, overlay 280ms; transition-behavior: allow-discrete; }
-  .modal-overlay:not([open])::backdrop { background: transparent; backdrop-filter: blur(0); }
-  .modal-overlay[open][data-closing]::backdrop { background: transparent; backdrop-filter: blur(0); transition-duration: 220ms; transition-timing-function: ease-in; }
-  @starting-style { .modal-overlay[open] { opacity: 0; } .modal-overlay[open]::backdrop { background: transparent; backdrop-filter: blur(0); } .modal-overlay[open] .modal-panel { opacity: 0; transform: translateY(18px) scale(.98); filter: blur(10px); clip-path: inset(6% 4% round 25px); } }
-  .modal-panel { width: min(100%, 64rem); max-height: min(88dvh, 900px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; border: 1px solid rgb(255 255 255 / .12); border-radius: 20px; background: #10151e; box-shadow: 0 28px 90px -35px rgb(0 0 0 / .9); scrollbar-width: none; opacity: 1; transform: translateY(0) scale(1); filter: blur(0); clip-path: inset(0 round 20px); transition: opacity 300ms cubic-bezier(.23,1,.32,1), transform 300ms cubic-bezier(.23,1,.32,1), filter 280ms ease, clip-path 300ms cubic-bezier(.23,1,.32,1); }
-  .modal-overlay[open][data-closing] .modal-panel { opacity: 0; transform: translateY(18px) scale(.98); filter: blur(10px); clip-path: inset(6% 4% round 25px); transition-duration: 260ms; transition-timing-function: cubic-bezier(.4,0,1,1); }
+  .modal-overlay::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgb(0 0 0 / .78); backdrop-filter: blur(10px); transition: background-color 180ms cubic-bezier(.4,0,1,1), display 180ms, overlay 180ms; transition-behavior: allow-discrete; }
+  .modal-overlay:not([open])::backdrop { background: transparent; }
+  @starting-style { .modal-overlay[open] { opacity: 0; } .modal-overlay[open]::backdrop { background: transparent; } .modal-overlay[open] .modal-panel { opacity: 0; transform: translateY(7px) scale(.985); } }
+  .modal-panel { width: min(100%, 64rem); max-height: min(88dvh, 900px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; border: 1px solid rgb(255 255 255 / .12); border-radius: 20px; background: #10151e; box-shadow: 0 28px 90px -35px rgb(0 0 0 / .9); scrollbar-width: none; opacity: 1; transform: translateY(0) scale(1); transition: opacity 180ms cubic-bezier(.4,0,1,1), transform 180ms cubic-bezier(.4,0,1,1); }
+  .modal-overlay:not([open]) .modal-panel { opacity: 0; transform: translateY(7px) scale(.985); }
   .modal-panel::-webkit-scrollbar { display: none; }
   .modal-header { position: sticky; top: 0; z-index: 1; display: flex; height: 48px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(255 255 255 / .08); background: rgb(13 17 24 / .96); padding: 0 14px 0 18px; }
   .modal-header-path { color: rgb(180 199 216 / .62); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -50,5 +48,5 @@ const { id = "modal", maxWidth = "max-w-3xl", headerPath = "ronal@portfolio:~ / 
   .journey-detail h3 { margin: 6px 0 -4px; color: #e5edf6; font-size: .88rem; font-weight: 600; }
   .journey-detail-tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .journey-detail-tags span { border: 1px solid rgb(255 255 255 / .15); border-radius: 999px; background: rgb(17 24 39 / .58); padding: 6px 11px; color: #d1d5db; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
-  @media (prefers-reduced-motion: reduce) { .modal-overlay, .modal-overlay::backdrop, .modal-panel { transition: none; transform: none; filter: none; clip-path: none; } }
+  @media (prefers-reduced-motion: reduce) { .modal-overlay, .modal-overlay::backdrop, .modal-panel { transition: none; transform: none; } }
 </style>

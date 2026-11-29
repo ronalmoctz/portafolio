@@ -6,10 +6,7 @@ import SectionContainer from "./SectionContainer.astro";
 <SectionContainer>
   <h1 class="sr-only" data-i18n="hero-heading">Ronaldo Moctezuma — desarrollador web</h1>
   <div class="intro-stage">
-    <div class="intro-backdrop" aria-hidden="true">
-      <div class="intro-glow"></div>
-      <div class="intro-grain"></div>
-    </div>
+    <div class="intro-backdrop" aria-hidden="true"></div>
     <section class="intro-canvas-container" id="textContainer" aria-hidden="true">
       <span class="intro-fallback">RONALDO<br />MOCTEZUMA</span>
     </section>
@@ -36,23 +33,6 @@ import SectionContainer from "./SectionContainer.astro";
     background: #050609;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
-  }
-  .intro-glow {
-    position: absolute;
-    inset: -12%;
-    background:
-      radial-gradient(ellipse 36% 48% at 22% 55%, rgb(30 91 211 / 0.78), transparent 76%),
-      radial-gradient(ellipse 31% 42% at 72% 48%, rgb(199 35 66 / 0.7), transparent 78%),
-      radial-gradient(ellipse 26% 34% at 52% 74%, rgb(79 43 128 / 0.38), transparent 80%);
-    transform: translate3d(0, 0, 0) scale(1.05);
-    will-change: transform;
-  }
-  .intro-grain {
-    position: absolute;
-    inset: 0;
-    background-repeat: repeat;
-    opacity: 0.14;
-    mix-blend-mode: soft-light;
   }
   .intro-actions {
     display: flex;
@@ -96,19 +76,20 @@ import SectionContainer from "./SectionContainer.astro";
       margin-top: 40px;
     }
   }
-  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
-    .intro-backdrop {
-      animation: intro-background-exit 1s linear both;
-      animation-timeline: --intro;
-      animation-range: exit 18% exit 82%;
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+      .intro-backdrop {
+        animation: intro-background-exit 1s linear both;
+        animation-timeline: --intro;
+        animation-range: exit 18% exit 82%;
+      }
+      @keyframes intro-background-exit { to { opacity: 0; } }
     }
-    @keyframes intro-background-exit { to { opacity: 0; } }
   }
   @media (prefers-reduced-motion: reduce) {
     .intro-backdrop { animation: none !important; opacity: 1; }
-    .intro-glow { will-change: auto; transform: none !important; }
   }
-  #textContainer canvas {
+  .intro-backdrop canvas {
     position: absolute;
     top: 0;
     left: 0;
@@ -120,7 +101,7 @@ import SectionContainer from "./SectionContainer.astro";
   }
   .intro-fallback {
     z-index: 1;
-    text-shadow: 0 2px 35px rgb(0 0 0 / 0.55);
+    text-shadow: 0 2px 35px rgb(0 0 0 / .55);
   }
 </style>
 <script>
@@ -133,7 +114,9 @@ import SectionContainer from "./SectionContainer.astro";
     }
 
     const textContainer = document.getElementById("textContainer");
-    if (!textContainer) return;
+    const stage = document.querySelector(".intro-stage");
+    const backdrop = document.querySelector(".intro-backdrop");
+    if (!textContainer || !(stage instanceof HTMLElement) || !(backdrop instanceof HTMLElement)) return;
 
     // Detectar si es mobile por ancho de pantalla (estándar 425px)
     const isMobile = () => window.innerWidth <= 428;
@@ -156,8 +139,8 @@ import SectionContainer from "./SectionContainer.astro";
     uniform vec2 u_mouse;
     uniform vec2 u_prevMouse;
     void main() {
-      vec2 gridUV = floor(vUv * vec2(40.0, 40.0)) / vec2(40.0, 40.0);
-      vec2 centerOfPixel = gridUV + vec2(1.0/40.0, 1.0/40.0);
+      vec2 gridUV = floor(vUv * vec2(36.4, 36.4)) / vec2(36.4, 36.4);
+      vec2 centerOfPixel = gridUV + vec2(1.0/36.4, 1.0/36.4);
       vec2 mouseDirection = u_mouse - u_prevMouse;
       vec2 pixelToMouse = centerOfPixel - u_mouse;
       float dist = length(pixelToMouse);
@@ -174,21 +157,50 @@ import SectionContainer from "./SectionContainer.astro";
       color,
       fontWeight = "100"
     ) {
-      // Reducir scaleFactor en mobile para mejor rendimiento
-      const scaleFactor = isMobile() ? 2 : 4;
-      // Usar el tamaño actual del contenedor para el canvas
-      const canvasWidth = textContainer.offsetWidth * scaleFactor;
-      const canvasHeight = textContainer.offsetHeight * scaleFactor;
+      const scaleFactor = isMobile() ? 1.5 : 2;
+      const canvasWidth = backdrop.offsetWidth * scaleFactor;
+      const canvasHeight = backdrop.offsetHeight * scaleFactor;
+      const textRect = textContainer.getBoundingClientRect();
+      const backdropRect = backdrop.getBoundingClientRect();
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
       canvas.width = canvasWidth;
       canvas.height = canvasHeight;
       ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-      ctx.fillStyle = "rgba(0,0,0,0)";
+      const blueGlow = ctx.createRadialGradient(canvasWidth * .22, canvasHeight * .55, 0, canvasWidth * .22, canvasHeight * .55, canvasWidth * .3);
+      blueGlow.addColorStop(0, "rgba(30,91,211,.5)");
+      blueGlow.addColorStop(1, "rgba(30,91,211,0)");
+      const redGlow = ctx.createRadialGradient(canvasWidth * .72, canvasHeight * .48, 0, canvasWidth * .72, canvasHeight * .48, canvasWidth * .27);
+      redGlow.addColorStop(0, "rgba(199,35,66,.44)");
+      redGlow.addColorStop(1, "rgba(199,35,66,0)");
+      const violetGlow = ctx.createRadialGradient(canvasWidth * .52, canvasHeight * .74, 0, canvasWidth * .52, canvasHeight * .74, canvasWidth * .24);
+      violetGlow.addColorStop(0, "rgba(79,43,128,.28)");
+      violetGlow.addColorStop(1, "rgba(79,43,128,0)");
+      ctx.fillStyle = blueGlow;
       ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+      ctx.fillStyle = redGlow;
+      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+      ctx.fillStyle = violetGlow;
+      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+      const grainCanvas = document.createElement("canvas");
+      grainCanvas.width = grainCanvas.height = 128;
+      const grainContext = grainCanvas.getContext("2d");
+      if (grainContext) {
+        const pixels = grainContext.createImageData(128, 128);
+        for (let i = 0; i < pixels.data.length; i += 4) {
+          const value = Math.random() * 255;
+          pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = value;
+          pixels.data[i + 3] = 255;
+        }
+        grainContext.putImageData(pixels, 0, 0);
+        ctx.globalAlpha = .045;
+        ctx.fillStyle = ctx.createPattern(grainCanvas, "repeat");
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+        ctx.globalAlpha = 1;
+      }
       // Calcular tamaño base y ajustar para que quepa en ancho y alto (mejor en mobile)
       const fontSizeRatio = isMobile() ? 0.18 : 0.22;
-      let fontSize = size || Math.floor(canvasHeight * fontSizeRatio);
+      let fontSize = size || Math.floor(textRect.height * scaleFactor * fontSizeRatio);
       ctx.font = `${fontWeight} ${fontSize}px "${font || "Recursive Variable"}"`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -196,7 +208,7 @@ import SectionContainer from "./SectionContainer.astro";
       ctx.imageSmoothingQuality = isMobile() ? "medium" : "high";
 
       // 1) Ajustar para no exceder el ancho disponible
-      const desiredMaxWidth = canvasWidth * 0.9;
+      const desiredMaxWidth = textRect.width * scaleFactor * 0.9;
       const getMaxMeasuredWidth = () =>
         Math.max(...textLines.map((line) => ctx.measureText(line).width || 0));
       while (getMaxMeasuredWidth() > desiredMaxWidth && fontSize > 10) {
@@ -207,7 +219,7 @@ import SectionContainer from "./SectionContainer.astro";
       // 2) Ajustar altura total a lo disponible
       let lineHeight = fontSize * (isMobile() ? 1.06 : 1.12);
       let totalHeight = lineHeight * textLines.length;
-      const maxTotalHeight = canvasHeight * 0.9;
+      const maxTotalHeight = textRect.height * scaleFactor * 0.9;
       if (totalHeight > maxTotalHeight) {
         const scale = maxTotalHeight / totalHeight;
         fontSize = Math.max(10, Math.floor(fontSize * scale));
@@ -219,12 +231,12 @@ import SectionContainer from "./SectionContainer.astro";
       ctx.lineWidth = fontSize * 0.01;
       textLines.forEach((line, i) => {
         const y =
-          canvasHeight / 2 - totalHeight / 2 + lineHeight * i + lineHeight / 2;
+          (textRect.top - backdropRect.top) * scaleFactor + textRect.height * scaleFactor / 2 - totalHeight / 2 + lineHeight * i + lineHeight / 2;
         for (let j = 0; j < 2; j++) {
-          ctx.strokeText(line, canvasWidth / 2, y);
+          ctx.strokeText(line, (textRect.left - backdropRect.left + textRect.width / 2) * scaleFactor, y);
         }
         ctx.fillStyle = "#fff";
-        ctx.fillText(line, canvasWidth / 2, y);
+        ctx.fillText(line, (textRect.left - backdropRect.left + textRect.width / 2) * scaleFactor, y);
       });
       return new THREE.CanvasTexture(canvas);
     }
@@ -260,33 +272,36 @@ import SectionContainer from "./SectionContainer.astro";
         alpha: true,
         powerPreference: isMobile() ? "low-power" : "high-performance",
       });
-      renderer.setSize(textContainer.offsetWidth, textContainer.offsetHeight);
+      renderer.setSize(backdrop.offsetWidth, backdrop.offsetHeight);
       // Limitar pixelRatio en mobile para mejor rendimiento
       renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, isMobile() ? 1.5 : 2)
+        Math.min(window.devicePixelRatio, isMobile() ? 1 : 1.5)
       );
-      textContainer.appendChild(renderer.domElement);
+      backdrop.appendChild(renderer.domElement);
     }
     function reloadTexture() {
       const newTex = createTextTexture(
         ["RONALDO", "MOCTEZUMA"],
         "Recursive Variable",
         null,
-        "#F7F7F7",
+        "#fff",
         "700"
       );
       planeMesh.material.uniforms.u_texture.value = newTex;
     }
+    await document.fonts.ready;
     initializeScene(
       createTextTexture(
         ["RONALDO", "MOCTEZUMA"],
         "Recursive Variable",
         null,
-        "#F7F7F7",
+        "#fff",
         "700"
       )
     );
     textContainer.classList.add("is-ready");
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let prefersReducedMotion = motionPreference.matches;
     function animateScene() {
       if (document.hidden || !isHeroVisible) {
         animationFrameId = null;
@@ -295,9 +310,6 @@ import SectionContainer from "./SectionContainer.astro";
 
       mousePosition.x += (targetMousePosition.x - mousePosition.x) * easeFactor;
       mousePosition.y += (targetMousePosition.y - mousePosition.y) * easeFactor;
-      if (introGlow) {
-        introGlow.style.transform = `translate3d(${(mousePosition.x - 0.5) * 28}px, ${(mousePosition.y - 0.5) * 18}px, 0) scale(1.05)`;
-      }
       planeMesh.material.uniforms.u_mouse.value.set(
         mousePosition.x,
         1.0 - mousePosition.y
@@ -312,28 +324,18 @@ import SectionContainer from "./SectionContainer.astro";
       }
     }
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const introGlow = document.querySelector<HTMLElement>(".intro-glow");
-    const introGrain = document.querySelector<HTMLElement>(".intro-grain");
-    if (introGrain) {
-      const grainCanvas = document.createElement("canvas");
-      grainCanvas.width = grainCanvas.height = 128;
-      const grainContext = grainCanvas.getContext("2d");
-      if (grainContext) {
-        const pixels = grainContext.createImageData(128, 128);
-        for (let i = 0; i < pixels.data.length; i += 4) {
-          const value = Math.random() * 255;
-          pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = value;
-          pixels.data[i + 3] = 255;
-        }
-        grainContext.putImageData(pixels, 0, 0);
-        introGrain.style.backgroundImage = `url(${grainCanvas.toDataURL()})`;
-      }
-    }
     let isHeroVisible = true;
     let animationFrameId = null;
+    motionPreference.addEventListener("change", () => {
+      prefersReducedMotion = motionPreference.matches;
+      if (prefersReducedMotion) {
+        if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+        renderer.render(scene, camera);
+      } else if (isHeroVisible && !document.hidden && animationFrameId === null) {
+        animateScene();
+      }
+    });
     animateScene();
 
     document.addEventListener("visibilitychange", () => {
@@ -362,34 +364,34 @@ import SectionContainer from "./SectionContainer.astro";
         animateScene();
       }
     });
-    heroVisibilityObserver.observe(textContainer);
+    heroVisibilityObserver.observe(backdrop);
 
     // Event listeners para mouse (desktop)
-    textContainer.addEventListener("mousemove", handleMouseMove);
-    textContainer.addEventListener("mouseenter", handleMouseEnter);
-    textContainer.addEventListener("mouseleave", handleMouseLeave);
+    stage.addEventListener("pointermove", handleMouseMove);
+    stage.addEventListener("pointerenter", handleMouseEnter);
+    stage.addEventListener("pointerleave", handleMouseLeave);
 
     // Event listeners para touch (mobile)
-    textContainer.addEventListener("touchstart", handleTouchStart, {
+    stage.addEventListener("touchstart", handleTouchStart, {
       passive: true,
     });
-    textContainer.addEventListener("touchmove", handleTouchMove, {
+    stage.addEventListener("touchmove", handleTouchMove, {
       passive: true,
     });
-    textContainer.addEventListener("touchend", handleTouchEnd, {
+    stage.addEventListener("touchend", handleTouchEnd, {
       passive: true,
     });
 
     function handleMouseMove(event) {
       easeFactor = 0.04;
-      const rect = textContainer.getBoundingClientRect();
+      const rect = backdrop.getBoundingClientRect();
       prevPosition = { ...targetMousePosition };
       targetMousePosition.x = (event.clientX - rect.left) / rect.width;
       targetMousePosition.y = (event.clientY - rect.top) / rect.height;
     }
     function handleMouseEnter(event) {
       easeFactor = 0.02;
-      const rect = textContainer.getBoundingClientRect();
+      const rect = backdrop.getBoundingClientRect();
       mousePosition.x = targetMousePosition.x =
         (event.clientX - rect.left) / rect.width;
       mousePosition.y = targetMousePosition.y =
@@ -404,7 +406,7 @@ import SectionContainer from "./SectionContainer.astro";
     function handleTouchStart(event) {
       if (event.touches.length > 0) {
         easeFactor = 0.02;
-        const rect = textContainer.getBoundingClientRect();
+        const rect = backdrop.getBoundingClientRect();
         const touch = event.touches[0];
         mousePosition.x = targetMousePosition.x =
           (touch.clientX - rect.left) / rect.width;
@@ -416,7 +418,7 @@ import SectionContainer from "./SectionContainer.astro";
     function handleTouchMove(event) {
       if (event.touches.length > 0) {
         easeFactor = 0.04;
-        const rect = textContainer.getBoundingClientRect();
+        const rect = backdrop.getBoundingClientRect();
         const touch = event.touches[0];
         prevPosition = { ...targetMousePosition };
         targetMousePosition.x = (touch.clientX - rect.left) / rect.width;
@@ -441,7 +443,7 @@ import SectionContainer from "./SectionContainer.astro";
     );
 
     function onWindowResize() {
-      renderer.setSize(textContainer.offsetWidth, textContainer.offsetHeight);
+      renderer.setSize(backdrop.offsetWidth, backdrop.offsetHeight);
       renderer.setPixelRatio(
         Math.min(window.devicePixelRatio, isMobile() ? 1.5 : 2)
       );
