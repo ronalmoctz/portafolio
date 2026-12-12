@@ -1,5 +1,5 @@
 ---
-import LanguageHiragana from "src/icons/Language-hiragana.astro";
+import { Languages } from "@lucide/astro";
 
 const navItems = [
   { id: "home", title: "Inicio", english: "Home", url: "/#inicio" },
@@ -10,14 +10,14 @@ const navItems = [
 ---
 
 <header class="fixed top-0 z-20 flex w-full justify-center px-3 pt-3 md:pt-6">
-  <nav aria-label="Navegación principal" data-i18n-aria="main-nav" class="nav-shell flex max-w-full items-center gap-0 rounded-full border border-white/10 bg-neutral-950/85 p-1 text-white shadow-[0_12px_36px_-20px_rgba(0,0,0,.9)] backdrop-blur-md md:gap-2">
+  <nav aria-label="Navegación principal" data-i18n-aria="main-nav" class="nav-shell glass flex max-w-full items-center gap-0 rounded-full p-1 text-white md:gap-2">
     {navItems.map((link) => (
       <a class="nav-link whitespace-nowrap rounded-full px-1.5 py-2 text-[10px] transition-colors hover:bg-white/8 hover:text-red-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:px-3 sm:text-sm" data-i18n={`nav-${link.id}`} data-es={link.title} data-en={link.english} href={link.url}>
         {link.title}
       </a>
     ))}
     <button class="language-toggle ml-1 grid size-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-sky-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300" type="button" data-active-language="es" aria-label="Cambiar idioma a English" title="Cambiar idioma a English" data-tooltip="Cambiar idioma a English">
-      <LanguageHiragana class="pointer-events-none size-4" />
+      <Languages class="pointer-events-none size-4" aria-hidden="true" />
     </button>
   </nav>
 </header>
@@ -27,7 +27,7 @@ const navItems = [
   const translations = {
     es: {
       "nav-home": "Inicio", "nav-projects": "Proyectos", "nav-about": "Sobre mí", "nav-certificates": "Certificados",
-      "language-label": "Idioma", "projects-title": "Proyectos", "about-title": "Mi Recorrido", "certificates-title": "Certificados", "hero-heading": "Ronaldo Moctezuma — desarrollador web",
+      "language-label": "Idioma", "projects-title": "Proyectos", "about-title": "Mi Recorrido", "certificates-title": "Certificados", "hero-heading": "Ronaldo Moctezuma — analista de datos y data engineer",
       "cv-open": "Ver CV", "cv-close": "Cerrar", "cv-title": "Currículum de Ronaldo Moctezuma", "cv-download": "Descargar PDF",
       "projects-command": "cargando proyectos", "details": "Ver detalles", "project-link": "Ver proyecto", "all": "Todos", "filter-projects": "Filtrar proyectos",
       "backend": "Backend", "frontend": "Frontend", "figma": "Figma", "redes": "Redes", "tech-used": "Tecnologías utilizadas:", "full-project": "Ver proyecto completo",
@@ -35,7 +35,7 @@ const navItems = [
     },
     en: {
       "nav-home": "Home", "nav-projects": "Projects", "nav-about": "About", "nav-certificates": "Certificates",
-      "language-label": "Language", "projects-title": "Selected work", "about-title": "My journey", "certificates-title": "Certificates", "hero-heading": "Ronaldo Moctezuma — web developer",
+      "language-label": "Language", "projects-title": "Selected work", "about-title": "My journey", "certificates-title": "Certificates", "hero-heading": "Ronaldo Moctezuma — data analyst and data engineer",
       "cv-open": "View resume", "cv-close": "Close", "cv-title": "Ronaldo Moctezuma resume", "cv-download": "Download PDF",
       "projects-command": "loading projects", "details": "View details", "project-link": "View project", "all": "All", "filter-projects": "Filter projects",
       "backend": "Backend", "frontend": "Frontend", "figma": "Figma", "redes": "Networking", "tech-used": "Built with:", "full-project": "Open full project",
@@ -76,10 +76,10 @@ const navItems = [
       element.setAttribute("alt", (language === "en" ? element.dataset.altEn : element.dataset.altEs) ?? "");
     });
     document.dispatchEvent(new CustomEvent("portfolio:languagechange", { detail: { language } }));
-    document.title = language === "en" ? "Ronaldo Moctezuma | Portfolio" : "Ronaldo Moctezuma | Portafolio";
+    document.title = "Ronaldo Moctezuma | Data Analyst & Data Engineer";
     document.querySelector('meta[name="description"]')?.setAttribute("content", language === "en"
-      ? "Portfolio of Ronaldo Moctezuma: web development, backend, networking and interface design projects."
-      : "Portafolio de Ronaldo Moctezuma: proyectos de desarrollo web, backend, redes y diseño de interfaces.");
+      ? "Portfolio of Ronaldo Moctezuma, data analyst and data engineer: SQL, Python, PySpark and AWS (Athena, Aurora, QuickSight) applied to financial and banking data."
+      : "Portafolio de Ronaldo Moctezuma, analista de datos y data engineer: SQL, Python, PySpark y AWS (Athena, Aurora, QuickSight) aplicados a datos financieros y bancarios.");
     try { window.localStorage.setItem("portfolio-language", language); } catch { /* Keep the current page language */ }
   }
 

@@ -1,8 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { certificateData } from "src/constants/certificates";
-import RightArrow from "src/icons/RightArrow.astro";
-import LeftArrow from "src/icons/LeftArrow.astro";
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
 import SectionContainer from "./SectionContainer.astro";
 import PortfolioCard from "./PortfolioCard.astro";
 import Modal from "./Modal.astro";
@@ -63,7 +62,7 @@ import SectionHeading from "./SectionHeading.astro";
         aria-label="Certificado anterior"
         data-i18n-aria="cert-prev"
       >
-        <LeftArrow />
+        <ChevronLeft aria-hidden="true" />
       </button>
       <button
         id="right-button"
@@ -71,7 +70,7 @@ import SectionHeading from "./SectionHeading.astro";
         aria-label="Siguiente certificado"
         data-i18n-aria="cert-next"
       >
-        <RightArrow />
+        <ChevronRight aria-hidden="true" />
       </button>
     </div>
   </div>

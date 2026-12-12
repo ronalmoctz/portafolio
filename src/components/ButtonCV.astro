@@ -1,10 +1,10 @@
 ---
-import Download from "src/icons/Download.astro";
+import { Download, X } from "@lucide/astro";
 import perosnalCV from "/CV/CV_RONALDO_MOCTEZUMA.pdf";
 ---
 
 <button id="open-cv" type="button" aria-haspopup="dialog" aria-controls="cv-dialog" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-neutral-900/80 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-black/25 transition duration-200 hover:-translate-y-0.5 hover:border-sky-300/70 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300 active:scale-[.98]">
-  <Download class="h-5 w-5 text-sky-300" />
+  <Download class="h-5 w-5 text-sky-300" aria-hidden="true" />
   <span data-i18n="cv-open">Ver CV</span>
 </button>
 
@@ -14,7 +14,7 @@ import perosnalCV from "/CV/CV_RONALDO_MOCTEZUMA.pdf";
     <div class="flex items-center gap-2">
       <a href={perosnalCV} download class="hidden rounded-full border border-white/15 px-3 py-2 text-xs text-white/80 transition hover:border-sky-300/60 hover:text-white sm:inline-flex" data-i18n="cv-download">Descargar PDF</a>
       <button id="close-cv" class="rounded-full border border-white/15 p-2 text-white/70 transition hover:border-red-300/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300" type="button" aria-label="Cerrar" data-i18n-aria="cv-close">
-        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        <X class="h-4 w-4" aria-hidden="true" stroke-width={1.8} />
       </button>
     </div>
   </div>

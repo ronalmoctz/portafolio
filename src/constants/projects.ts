@@ -62,7 +62,6 @@ export const project = [
       "Repositorio que reúne una serie de prácticas y simulaciones de redes desarrolladas en Cisco Packet Tracer, orientadas a la implementación de topologías funcionales, automatización de tareas y simulación de dispositivos IoT. Se trabajaron configuraciones de routing dinámico y estático (RIP, OSPF), segmentación mediante VLANs, NAT, DHCP, así como scripts básicos de automatización para escenarios comunes. Este conjunto de simulaciones sirvió para consolidar habilidades en infraestructura de redes, diseño lógico, troubleshooting y uso de CLI en dispositivos virtuales. El repositorio está organizado por niveles de complejidad e incluye diagramas y anotaciones para facilitar el aprendizaje y la reutilización de las prácticas.",
     tags: ["Cisco", "Redes", "Packet Tracer", "Automatizacion", "IoT"],
     category: ["Redes"],
-    tecs: ["../icons/CiscoIcon.astro"],
     link: "https://github.com/ronalmoctz/IoT-Practica",
   },
   {

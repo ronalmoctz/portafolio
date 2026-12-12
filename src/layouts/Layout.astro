@@ -4,6 +4,26 @@ import "../styles/tailwind.css";
 import Preloader from "@components/Preloader.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
+
+const title = "Ronaldo Moctezuma | Data Analyst & Data Engineer";
+const description =
+  "Portafolio de Ronaldo Moctezuma, analista de datos y data engineer: SQL, Python, PySpark y AWS (Athena, Aurora, QuickSight) aplicados a datos financieros y bancarios.";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/profile-photo.webp", Astro.site);
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ronaldo Moctezuma",
+  jobTitle: "Data Analyst",
+  url: canonical.href,
+  image: ogImage.href,
+  sameAs: [
+    "https://github.com/ronalmoctz",
+    "https://www.linkedin.com/in/ronaldo-moctezuma/",
+    "https://x.com/ithou_",
+  ],
+  knowsAbout: ["SQL", "Python", "PySpark", "AWS", "Amazon Athena", "Amazon Aurora", "Amazon QuickSight", "Looker Studio", "Excel", "PyTorch", "Data Engineering", "Financial data analysis"],
+};
 ---
 
 <!doctype html>
@@ -11,15 +31,39 @@ import Footer from "@components/Footer.astro";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portafolio de Ronaldo Moctezuma: proyectos de desarrollo web, backend, redes y diseño de interfaces."
-    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="robots" content="index, follow" />
     <meta name="generator" content={Astro.generator} />
-    <title>Ronaldo Moctezuma | Portafolio</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ronaldo Moctezuma" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Ronaldo Moctezuma" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@ithou_" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
+    <div class="page-aurora" aria-hidden="true">
+      <span class="aurora-blob aurora-blue"></span>
+      <span class="aurora-blob aurora-red"></span>
+      <span class="aurora-blob aurora-cyan"></span>
+    </div>
     <Preloader />
     <Header />
     <main
@@ -28,6 +72,9 @@ import Footer from "@components/Footer.astro";
       <slot />
     </main>
     <Footer />
+    <script>
+      import "../scripts/motion";
+    </script>
   </body>
 </html>
 
@@ -49,10 +96,84 @@ import Footer from "@components/Footer.astro";
   }
 
   body {
+    position: relative;
+    isolation: isolate;
     background: #0b0b0b;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+  }
+
+  /* Page-wide animated gradient: fixed blurred blobs that only move with transform (GPU-composited). */
+  .page-aurora {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .aurora-blob {
+    position: absolute;
+    width: 55vmax;
+    height: 55vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.22;
+    will-change: transform;
+  }
+
+  .aurora-blue {
+    top: -20vmax;
+    left: -15vmax;
+    background: radial-gradient(circle, #1d5fd6, transparent 68%);
+    animation: aurora-drift-a 26s ease-in-out infinite alternate;
+  }
+
+  .aurora-red {
+    right: -18vmax;
+    bottom: -22vmax;
+    background: radial-gradient(circle, #c0263f, transparent 68%);
+    animation: aurora-drift-b 32s ease-in-out infinite alternate;
+  }
+
+  .aurora-cyan {
+    top: 35%;
+    left: 40%;
+    width: 38vmax;
+    height: 38vmax;
+    opacity: 0.12;
+    background: radial-gradient(circle, #19b4c9, transparent 70%);
+    animation: aurora-drift-c 38s ease-in-out infinite alternate;
+  }
+
+  @keyframes aurora-drift-a {
+    to { transform: translate3d(30vw, 25vh, 0) scale(1.15); }
+  }
+
+  @keyframes aurora-drift-b {
+    to { transform: translate3d(-28vw, -30vh, 0) scale(0.9); }
+  }
+
+  @keyframes aurora-drift-c {
+    to { transform: translate3d(-35vw, 20vh, 0) scale(1.2); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora-blob { animation: none; }
+  }
+
+  /* Shared glass surface (navbar). Falls back to a solid tint where backdrop-filter is unsupported. */
+  .glass {
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(12 14 20 / 0.55);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 12px 36px -20px rgb(0 0 0 / 0.9);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass { background: rgb(12 14 20 / 0.92); }
   }
 
   /* scrollbar-color only applies to the viewport from the root element, not body */

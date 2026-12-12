@@ -1,5 +1,6 @@
 ---
 import Modal from "./Modal.astro";
+import { Layers } from "@lucide/astro";
 import type { journey } from "src/constants/journey";
 
 interface Props {
@@ -67,7 +68,7 @@ const nodeLabels = [
         data-label-es={`Abrir etapa ${index + 1}: ${item.title}`}
         data-label-en={`Open milestone ${index + 1}: ${item.titleEn}`}
       >
-        <span class="point-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.25 1 4.2v1.2l7 2.95 7-2.95V4.2L8 1.25Zm-5.1 5.4v2.1L8 10.9l5.1-2.15v-2.1L8 8.8 2.9 6.65Zm0 3.8v2.1L8 14.7l5.1-2.15v-2.1L8 12.6l-5.1-2.15Z" /></svg></span>
+        <span class="point-icon" aria-hidden="true"><Layers /></span>
         <span class="point-title" data-copy-es={nodeLabels[index].es} data-copy-en={nodeLabels[index].en}>{nodeLabels[index].es}</span>
         {index > 0 && index < 3 && <span class="point-kind" data-copy-es="experiencia" data-copy-en="experience">experiencia</span>}
         {index > 2 && <span class="point-kind" data-copy-es="proyecto" data-copy-en="project">proyecto</span>}
@@ -106,7 +107,7 @@ const nodeLabels = [
   .journey-point-2, .journey-point-4 { left: 25%; }
   .journey-point-3, .journey-point-5 { left: 75%; }
   .point-icon { display: grid; flex: 0 0 auto; width: 15px; height: 15px; place-items: center; }
-  .point-icon svg { width: 100%; height: 100%; }
+  .point-icon :global(svg) { width: 100%; height: 100%; }
   .point-title { overflow: hidden; font: 500 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-overflow: ellipsis; white-space: nowrap; }
   .point-kind { position: absolute; top: calc(100% + 8px); left: 25px; color: #7f8892; font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
   .journey-point-3 { background: #858b90; color: #17191b; }
