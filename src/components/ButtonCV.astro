@@ -8,7 +8,7 @@ import perosnalCV from "/CV/CV_RONALDO_MOCTEZUMA.pdf";
   <span data-i18n="cv-open">Ver CV</span>
 </button>
 
-<dialog id="cv-dialog" aria-labelledby="cv-dialog-title" class="cv-dialog m-auto w-[min(92vw,1000px)] max-w-none overflow-hidden rounded-2xl border border-white/12 bg-[#101113] p-0 text-white shadow-[0_32px_100px_-35px_rgba(0,0,0,.9)]">
+<dialog id="cv-dialog" data-pdf-url={perosnalCV} aria-labelledby="cv-dialog-title" class="cv-dialog m-auto w-[min(92vw,1000px)] max-w-none overflow-hidden rounded-2xl border border-white/12 bg-[#101113] p-0 text-white shadow-[0_32px_100px_-35px_rgba(0,0,0,.9)]">
   <div class="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-6">
     <h2 id="cv-dialog-title" class="text-sm font-semibold sm:text-base" data-i18n="cv-title">Currículum de Ronaldo Moctezuma</h2>
     <div class="flex items-center gap-2">
@@ -23,38 +23,41 @@ import perosnalCV from "/CV/CV_RONALDO_MOCTEZUMA.pdf";
   </div>
 </dialog>
 
-<script define:vars={{ pdfUrl: perosnalCV }}>
-  const cvDialog = document.querySelector("#cv-dialog");
-  const cvFrame = document.querySelector("#cv-frame");
-  const openCvButton = document.querySelector("#open-cv");
-  const closeCvButton = document.querySelector("#close-cv");
+<script>
+  const cvDialog = document.querySelector<HTMLDialogElement>("#cv-dialog");
+  const cvFrame = document.querySelector<HTMLIFrameElement>("#cv-frame");
+  const openCvButton = document.querySelector<HTMLButtonElement>("#open-cv");
+  const closeCvButton = document.querySelector<HTMLButtonElement>("#close-cv");
   const prefersLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let returnFocusToCv = null;
-  openCvButton?.addEventListener("click", () => {
-    if (!cvFrame.src) cvFrame.src = `${pdfUrl}#toolbar=0&navpanes=0&view=FitH`;
-    returnFocusToCv = openCvButton;
-    cvDialog.removeAttribute("data-closing");
-    cvDialog.showModal();
-    closeCvButton?.focus();
-  });
-  const closeCvDialog = () => {
-    if (!cvDialog.open) return;
-    if (prefersLessMotion) { cvDialog.close(); return; }
-    cvDialog.setAttribute("data-closing", "");
-    window.setTimeout(() => { if (cvDialog.open) cvDialog.close(); }, 270);
-  };
-  closeCvButton?.addEventListener("click", closeCvDialog);
-  cvDialog.addEventListener("click", (event) => {
-    if (event.target === cvDialog) closeCvDialog();
-  });
-  cvDialog.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    closeCvDialog();
-  });
-  cvDialog.addEventListener("close", () => {
-    returnFocusToCv?.focus();
-    returnFocusToCv = null;
-  });
+  let returnFocusToCv: HTMLElement | null = null;
+
+  if (cvDialog && cvFrame) {
+    openCvButton?.addEventListener("click", () => {
+      if (!cvFrame.src) cvFrame.src = `${cvDialog.dataset.pdfUrl}#toolbar=0&navpanes=0&view=FitH`;
+      returnFocusToCv = openCvButton;
+      cvDialog.removeAttribute("data-closing");
+      cvDialog.showModal();
+      closeCvButton?.focus();
+    });
+    const closeCvDialog = () => {
+      if (!cvDialog.open) return;
+      if (prefersLessMotion) { cvDialog.close(); return; }
+      cvDialog.setAttribute("data-closing", "");
+      window.setTimeout(() => { if (cvDialog.open) cvDialog.close(); }, 270);
+    };
+    closeCvButton?.addEventListener("click", closeCvDialog);
+    cvDialog.addEventListener("click", (event) => {
+      if (event.target === cvDialog) closeCvDialog();
+    });
+    cvDialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeCvDialog();
+    });
+    cvDialog.addEventListener("close", () => {
+      returnFocusToCv?.focus();
+      returnFocusToCv = null;
+    });
+  }
 </script>
 
 <style>

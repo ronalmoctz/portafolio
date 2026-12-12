@@ -46,8 +46,8 @@
 ## 🧑‍💻 Instalación y uso
 
 ```sh
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Abre [https://ronal-moctz.vercel.app/] para ver el portafolio en produccion.
@@ -58,9 +58,9 @@ Abre [https://ronal-moctz.vercel.app/] para ver el portafolio en produccion.
 
 | Comando            | Acción                                 |
 |--------------------|----------------------------------------|
-| `npm install`      | Instala dependencias                   |
-| `npm run dev`      | Inicia servidor local                  |
-| `npm run build`    | Compila el sitio para producción       |
+| `pnpm install`     | Instala dependencias                   |
+| `pnpm dev`      | Inicia servidor local                  |
+| `pnpm build`    | Compila el sitio para producción       |
 
 ---
 

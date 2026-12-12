@@ -1,5 +1,10 @@
 ---
 import Modal from "./Modal.astro";
+import type { journey } from "src/constants/journey";
+
+interface Props {
+  items?: typeof journey;
+}
 
 const { items = [] } = Astro.props;
 const points = [

@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { certificateData } from "src/constants/certificates";
 import RightArrow from "src/icons/RightArrow.astro";
 import LeftArrow from "src/icons/LeftArrow.astro";
@@ -40,9 +41,10 @@ import SectionHeading from "./SectionHeading.astro";
               <div class="flex flex-wrap gap-2 mt-2">
                 {certificates.icons.map((icon) => (
                   <div class="inline-flex items-center rounded-full border border-white/15 bg-[#111722] px-2 py-1">
-                    <img
-                      src={icon.src}
+                    <Image
+                      src={icon}
                       alt=""
+                      width={112}
                       class="w-10 h-7 md:w-14 md:h-8 p-1"
                     />
                   </div>
@@ -98,119 +100,89 @@ import SectionHeading from "./SectionHeading.astro";
   @media (prefers-reduced-motion: reduce) { :global(body.certificates-motion-ready) .carousel-item { opacity: 1; transform: none; filter: none; clip-path: none; } :global(body.certificates-motion-ready) .carousel-item::after { opacity: 0; } }
 </style>
 
-<script define:vars={{ certificateRecords: certificateData.map(({ title, titleEn, image, description, descriptionEn }) => ({ title, titleEn, image, description, descriptionEn })) }}>
-  document.addEventListener("DOMContentLoaded", () => {
-    const carouselContainer = document.getElementById("carousel-container");
-    const rightButton = document.getElementById("right-button");
-    const leftButton = document.getElementById("left-button");
-    const scrollAmount = 350;
-    const certificates = [...document.querySelectorAll("[data-certificate-index]")];
-    const modal = document.getElementById("certificate-modal");
-    const modalBody = document.getElementById("certificate-modal-body");
-    const closeButton = document.getElementById("close-certificate-modal");
-    let activeTrigger = null;
-    const language = () => document.documentElement.lang === "en" ? "en" : "es";
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function updateCardLabels(locale = language()) {
-      certificates.forEach((card) => card.setAttribute("aria-label", card.dataset[locale === "en" ? "labelEn" : "labelEs"]));
-    }
+<script>
+  const carouselContainer = document.getElementById("carousel-container");
+  const rightButton = document.querySelector<HTMLButtonElement>("#right-button");
+  const leftButton = document.querySelector<HTMLButtonElement>("#left-button");
+  const scrollAmount = 350;
+  const certificates = [...document.querySelectorAll<HTMLElement>("[data-certificate-index]")];
+  const modal = document.querySelector<HTMLDialogElement>("#certificate-modal");
+  const modalBody = document.getElementById("certificate-modal-body");
+  const closeButton = document.getElementById("close-certificate-modal");
+  let activeTrigger: HTMLElement | null = null;
+  const language = () => document.documentElement.lang === "en" ? "en" : "es";
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function openCertificate(index, trigger) {
-      const item = certificateRecords[index];
-      const isEnglish = language() === "en";
-      const title = isEnglish ? item.titleEn || item.title : item.title;
-      const description = isEnglish ? item.descriptionEn : item.description;
-      activeTrigger = trigger;
-      modal.setAttribute("aria-label", isEnglish ? "Full certificate" : "Certificado completo");
-      modal.querySelector(".modal-header-path").textContent = `ronal@portfolio:~/certificates/${String(index + 1).padStart(2, "0")}`;
-      modalBody.innerHTML = `<figure class="certificate-detail"><img src="${item.image}" alt="${title}" decoding="async"><figcaption><h2>${title}</h2><p>${description}</p></figcaption></figure>`;
-      modal.showModal();
-      closeButton?.focus();
-    }
-    function restoreAfterClose() {
-      activeTrigger?.focus();
-      activeTrigger = null;
-    }
-    function closeCertificate() {
-      if (!modal.open) return;
-      modal.close();
-    }
-    certificates.forEach((card) => {
-      const open = () => openCertificate(Number(card.dataset.certificateIndex), card);
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
-      });
+  function updateCardLabels(locale = language()) {
+    certificates.forEach((card) => card.setAttribute("aria-label", card.dataset[locale === "en" ? "labelEn" : "labelEs"] ?? ""));
+  }
+
+  function openCertificate(card: HTMLElement) {
+    if (!modal || !modalBody) return;
+    const isEnglish = language() === "en";
+    const copyKey = isEnglish ? "copyEn" : "copyEs";
+    const index = Number(card.dataset.certificateIndex);
+    // The card already renders both languages in data-copy-* attributes, so the modal reads from it.
+    const title = card.querySelector<HTMLElement>("h3 [data-copy-es]")?.dataset[copyKey] ?? "";
+    const description = card.querySelector<HTMLElement>("p[data-copy-es]")?.dataset[copyKey] ?? "";
+    const imageSrc = card.querySelector<HTMLImageElement>(".certificate-image")?.src ?? "";
+    activeTrigger = card;
+    modal.setAttribute("aria-label", isEnglish ? "Full certificate" : "Certificado completo");
+    const headerPath = modal.querySelector(".modal-header-path");
+    if (headerPath) headerPath.textContent = `ronal@portfolio:~/certificates/${String(index + 1).padStart(2, "0")}`;
+    const figure = document.createElement("figure");
+    figure.className = "certificate-detail";
+    const image = Object.assign(document.createElement("img"), { src: imageSrc, alt: title, decoding: "async" });
+    const caption = document.createElement("figcaption");
+    const heading = Object.assign(document.createElement("h2"), { textContent: title });
+    const paragraph = Object.assign(document.createElement("p"), { textContent: description });
+    caption.append(heading, paragraph);
+    figure.append(image, caption);
+    modalBody.replaceChildren(figure);
+    modal.showModal();
+    closeButton?.focus();
+  }
+
+  function closeCertificate() {
+    if (modal?.open) modal.close();
+  }
+
+  certificates.forEach((card) => {
+    card.addEventListener("click", () => openCertificate(card));
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openCertificate(card); }
     });
-    closeButton?.addEventListener("click", closeCertificate);
-    modal?.addEventListener("click", (event) => { if (event.target === modal) closeCertificate(); });
-    modal?.addEventListener("close", restoreAfterClose);
-    document.addEventListener("portfolio:languagechange", (event) => updateCardLabels(event.detail.language));
-    updateCardLabels();
-    if (!reduceMotion && "IntersectionObserver" in window) {
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => { entry.target.dataset.revealed = String(entry.isIntersecting); });
-      }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
-      document.body.classList.add("certificates-motion-ready");
-      certificates.forEach((card) => revealObserver.observe(card));
-    }
-
-    // Función para navegar el carousel
-    function scrollCarousel(direction) {
-      if (!carouselContainer) return;
-
-      const scrollLeft = direction === "right" ? scrollAmount : -scrollAmount;
-      carouselContainer.scrollBy({ left: scrollLeft, behavior: "smooth" });
-    }
-
-    // Función para actualizar el estado de los botones
-    function updateButtonState() {
-      if (!carouselContainer || !leftButton || !rightButton) return;
-
-      const { scrollLeft, scrollWidth, clientWidth } = carouselContainer;
-      const isAtStart = scrollLeft <= 10; // Pequeña tolerancia para valores flotantes
-      const isAtEnd = scrollLeft + clientWidth >= scrollWidth - 10;
-
-      // Actualizar estado disabled
-      leftButton.disabled = isAtStart;
-      rightButton.disabled = isAtEnd;
-
-      // Feedback visual adicional
-      if (isAtStart) {
-        leftButton.classList.add("opacity-50");
-      } else {
-        leftButton.classList.remove("opacity-50");
-      }
-
-      if (isAtEnd) {
-        rightButton.classList.add("opacity-50");
-      } else {
-        rightButton.classList.remove("opacity-50");
-      }
-    }
-
-    // Event listeners para los botones
-    if (rightButton && carouselContainer) {
-      rightButton.addEventListener("click", () => {
-        scrollCarousel("right");
-      });
-    }
-
-    if (leftButton && carouselContainer) {
-      leftButton.addEventListener("click", () => {
-        scrollCarousel("left");
-      });
-    }
-
-    // Event listeners para actualizar el estado de los botones
-    if (carouselContainer) {
-      carouselContainer.addEventListener("scroll", updateButtonState);
-      window.addEventListener("load", () => {
-        updateButtonState();
-      });
-
-      // Verificación inicial del estado
-      setTimeout(updateButtonState, 100);
-    }
   });
+  closeButton?.addEventListener("click", closeCertificate);
+  modal?.addEventListener("click", (event) => { if (event.target === modal) closeCertificate(); });
+  modal?.addEventListener("close", () => {
+    activeTrigger?.focus();
+    activeTrigger = null;
+  });
+  document.addEventListener("portfolio:languagechange", (event) => updateCardLabels((event as CustomEvent<{ language: "es" | "en" }>).detail.language));
+  updateCardLabels();
+
+  if (!reduceMotion) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { (entry.target as HTMLElement).dataset.revealed = String(entry.isIntersecting); });
+    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    document.body.classList.add("certificates-motion-ready");
+    certificates.forEach((card) => revealObserver.observe(card));
+  }
+
+  function updateButtonState() {
+    if (!carouselContainer || !leftButton || !rightButton) return;
+    const { scrollLeft, scrollWidth, clientWidth } = carouselContainer;
+    // Small tolerance for fractional scroll values.
+    leftButton.disabled = scrollLeft <= 10;
+    rightButton.disabled = scrollLeft + clientWidth >= scrollWidth - 10;
+  }
+
+  if (carouselContainer) {
+    rightButton?.addEventListener("click", () => carouselContainer.scrollBy({ left: scrollAmount, behavior: "smooth" }));
+    leftButton?.addEventListener("click", () => carouselContainer.scrollBy({ left: -scrollAmount, behavior: "smooth" }));
+    carouselContainer.addEventListener("scroll", updateButtonState, { passive: true });
+    window.addEventListener("load", updateButtonState);
+    updateButtonState();
+  }
 </script>

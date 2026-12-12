@@ -43,7 +43,7 @@ const navItems = [
     }
   };
 
-  let storedLanguage = null;
+  let storedLanguage: string | null = null;
   try { storedLanguage = window.localStorage.getItem("portfolio-language"); } catch { /* Storage may be disabled */ }
   const initialLanguage = storedLanguage === "en" ? "en" : "es";
 
@@ -60,7 +60,7 @@ const navItems = [
       if (value) element.textContent = value;
     });
     document.querySelectorAll<HTMLElement>("[data-copy-es][data-copy-en]").forEach((element) => {
-      element.textContent = language === "en" ? element.dataset.copyEn : element.dataset.copyEs;
+      element.textContent = (language === "en" ? element.dataset.copyEn : element.dataset.copyEs) ?? "";
     });
     document.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach((element) => {
       const key = element.dataset.i18nAria as keyof typeof translations.es;
@@ -73,7 +73,7 @@ const navItems = [
       if (value) element.setAttribute("title", value);
     });
     document.querySelectorAll<HTMLElement>("[data-alt-es][data-alt-en]").forEach((element) => {
-      element.setAttribute("alt", language === "en" ? element.dataset.altEn : element.dataset.altEs);
+      element.setAttribute("alt", (language === "en" ? element.dataset.altEn : element.dataset.altEs) ?? "");
     });
     document.dispatchEvent(new CustomEvent("portfolio:languagechange", { detail: { language } }));
     document.title = language === "en" ? "Ronaldo Moctezuma | Portfolio" : "Ronaldo Moctezuma | Portafolio";

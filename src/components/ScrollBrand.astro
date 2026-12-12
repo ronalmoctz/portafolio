@@ -1,59 +1,45 @@
 ---
-import MySQLIcon from "src/icons/MySQLIcon.astro";
-import ReactIcon from "src/icons/ReactIcon.astro";
-import AstroIcon from "src/icons/AstroIcon.astro";
-import FigmaIcon from "src/icons/FigmaIcon.astro";
-import CSSIscon from "src/icons/CSSIscon.astro";
-import HTMLIcon from "src/icons/HTMLIcon.astro";
-import TailwindIcon from "src/icons/TailwindIcon.astro";
-import Bashlicons from "src/icons/Bashlicons.astro";
-import GitbashIcons from "src/icons/GitbashIcons.astro";
-import CiscoIcon from "src/icons/CiscoIcon.astro";
-import ExpressIcons from "src/icons/ExpressIcons.astro";
-import JavaScriptIcon from "src/icons/JavaScriptIcon.astro";
+import { Image } from "astro:assets";
+import { ChartPie, Database, TableProperties } from "@lucide/astro";
+import python from "../assets/logos/python.svg";
+import spark from "../assets/logos/spark.svg";
+import aws from "../assets/logos/aws.svg";
+import athena from "../assets/logos/athena.svg";
+import aurora from "../assets/logos/aurora.svg";
+import quicksight from "../assets/logos/quicksight.svg";
+import excel from "../assets/logos/excel.svg";
+import pytorch from "../assets/logos/pytorch.svg";
+import claude from "../assets/logos/claude.svg";
+
+// Logos: svgl.app, Simple Icons (Spark, PyTorch, CC0) and AWS Architecture Icons (Athena, Aurora, Quick).
+// No official logo exists in those sources for generic SQL, AWS Wrangler or Looker Studio, so they use Lucide.
+const stack = [
+  { name: "SQL", icon: Database },
+  { name: "Python", logo: python },
+  { name: "PySpark", logo: spark },
+  { name: "AWS", logo: aws },
+  { name: "Athena", logo: athena },
+  { name: "Aurora", logo: aurora },
+  { name: "AWS Wrangler", icon: TableProperties },
+  { name: "QuickSight", logo: quicksight },
+  { name: "Looker Studio", icon: ChartPie },
+  { name: "Excel", logo: excel },
+  { name: "PyTorch", logo: pytorch },
+  { name: "IA · Claude", logo: claude },
+];
 ---
 
-<section>
-  <div class="scroller mx-auto max-w-[1280px] mt-12">
-    <ul
-      class="tag-list scroller__inner flex gap-4 md:gap-6 py-4 m-0 p-0 list-none"
-    >
-      <li class="p-3 md:p-4">
-        <ReactIcon class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <AstroIcon class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <ExpressIcons class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <FigmaIcon class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <MySQLIcon class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <TailwindIcon class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <CSSIscon class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <HTMLIcon class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <JavaScriptIcon class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <CiscoIcon class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <Bashlicons class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
-      <li class="p-3 md:p-4">
-        <GitbashIcons class="w-10 h-10 md:w-12 md:h-12" />
-      </li>
+<section aria-label="Stack de datos">
+  <div class="scroller mx-auto mt-12 max-w-[1280px]">
+    <ul class="tag-list scroller__inner flex gap-4 py-4 md:gap-6">
+      {stack.map(({ name, logo, icon: Icon }) => (
+        <li class="stack-item">
+          {logo
+            ? <Image src={logo} alt="" width={48} height={48} class="stack-logo" />
+            : Icon && <Icon class="stack-logo stack-logo--line" aria-hidden="true" stroke-width={1.6} />}
+          <span class="stack-name">{name}</span>
+        </li>
+      ))}
     </ul>
   </div>
 </section>
@@ -73,22 +59,53 @@ import JavaScriptIcon from "src/icons/JavaScriptIcon.astro";
     list-style: none;
   }
 
-  /* El resto del CSS se mantiene igual, solo se migraron los media queries a Tailwind */
+  .stack-item {
+    display: flex;
+    min-width: 6.5rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .stack-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+  }
+
+  .stack-logo--line {
+    color: #7dd3fc;
+  }
+
+  .stack-name {
+    color: rgb(203 213 225 / 0.8);
+    font: 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 768px) {
+    .stack-logo {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
   .scroller[data-animated="true"] {
     overflow: hidden;
-    mask: linear-gradient(
-      90deg,
-      transparent,
-      white,
-      30%,
-      white 80%,
-      transparent
-    );
+    mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
   }
+
   .scroller[data-animated="true"] .scroller__inner {
     width: max-content;
     flex-wrap: nowrap;
-    animation: scroll 32s linear infinite;
+    animation: scroll 40s linear infinite;
+  }
+
+  /* A long loop must be stoppable: hovering pauses it. */
+  .scroller[data-animated="true"]:hover .scroller__inner {
+    animation-play-state: paused;
   }
 
   @keyframes scroll {
@@ -98,26 +115,18 @@ import JavaScriptIcon from "src/icons/JavaScriptIcon.astro";
   }
 </style>
 
-<script is:inline>
-  // Si un usuario no ha optado por reduced motion, entonces agregamos la animación
+<script>
+  // Only animate when the user hasn't asked for reduced motion.
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    addAnimation();
-  }
-
-  function addAnimation() {
-    const scrollers = document.querySelectorAll(".scroller");
-    scrollers.forEach((scroller) => {
-      // add data-animated="true" to every `.scroller` on the page
-      scroller.setAttribute("data-animated", true);
-
-      // Make an array from the elements within `.scroller__inner`
-      const scrollerInner = scroller.querySelector(".scroller__inner");
-      const scrollerContent = Array.from(scrollerInner.children);
-
-      scrollerContent.forEach((item) => {
-        const duplicatedItem = item.cloneNode(true);
-        duplicatedItem.setAttribute("aria-hidden", true);
-        scrollerInner.appendChild(duplicatedItem);
+    document.querySelectorAll<HTMLElement>(".scroller").forEach((scroller) => {
+      const inner = scroller.querySelector(".scroller__inner");
+      if (!inner) return;
+      scroller.dataset.animated = "true";
+      // Duplicate the list so the -50% translate loops seamlessly.
+      [...inner.children].forEach((item) => {
+        const clone = item.cloneNode(true) as HTMLElement;
+        clone.setAttribute("aria-hidden", "true");
+        inner.append(clone);
       });
     });
   }

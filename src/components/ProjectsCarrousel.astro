@@ -4,8 +4,8 @@ import Modal from "./Modal.astro";
 import PortfolioCard from "./PortfolioCard.astro";
 import SectionHeading from "./SectionHeading.astro";
 
-const url = new URL(Astro.url);
-const selectedCategory = url.searchParams.get("category") ?? "all";
+// Static build: query params don't exist at build time, the client script applies ?category=.
+const selectedCategory = "all";
 const categories = ["all", "backend", "frontend", "figma", "redes"];
 ---
 
@@ -18,13 +18,13 @@ const categories = ["all", "backend", "frontend", "figma", "redes"];
 
   <div id="category-filters" class="category-filters mb-8 flex gap-2 overflow-x-auto pb-2" aria-label="Filtrar proyectos" data-i18n-aria="filter-projects">
     {categories.map((cat) => (
-      <button class:list={["filter-btn", selectedCategory === cat && "is-active"]} data-category={cat} aria-pressed={String(selectedCategory === cat)} data-i18n={cat}>
+      <button type="button" class:list={["filter-btn", selectedCategory === cat && "is-active"]} data-category={cat} aria-pressed={selectedCategory === cat} data-i18n={cat}>
         {cat === "all" ? "Todos" : cat === "redes" ? "Redes" : cat.charAt(0).toUpperCase() + cat.slice(1)}
       </button>
     ))}
   </div>
 
-  <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" id="projects-container">
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" id="projects-container" data-projects={JSON.stringify(project)}>
     {project.map((p, index) => (
       <PortfolioCard class="project-card" data-categories={p.category.map((c) => c.toLowerCase()).join(",")} data-project-id={`project-${index}`}>
         <div class="project-surface">
@@ -84,141 +84,144 @@ const categories = ["all", "backend", "frontend", "figma", "redes"];
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } :global(body.project-motion-ready) .project-card { opacity: 1; transform: none; filter: none; clip-path: none; } :global(body.project-motion-ready) .project-card::after { opacity: 0; } }
 </style>
 
-<script define:vars={{ projects: project }}>
-  document.addEventListener("DOMContentLoaded", () => {
-    const cards = [...document.querySelectorAll(".project-card")];
-    const filterButtons = [...document.querySelectorAll(".filter-btn")];
-    const modal = document.getElementById("project-modal");
-    const modalBody = document.getElementById("project-modal-body");
-    const closeBtn = document.getElementById("close-project-modal");
-    const detailButtons = [...document.querySelectorAll(".view-details-btn")];
-    const summaryNodes = [...document.querySelectorAll(".project-summary")];
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const englishDescriptions = [
-      "A responsive real estate landing page built with Astro and Tailwind. GSAP section timelines, optimized static images, semantic markup and a mobile-first layout keep the experience fluid and lightweight.",
-      "A Java practice repository covering object-oriented programming, exceptions, collections, enums, lambdas and Streams through clear, reusable examples.",
-      "A university system for managing workshops, teachers and students. It combines React, Node, Express and MySQL with role-based JWT sessions, REST APIs, Swagger documentation and Playwright checks.",
-      "The relational data model for SICD, designed with normalization, referential integrity, clear relationships and documented constraints to support efficient queries and maintainable business logic.",
-      "A user-centered interface concept for improving public transport in Hidalgo. The Figma prototype focuses on accessible wireframes, clear navigation and a mobile-first experience.",
-      "A set of Cisco Packet Tracer network labs covering routing, VLANs, NAT, DHCP and IoT scenarios, organized to support troubleshooting and hands-on learning.",
-      "A complete Figma interface concept for an agricultural platform, with reusable components, clear hierarchy, interactive prototypes and accessible responsive layouts.",
-      "A responsive Astro and Tailwind website for a local pork producer, built with a focus on SEO, accessibility, fast loading and minimal client-side JavaScript.",
-      "A REST API for book management built with Bun, Express and TypeScript. It includes PostgreSQL, Cloudinary uploads, validation, layered services and custom error handling.",
-      "A React client for managing books through a REST API, with accessible Shadcn UI components, image uploads, search, validation and reusable form patterns.",
-      "A hotel website redesign focused on usability and clear navigation, with structured Figma wireframes and interactive prototypes aligned with guest needs.",
-      "A modular REST API for an artisan bakery, with TypeScript, Express, JWT, Zod validation, rate limiting, Swagger documentation and SQLite on Turso."
-    ];
-    const englishTitles = ["Houses Sale Landing", "Java Practice Repo", "UPFIM SICD", "MySQL Database Model", "Public Transport Hackathon", "Cisco Networking Collection", "Granjas Rodriz — Figma", "Granjas Rodriz Website", "API-Books", "WEB-Books", "Hotel Quinta Rivera UI/UX", "Artisan Bakery API"];
-    const englishTags = {
-      "POO": "OOP", "Excepciones": "Exceptions", "Colecciones": "Collections", "Modelado DB": "DB Modeling",
-      "Diagramas E-R": "ER Diagrams", "Normalizacion": "Normalization", "Documentacion": "Documentation",
-      "Automatizacion": "Automation", "Redes": "Networking", "Prototipos": "Prototypes", "Liderazgo": "Leadership",
-      "Automatización": "Automation", "Entidad-Relación": "Entity–relationship", "Sqlite(Turso)": "SQLite (Turso)"
-    };
-    let language = document.documentElement.lang === "en" ? "en" : "es";
-    let returnFocusTo = null;
-    const categoryNames = {
-      es: { all: "Todos", backend: "Backend", frontend: "Frontend", figma: "Figma", redes: "Redes" },
-      en: { all: "All", backend: "Backend", frontend: "Frontend", figma: "Figma", redes: "Networking" }
-    };
-    function updateLocalizedCards() {
-      cards.forEach((card, index) => {
-        const title = language === "en" ? englishTitles[index] : projects[index].title;
-        const titleNode = card.querySelector(".project-title");
-        const image = card.querySelector("img");
-        if (titleNode) titleNode.textContent = title;
-        if (summaryNodes[index]) {
-          const summary = language === "en" ? englishDescriptions[index] : projects[index].description;
-          summaryNodes[index].textContent = summary.split(/(?<=[.!?])\s/)[0];
-        }
-        if (image) image.alt = title;
-        card.querySelectorAll(".tech-tag[data-tag-original]").forEach((tag) => {
-          const original = tag.dataset.tagOriginal;
-          tag.textContent = language === "en" ? englishTags[original] || original : original;
-        });
-      });
-      filterButtons.forEach((button) => {
-        button.textContent = categoryNames[language][button.dataset.category];
-      });
-    }
+<script>
+  type Project = { title: string; image: string; description: string; tags: string[]; link?: string };
+  type Language = "es" | "en";
 
-    const revealObserver = reduceMotion ? null : new IntersectionObserver((entries) => {
-      entries.forEach((entry) => entry.target.dataset.revealed = String(entry.isIntersecting));
-    }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
-    if (revealObserver) {
-      document.body.classList.add("project-motion-ready");
-      cards.forEach((card) => revealObserver.observe(card));
-    }
-
-    function applyFilter(category) {
-      filterButtons.forEach((button) => {
-        const active = button.dataset.category === category;
-        button.classList.toggle("is-active", active);
-        button.setAttribute("aria-pressed", String(active));
+  const cards = [...document.querySelectorAll<HTMLElement>(".project-card")];
+  const projects: Project[] = JSON.parse(document.getElementById("projects-container")?.dataset.projects ?? "[]");
+  const filterButtons = [...document.querySelectorAll<HTMLButtonElement>(".filter-btn")];
+  const modal = document.querySelector<HTMLDialogElement>("#project-modal");
+  const modalBody = document.getElementById("project-modal-body");
+  const closeBtn = document.getElementById("close-project-modal");
+  const detailButtons = [...document.querySelectorAll<HTMLButtonElement>(".view-details-btn")];
+  const summaryNodes = [...document.querySelectorAll<HTMLElement>(".project-summary")];
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const englishDescriptions = [
+    "A responsive real estate landing page built with Astro and Tailwind. GSAP section timelines, optimized static images, semantic markup and a mobile-first layout keep the experience fluid and lightweight.",
+    "A Java practice repository covering object-oriented programming, exceptions, collections, enums, lambdas and Streams through clear, reusable examples.",
+    "A university system for managing workshops, teachers and students. It combines React, Node, Express and MySQL with role-based JWT sessions, REST APIs, Swagger documentation and Playwright checks.",
+    "The relational data model for SICD, designed with normalization, referential integrity, clear relationships and documented constraints to support efficient queries and maintainable business logic.",
+    "A user-centered interface concept for improving public transport in Hidalgo. The Figma prototype focuses on accessible wireframes, clear navigation and a mobile-first experience.",
+    "A set of Cisco Packet Tracer network labs covering routing, VLANs, NAT, DHCP and IoT scenarios, organized to support troubleshooting and hands-on learning.",
+    "A complete Figma interface concept for an agricultural platform, with reusable components, clear hierarchy, interactive prototypes and accessible responsive layouts.",
+    "A responsive Astro and Tailwind website for a local pork producer, built with a focus on SEO, accessibility, fast loading and minimal client-side JavaScript.",
+    "A REST API for book management built with Bun, Express and TypeScript. It includes PostgreSQL, Cloudinary uploads, validation, layered services and custom error handling.",
+    "A React client for managing books through a REST API, with accessible Shadcn UI components, image uploads, search, validation and reusable form patterns.",
+    "A hotel website redesign focused on usability and clear navigation, with structured Figma wireframes and interactive prototypes aligned with guest needs.",
+    "A modular REST API for an artisan bakery, with TypeScript, Express, JWT, Zod validation, rate limiting, Swagger documentation and SQLite on Turso."
+  ];
+  const englishTitles = ["Houses Sale Landing", "Java Practice Repo", "UPFIM SICD", "MySQL Database Model", "Public Transport Hackathon", "Cisco Networking Collection", "Granjas Rodriz — Figma", "Granjas Rodriz Website", "API-Books", "WEB-Books", "Hotel Quinta Rivera UI/UX", "Artisan Bakery API"];
+  const englishTags: Record<string, string> = {
+    "POO": "OOP", "Excepciones": "Exceptions", "Colecciones": "Collections", "Modelado DB": "DB Modeling",
+    "Diagramas E-R": "ER Diagrams", "Normalizacion": "Normalization", "Documentacion": "Documentation",
+    "Automatizacion": "Automation", "Redes": "Networking", "Prototipos": "Prototypes", "Liderazgo": "Leadership",
+    "Automatización": "Automation", "Entidad-Relación": "Entity–relationship", "Sqlite(Turso)": "SQLite (Turso)"
+  };
+  let language: Language = document.documentElement.lang === "en" ? "en" : "es";
+  let returnFocusTo: HTMLElement | null = null;
+  const categoryNames: Record<Language, Record<string, string>> = {
+    es: { all: "Todos", backend: "Backend", frontend: "Frontend", figma: "Figma", redes: "Redes" },
+    en: { all: "All", backend: "Backend", frontend: "Frontend", figma: "Figma", redes: "Networking" }
+  };
+  function updateLocalizedCards() {
+    cards.forEach((card, index) => {
+      const title = language === "en" ? englishTitles[index] : projects[index].title;
+      const titleNode = card.querySelector(".project-title");
+      const image = card.querySelector("img");
+      if (titleNode) titleNode.textContent = title;
+      if (summaryNodes[index]) {
+        const summary = language === "en" ? englishDescriptions[index] : projects[index].description;
+        summaryNodes[index].textContent = summary.split(/(?<=[.!?])\s/)[0];
+      }
+      if (image) image.alt = title;
+      card.querySelectorAll(".tech-tag[data-tag-original]").forEach((tag) => {
+        const original = (tag as HTMLElement).dataset.tagOriginal ?? "";
+        tag.textContent = language === "en" ? englishTags[original] || original : original;
       });
-      cards.forEach((card) => {
-        const matches = category === "all" || card.dataset.categories.split(",").includes(category);
-        card.hidden = !matches;
-        if (matches && !revealObserver) card.dataset.revealed = "true";
-      });
-      const nextUrl = category === "all" ? location.pathname : `${location.pathname}?category=${category}`;
-      history.replaceState({ category }, "", nextUrl);
-    }
-    filterButtons.forEach((button) => button.addEventListener("click", () => applyFilter(button.dataset.category)));
-
-    const typedCommand = document.getElementById("typed-command");
-    const command = { es: "ls -la", en: "ls -la" };
-    let typingStarted = false;
-    const typeCommand = () => {
-      if (typingStarted || !typedCommand) return;
-      typingStarted = true;
-      if (reduceMotion) { typedCommand.textContent = command[language]; return; }
-      const text = command[language];
-      let cursor = 0;
-      const timer = setInterval(() => {
-        typedCommand.textContent = text.slice(0, ++cursor);
-        if (cursor >= text.length) clearInterval(timer);
-      }, 72);
-    };
-    const typeObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { typeCommand(); typeObserver.disconnect(); }
-    }, { threshold: 0.35 });
-    typeObserver.observe(document.querySelector(".terminal-prompt"));
-
-    function openProject(index, trigger) {
-      const item = projects[index];
-      const title = language === "en" ? englishTitles[index] : item.title;
-      const description = language === "en" ? englishDescriptions[index] : item.description;
-      returnFocusTo = trigger;
-      modal.setAttribute("aria-label", language === "en" ? "Project details" : "Detalles del proyecto");
-      modal.querySelector(".modal-header-path").textContent = `ronal@portfolio:~/projects/${String(index + 1).padStart(2, "0")}`;
-      modalBody.innerHTML = `
-        <section class="project-detail">
-          <div class="project-detail-image"><img src="${item.image}" alt="${title}" loading="lazy" decoding="async"></div>
-          <div class="project-detail-copy"><p class="detail-path">ronal@portfolio:~/projects/${String(index + 1).padStart(2, "0")}</p><h2>${title}</h2><p class="detail-description">${description}</p></div>
-          <div class="project-detail-tags"><h3>${language === "en" ? "Built with:" : "Tecnologías utilizadas:"}</h3><div>${item.tags.map((tag) => `<span>${language === "en" ? englishTags[tag] || tag : tag}</span>`).join("")}</div></div>
-          ${item.link ? `<a class="detail-link" href="${item.link}" target="_blank" rel="noopener noreferrer">${language === "en" ? "Open full project" : "Ver proyecto completo"} <span aria-hidden="true">↗</span></a>` : ""}
-        </section>`;
-      modal.showModal();
-      closeBtn?.focus();
-    }
-    function closeModal() {
-      if (!modal.open) return;
-      modal.close();
-    }
-    detailButtons.forEach((button) => button.addEventListener("click", () => openProject(Number(button.dataset.projectIndex), button)));
-    closeBtn?.addEventListener("click", closeModal);
-    modal?.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
-    modal?.addEventListener("close", () => {
-      returnFocusTo?.focus();
-      returnFocusTo = null;
     });
-    document.addEventListener("portfolio:languagechange", (event) => {
-      language = event.detail.language;
-      updateLocalizedCards();
-      if (typedCommand && typingStarted) typedCommand.textContent = command[language];
+    filterButtons.forEach((button) => {
+      button.textContent = categoryNames[language][button.dataset.category ?? "all"];
     });
-    updateLocalizedCards();
-    applyFilter(new URLSearchParams(location.search).get("category") || "all");
+  }
+
+  const revealObserver = reduceMotion ? null : new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { (entry.target as HTMLElement).dataset.revealed = String(entry.isIntersecting); });
+  }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+  if (revealObserver) {
+    document.body.classList.add("project-motion-ready");
+    cards.forEach((card) => revealObserver.observe(card));
+  }
+
+  function applyFilter(category: string) {
+    filterButtons.forEach((button) => {
+      const active = button.dataset.category === category;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    cards.forEach((card) => {
+      const matches = category === "all" || (card.dataset.categories ?? "").split(",").includes(category);
+      card.hidden = !matches;
+      if (matches && !revealObserver) card.dataset.revealed = "true";
+    });
+    const nextUrl = category === "all" ? location.pathname : `${location.pathname}?category=${category}`;
+    history.replaceState({ category }, "", nextUrl);
+  }
+  filterButtons.forEach((button) => button.addEventListener("click", () => applyFilter(button.dataset.category ?? "all")));
+
+  const typedCommand = document.getElementById("typed-command");
+  const command: Record<Language, string> = { es: "ls -la", en: "ls -la" };
+  let typingStarted = false;
+  const typeCommand = () => {
+    if (typingStarted || !typedCommand) return;
+    typingStarted = true;
+    if (reduceMotion) { typedCommand.textContent = command[language]; return; }
+    const text = command[language];
+    let cursor = 0;
+    const timer = setInterval(() => {
+      typedCommand.textContent = text.slice(0, ++cursor);
+      if (cursor >= text.length) clearInterval(timer);
+    }, 72);
+  };
+  const typeObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { typeCommand(); typeObserver.disconnect(); }
+  }, { threshold: 0.35 });
+  const terminalPrompt = document.querySelector(".terminal-prompt");
+  if (terminalPrompt) typeObserver.observe(terminalPrompt);
+
+  function openProject(index: number, trigger: HTMLElement) {
+    const item = projects[index];
+    if (!modal || !modalBody || !item) return;
+    const title = language === "en" ? englishTitles[index] : item.title;
+    const description = language === "en" ? englishDescriptions[index] : item.description;
+    returnFocusTo = trigger;
+    modal.setAttribute("aria-label", language === "en" ? "Project details" : "Detalles del proyecto");
+    modal.querySelector(".modal-header-path")!.textContent = `ronal@portfolio:~/projects/${String(index + 1).padStart(2, "0")}`;
+    modalBody.innerHTML = `
+      <section class="project-detail">
+        <div class="project-detail-image"><img src="${item.image}" alt="${title}" loading="lazy" decoding="async"></div>
+        <div class="project-detail-copy"><p class="detail-path">ronal@portfolio:~/projects/${String(index + 1).padStart(2, "0")}</p><h2>${title}</h2><p class="detail-description">${description}</p></div>
+        <div class="project-detail-tags"><h3>${language === "en" ? "Built with:" : "Tecnologías utilizadas:"}</h3><div>${item.tags.map((tag) => `<span>${language === "en" ? englishTags[tag] || tag : tag}</span>`).join("")}</div></div>
+        ${item.link ? `<a class="detail-link" href="${item.link}" target="_blank" rel="noopener noreferrer">${language === "en" ? "Open full project" : "Ver proyecto completo"} <span aria-hidden="true">↗</span></a>` : ""}
+      </section>`;
+    modal.showModal();
+    closeBtn?.focus();
+  }
+  function closeModal() {
+    if (modal?.open) modal.close();
+  }
+  detailButtons.forEach((button) => button.addEventListener("click", () => openProject(Number(button.dataset.projectIndex), button)));
+  closeBtn?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+  modal?.addEventListener("close", () => {
+    returnFocusTo?.focus();
+    returnFocusTo = null;
   });
+  document.addEventListener("portfolio:languagechange", (event) => {
+    language = (event as CustomEvent<{ language: Language }>).detail.language;
+    updateLocalizedCards();
+    if (typedCommand && typingStarted) typedCommand.textContent = command[language];
+  });
+  updateLocalizedCards();
+  applyFilter(new URLSearchParams(location.search).get("category") || "all");
 </script>
