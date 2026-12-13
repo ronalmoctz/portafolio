@@ -85,7 +85,7 @@ const categories = ["all", "backend", "frontend", "figma", "redes"];
 </style>
 
 <script>
-  type Project = { title: string; image: string; description: string; tags: string[]; link?: string };
+  type Project = { title: string; titleEn: string; image: string; description: string; tags: string[]; link?: string };
   type Language = "es" | "en";
 
   const cards = [...document.querySelectorAll<HTMLElement>(".project-card")];
@@ -111,7 +111,6 @@ const categories = ["all", "backend", "frontend", "figma", "redes"];
     "A hotel website redesign focused on usability and clear navigation, with structured Figma wireframes and interactive prototypes aligned with guest needs.",
     "A modular REST API for an artisan bakery, with TypeScript, Express, JWT, Zod validation, rate limiting, Swagger documentation and SQLite on Turso."
   ];
-  const englishTitles = ["Houses Sale Landing", "Java Practice Repo", "UPFIM SICD", "MySQL Database Model", "Public Transport Hackathon", "Cisco Networking Collection", "Granjas Rodriz — Figma", "Granjas Rodriz Website", "API-Books", "WEB-Books", "Hotel Quinta Rivera UI/UX", "Artisan Bakery API"];
   const englishTags: Record<string, string> = {
     "POO": "OOP", "Excepciones": "Exceptions", "Colecciones": "Collections", "Modelado DB": "DB Modeling",
     "Diagramas E-R": "ER Diagrams", "Normalizacion": "Normalization", "Documentacion": "Documentation",
@@ -126,7 +125,7 @@ const categories = ["all", "backend", "frontend", "figma", "redes"];
   };
   function updateLocalizedCards() {
     cards.forEach((card, index) => {
-      const title = language === "en" ? englishTitles[index] : projects[index].title;
+      const title = language === "en" ? projects[index].titleEn : projects[index].title;
       const titleNode = card.querySelector(".project-title");
       const image = card.querySelector("img");
       if (titleNode) titleNode.textContent = title;
@@ -192,7 +191,7 @@ const categories = ["all", "backend", "frontend", "figma", "redes"];
   function openProject(index: number, trigger: HTMLElement) {
     const item = projects[index];
     if (!modal || !modalBody || !item) return;
-    const title = language === "en" ? englishTitles[index] : item.title;
+    const title = language === "en" ? projects[index].titleEn : item.title;
     const description = language === "en" ? englishDescriptions[index] : item.description;
     returnFocusTo = trigger;
     modal.setAttribute("aria-label", language === "en" ? "Project details" : "Detalles del proyecto");
@@ -221,6 +220,11 @@ const categories = ["all", "backend", "frontend", "figma", "redes"];
     language = (event as CustomEvent<{ language: Language }>).detail.language;
     updateLocalizedCards();
     if (typedCommand && typingStarted) typedCommand.textContent = command[language];
+  });
+  // The orbit section reuses this modal: it dispatches the project index it wants opened.
+  document.addEventListener("portfolio:open-project", (event) => {
+    const { index, trigger } = (event as CustomEvent<{ index: number; trigger: HTMLElement }>).detail;
+    openProject(index, trigger);
   });
   updateLocalizedCards();
   applyFilter(new URLSearchParams(location.search).get("category") || "all");

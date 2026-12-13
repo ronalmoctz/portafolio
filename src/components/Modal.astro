@@ -1,5 +1,5 @@
 ---
-import { X } from "@lucide/astro";
+import AnimatedIcon from "./animate-ui/AnimatedIcon";
 
 const { id = "modal", maxWidth = "max-w-3xl", headerPath = "ronal@portfolio:~ / project.log", ariaLabel = "Detalles del proyecto" } = Astro.props;
 ---
@@ -9,7 +9,7 @@ const { id = "modal", maxWidth = "max-w-3xl", headerPath = "ronal@portfolio:~ / 
     <header class="modal-header">
       <span class="modal-header-path">{headerPath}</span>
       <button id={`close-${id}`} class="modal-close" type="button" aria-label="Cerrar" data-i18n-aria="cv-close">
-        <X class="h-5 w-5" aria-hidden="true" stroke-width={1.8} />
+        <AnimatedIcon client:visible name="x" size={20} />
       </button>
     </header>
     <div id={`${id}-body`} class="modal-body"></div>

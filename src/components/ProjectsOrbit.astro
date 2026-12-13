@@ -1,0 +1,178 @@
+---
+import { project } from "src/constants/projects";
+import SectionHeading from "./SectionHeading.astro";
+
+// Hand-drawn ASCII bodies; each project gets one, cycling through the set.
+const bodies = [
+  { kind: "moon", art: " .--.\n( o  )\n `--'" },
+  { kind: "astronaut", art: "  _\n (o)\n/|_|\\\n / \\" },
+  { kind: "satellite", art: "[#]-o-[#]" },
+  { kind: "rocket", art: " /\\\n|  |\n/__\\\n ''" },
+  { kind: "station", art: "=|=[]=|=" },
+  { kind: "probe", art: " __\n[__]=o" },
+];
+---
+
+<section class="orbit-section mx-auto w-full max-w-7xl px-4 pt-20 md:pt-24" aria-labelledby="orbit-title">
+  <SectionHeading
+    number="02"
+    id="orbit-title"
+    kicker="ÓRBITA DE PROYECTOS"
+    kickerEn="PROJECT ORBIT"
+    title="Mis proyectos, en órbita."
+    titleEn="My projects, in orbit."
+    subtitle="Arrastra el planeta para girarlo y elige un satélite para abrir su proyecto."
+    subtitleEn="Drag the planet to spin it and pick a satellite to open its project."
+  />
+
+  <div
+    class="orbit-stage"
+    data-orbit
+    tabindex="0"
+    aria-label="Planeta interactivo: usa las flechas para girarlo"
+    data-label-es="Planeta interactivo: usa las flechas para girarlo"
+    data-label-en="Interactive planet: use the arrow keys to spin it"
+  >
+    <canvas class="orbit-canvas" aria-hidden="true"></canvas>
+    <ul class="orbit-satellites" aria-label="Proyectos" data-i18n-aria="orbit-projects">
+      {project.map((p, index) => {
+        const body = bodies[index % bodies.length];
+        return (
+          <li>
+            <button
+              type="button"
+              class="satellite"
+              data-kind={body.kind}
+              data-project-index={index}
+              aria-label={`Ver proyecto: ${p.title}`}
+              data-label-es={`Ver proyecto: ${p.title}`}
+              data-label-en={`View project: ${p.titleEn}`}
+            >
+              <pre class="satellite-art" aria-hidden="true">{body.art}</pre>
+              <span class="satellite-label" data-copy-es={p.title} data-copy-en={p.titleEn}>{p.title}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="orbit-hint" aria-hidden="true">
+      <span data-copy-es="arrastra para girar" data-copy-en="drag to spin">arrastra para girar</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .orbit-section { scroll-margin-top: 90px; }
+
+  .orbit-stage {
+    position: relative;
+    overflow: hidden;
+    height: clamp(520px, 78vh, 760px);
+    margin-top: 2.5rem;
+    touch-action: pan-y;
+    /* Fade the sides like the stack marquee, so the starfield dissolves into the page. */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+
+  .orbit-stage:focus-visible { outline: 2px solid #79c9ff; outline-offset: 4px; }
+
+  .orbit-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    filter: drop-shadow(0 0 5px rgb(243 247 251 / .35));
+  }
+
+  .orbit-stage[data-dragging] .orbit-canvas { cursor: grabbing; }
+
+  .orbit-satellites {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .satellite {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    color: #dfe6ff;
+    cursor: pointer;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .satellite-art {
+    margin: 0;
+    color: #e8edff;
+    font: 600 11px/1.05 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-shadow: 0 0 8px rgb(140 170 255 / .55);
+    transition: color 160ms ease, transform 200ms cubic-bezier(.2,.8,.2,1);
+  }
+
+  .satellite[data-kind="moon"] .satellite-art { color: #f5f1e6; }
+  .satellite[data-kind="rocket"] .satellite-art { color: #ffb4bf; }
+
+  .satellite-label {
+    max-width: 16ch;
+    padding: 3px 8px;
+    border: 1px solid rgb(255 255 255 / .14);
+    border-radius: 999px;
+    background: rgb(8 10 20 / .6);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #c9d6ff;
+    font: 10px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-align: center;
+    transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+  }
+
+  .satellite:hover .satellite-art,
+  .satellite:focus-visible .satellite-art { color: #fff; transform: translateY(-2px); }
+
+  .satellite:hover .satellite-label,
+  .satellite:focus-visible .satellite-label { border-color: rgb(120 150 255 / .7); background: rgb(0 0 255 / .25); color: #fff; }
+
+  .satellite:active .satellite-art { transform: scale(.96); }
+  .satellite:focus-visible { outline: 2px solid #79c9ff; outline-offset: 2px; }
+
+  .orbit-hint {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+    color: rgb(170 185 255 / .55);
+    font: 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import "../scripts/orbit";
+
+  // Keep the stage's own label in the active language.
+  const stage = document.querySelector<HTMLElement>("[data-orbit]");
+  const relabel = () => {
+    const en = document.documentElement.lang === "en";
+    stage?.setAttribute("aria-label", (en ? stage.dataset.labelEn : stage.dataset.labelEs) ?? "");
+    document.querySelectorAll<HTMLElement>(".satellite").forEach((button) => {
+      button.setAttribute("aria-label", (en ? button.dataset.labelEn : button.dataset.labelEs) ?? "");
+    });
+  };
+  document.addEventListener("portfolio:languagechange", relabel);
+  relabel();
+</script>

@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { certificateData } from "src/constants/certificates";
-import { ChevronLeft, ChevronRight } from "@lucide/astro";
+import AnimatedIcon from "./animate-ui/AnimatedIcon";
 import SectionContainer from "./SectionContainer.astro";
 import PortfolioCard from "./PortfolioCard.astro";
 import Modal from "./Modal.astro";
@@ -9,7 +9,7 @@ import SectionHeading from "./SectionHeading.astro";
 ---
 
 <SectionContainer>
-  <SectionHeading number="03" id="certificates-title" kicker="FORMACIÓN Y LOGROS" kickerEn="EDUCATION AND ACHIEVEMENTS" title="Certificados" titleEn="Certificates" subtitle="Conocimientos y habilidades desarrollados a través de formación continua." subtitleEn="Knowledge and skills gained through continuous learning." />
+  <SectionHeading number="04" id="certificates-title" kicker="FORMACIÓN Y LOGROS" kickerEn="EDUCATION AND ACHIEVEMENTS" title="Certificados" titleEn="Certificates" subtitle="Conocimientos y habilidades desarrollados a través de formación continua." subtitleEn="Knowledge and skills gained through continuous learning." />
 
   <div class="relative w-full overflow-hidden rounded-2xl">
     <div
@@ -18,7 +18,7 @@ import SectionHeading from "./SectionHeading.astro";
     >
       {
         certificateData.map((certificates, index) => (
-          <PortfolioCard class="carousel-item shrink-0 w-[280px] md:w-[400px] h-auto md:h-[520px] flex flex-col cursor-zoom-in" tabindex="0" role="button" aria-label={`Ver certificado completo: ${certificates.title}`} data-label-es={`Ver certificado completo: ${certificates.title}`} data-label-en={`View full certificate: ${certificates.titleEn ?? certificates.title}`} data-certificate-index={index}>
+          <PortfolioCard class="carousel-item shrink-0 w-[280px] md:w-[400px] h-auto md:h-[520px] flex flex-col cursor-pointer" tabindex="0" role="button" aria-label={`Ver certificado completo: ${certificates.title}`} data-label-es={`Ver certificado completo: ${certificates.title}`} data-label-en={`View full certificate: ${certificates.titleEn ?? certificates.title}`} data-certificate-index={index}>
             <div class="certificate-image-frame">
               <img
                 src={certificates.image}
@@ -62,7 +62,7 @@ import SectionHeading from "./SectionHeading.astro";
         aria-label="Certificado anterior"
         data-i18n-aria="cert-prev"
       >
-        <ChevronLeft aria-hidden="true" />
+        <AnimatedIcon client:visible name="chevron-left" size={24} />
       </button>
       <button
         id="right-button"
@@ -70,7 +70,7 @@ import SectionHeading from "./SectionHeading.astro";
         aria-label="Siguiente certificado"
         data-i18n-aria="cert-next"
       >
-        <ChevronRight aria-hidden="true" />
+        <AnimatedIcon client:visible name="chevron-right" size={24} />
       </button>
     </div>
   </div>

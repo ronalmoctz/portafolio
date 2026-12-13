@@ -1,6 +1,6 @@
 ---
 import Modal from "./Modal.astro";
-import { Layers } from "@lucide/astro";
+import AnimatedIcon from "./animate-ui/AnimatedIcon";
 import type { journey } from "src/constants/journey";
 
 interface Props {
@@ -8,12 +8,15 @@ interface Props {
 }
 
 const { items = [] } = Astro.props;
+
+// Horizontal tree: the root on the left, an experience branch (top) and a project branch (bottom).
+// Positions are % of the graph box and match the wire paths in the 1000x400 viewBox below (x/10, y/4).
 const points = [
-  { x: 50, y: 10 },
-  { x: 25, y: 39 },
-  { x: 75, y: 39 },
-  { x: 25, y: 70 },
-  { x: 75, y: 70 },
+  { x: 8, y: 50, branch: "root" },
+  { x: 45, y: 25, branch: "up" },
+  { x: 45, y: 75, branch: "down" },
+  { x: 82, y: 25, branch: "up" },
+  { x: 82, y: 75, branch: "down" },
 ];
 const nodeLabels = [
   { es: "Ciudad Plastika", en: "Ciudad Plastika" },
@@ -24,138 +27,149 @@ const nodeLabels = [
 ];
 ---
 
-<div class="journey-layout">
-  <aside class="journey-principles" aria-label="Ejes del recorrido profesional">
-    <article class="journey-principle">
-      <h3 data-copy-es="Operación inmediata" data-copy-en="Instant operations">Operación inmediata</h3>
-      <p data-copy-es="Infraestructura que responde al momento. Sin esperar servidores, tickets ni provisiones manuales." data-copy-en="Infrastructure that responds instantly. No waiting for servers, tickets, or manual provisioning.">Infraestructura que responde al momento. Sin esperar servidores, tickets ni provisiones manuales.</p>
-    </article>
-    <article class="journey-principle">
-      <h3 data-copy-es="Ramificar cada idea" data-copy-en="Branch every idea">Ramificar cada idea</h3>
-      <p data-copy-es="Cada reto merece su propio entorno. Trabajo en sistemas, productos y proyectos independientes." data-copy-en="Every challenge deserves its own environment. I work across independent systems, products, and projects.">Cada reto merece su propio entorno. Trabajo en sistemas, productos y proyectos independientes.</p>
-    </article>
-    <article class="journey-principle">
-      <h3 data-copy-es="Automatización segura" data-copy-en="Safe automation">Automatización segura</h3>
-      <p data-copy-es="Construir también es poder probar, recuperar y mejorar sin poner todo en riesgo." data-copy-en="Building also means testing, recovering, and improving without putting everything at risk.">Construir también es poder probar, recuperar y mejorar sin poner todo en riesgo.</p>
-    </article>
-  </aside>
+<div class="journey-graph" role="group" aria-label="Ramas de experiencia profesional">
+  <svg class="journey-wires" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="wire-grid" d="M0 100H1000 M0 200H1000 M0 300H1000" />
+    <!-- Cubic curves: each branch leaves the trunk horizontally and lands horizontally on its first node. -->
+    <path class="wire wire-up" d="M80 200H200C330 200 320 100 450 100H820" />
+    <path class="wire wire-down" d="M80 200H200C330 200 320 300 450 300H820" />
+  </svg>
+  <span class="wire-junction" aria-hidden="true"></span>
 
-  <div class="journey-graph" role="group" aria-label="Experiencia profesional ramificada">
-    <svg class="journey-wires" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path class="wire-grid" d="M0 0V650 M100 0V650 M200 0V650 M300 0V650 M400 0V650 M500 0V650 M600 0V650 M700 0V650 M800 0V650 M900 0V650 M1000 0V650" />
-      <path class="wire-left" pathLength="1" d="M500 70V125C500 174 430 190 250 220V570" />
-      <path class="wire-right" pathLength="1" d="M500 70V125C500 174 570 190 750 220V570" />
-      <circle class="wire-junction" cx="500" cy="125" r="4" />
-    </svg>
-
-    {items.slice(0, 5).map((item, index) => (
-      <button
-        type="button"
-        class:list={["journey-point", `journey-point-${index + 1}`]}
-        style={`--point-x:${points[index].x}%;--point-y:${points[index].y}%;--point-order:${index}`}
-        aria-label={`Ver detalle: ${item.title}`}
-        aria-haspopup="dialog"
-        aria-controls="journey-modal"
-        data-title-es={item.title}
-        data-title-en={item.titleEn}
-        data-step={String(index + 1).padStart(2, "0")}
-        data-detail-es={item.detail}
-        data-detail-en={item.detailEn}
-        data-summary-es={item.summary}
-        data-summary-en={item.summaryEn}
-        data-labels-es={JSON.stringify(item.labels)}
-        data-labels-en={JSON.stringify(item.labelsEn)}
-        data-label-es={`Abrir etapa ${index + 1}: ${item.title}`}
-        data-label-en={`Open milestone ${index + 1}: ${item.titleEn}`}
-      >
-        <span class="point-icon" aria-hidden="true"><Layers /></span>
-        <span class="point-title" data-copy-es={nodeLabels[index].es} data-copy-en={nodeLabels[index].en}>{nodeLabels[index].es}</span>
-        {index > 0 && index < 3 && <span class="point-kind" data-copy-es="experiencia" data-copy-en="experience">experiencia</span>}
-        {index > 2 && <span class="point-kind" data-copy-es="proyecto" data-copy-en="project">proyecto</span>}
-      </button>
-    ))}
-  </div>
-
-  <aside class="journey-inspector" aria-label="Detalle del recorrido">
-    <header class="inspector-header"><span class="inspector-window"><i></i><i></i><i></i></span><span data-copy-es="RECORRIDO / DETALLE" data-copy-en="JOURNEY / DETAILS">RECORRIDO / DETALLE</span><span class="inspector-menu" aria-hidden="true">···</span></header>
-    <div class="inspector-content" aria-live="polite" aria-atomic="true">
-      <span class="inspector-kicker" data-copy-es="ETAPA SELECCIONADA" data-copy-en="SELECTED MILESTONE">ETAPA SELECCIONADA</span>
-      <h3 id="journey-preview-title" data-copy-es={items[0]?.title} data-copy-en={items[0]?.titleEn}>{items[0]?.title}</h3>
-      <p id="journey-preview-summary" data-copy-es={items[0]?.summary} data-copy-en={items[0]?.summaryEn}>{items[0]?.summary}</p>
-      <span class="inspector-hint" data-copy-es="Haz clic en cualquier etapa para abrir todos sus detalles." data-copy-en="Select any milestone to open its full details.">Haz clic en cualquier etapa para abrir todos sus detalles.</span>
-    </div>
-    <button class="inspector-action" id="journey-preview-open" type="button" aria-controls="journey-modal" aria-haspopup="dialog"><span data-copy-es="Abrir etapa" data-copy-en="Open milestone">Abrir etapa</span><span aria-hidden="true">↗</span></button>
-  </aside>
+  {items.slice(0, 5).map((item, index) => (
+    <button
+      type="button"
+      class:list={["journey-point", `journey-point-${index + 1}`]}
+      style={`--point-x:${points[index].x}%;--point-y:${points[index].y}%;--point-order:${[0,2,2,4,4][index]}`}
+      data-branch={points[index].branch}
+      aria-label={`Abrir etapa ${index + 1}: ${item.title}`}
+      aria-haspopup="dialog"
+      aria-controls="journey-modal"
+      data-title-es={item.title}
+      data-title-en={item.titleEn}
+      data-step={String(index + 1).padStart(2, "0")}
+      data-detail-es={item.detail}
+      data-detail-en={item.detailEn}
+      data-labels-es={JSON.stringify(item.labels)}
+      data-labels-en={JSON.stringify(item.labelsEn)}
+      data-label-es={`Abrir etapa ${index + 1}: ${item.title}`}
+      data-label-en={`Open milestone ${index + 1}: ${item.titleEn}`}
+    >
+      <AnimatedIcon client:visible name="layers" size={15} className="point-icon" />
+      <span class="point-title" data-copy-es={nodeLabels[index].es} data-copy-en={nodeLabels[index].en}>{nodeLabels[index].es}</span>
+      {index > 0 && index < 3 && <span class="point-kind" data-copy-es="experiencia" data-copy-en="experience">experiencia</span>}
+      {index > 2 && <span class="point-kind" data-copy-es="proyecto" data-copy-en="project">proyecto</span>}
+    </button>
+  ))}
 </div>
 
 <Modal id="journey-modal" maxWidth="max-w-3xl" headerPath="ronal@portfolio:~/journey.log" ariaLabel="Detalle de etapa del recorrido" />
 
 <style>
-  .journey-layout { display: grid; grid-template-columns: minmax(190px, .72fr) minmax(380px, 1.6fr) minmax(220px, .88fr); align-items: center; gap: clamp(1.25rem, 2.4vw, 2rem); margin-top: clamp(2rem, 5vw, 4rem); }
-  .journey-principles { display: grid; gap: clamp(2rem, 4vw, 3.25rem); }
-  .journey-principle h3 { margin: 0 0 9px; color: #f3f5f7; font-size: clamp(.95rem, 1.4vw, 1.08rem); font-weight: 560; letter-spacing: -.025em; }
-  .journey-principle p { max-width: 32ch; margin: 0; color: #8793a1; font-size: .9rem; line-height: 1.48; }
-  .journey-graph { position: relative; min-width: 0; height: clamp(520px, 53vw, 650px); isolation: isolate; }
+  .journey-graph {
+    --sky: #62c7ff;
+    --red: #ff5268;
+    position: relative;
+    min-width: 0;
+    height: clamp(300px, 30vw, 400px);
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    isolation: isolate;
+  }
+
   .journey-wires { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .wire-grid { fill: none; stroke: rgb(151 170 185 / .12); stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .wire-left, .wire-right { fill: none; stroke-width: 1.15; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  .wire-left { stroke: #15c99b; }
-  .wire-right { stroke: #59616a; }
-  .wire-junction { fill: #050608; stroke: #15c99b; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-  .journey-point { position: absolute; z-index: 1; left: var(--point-x); top: var(--point-y); display: flex; width: fit-content; max-width: min(230px, 36%); min-height: 34px; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; padding: 7px 13px; color: #101316; background: #f2f4f3; text-align: left; transform: translate(-50%, -50%); transition: transform 180ms cubic-bezier(.2,.8,.2,1), border-color 180ms, background-color 180ms, box-shadow 180ms; cursor: pointer; }
-  .journey-point-1 { max-width: 210px; }
-  .journey-point-2, .journey-point-4 { left: 25%; }
-  .journey-point-3, .journey-point-5 { left: 75%; }
-  .point-icon { display: grid; flex: 0 0 auto; width: 15px; height: 15px; place-items: center; }
-  .point-icon :global(svg) { width: 100%; height: 100%; }
+  .wire-grid { fill: none; stroke: rgb(151 170 185 / .08); stroke-width: 1; stroke-dasharray: 2 6; vector-effect: non-scaling-stroke; }
+  .wire { fill: none; stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .wire-up { stroke: var(--sky); filter: drop-shadow(0 0 4px rgb(98 199 255 / .45)); }
+  .wire-down { stroke: var(--red); filter: drop-shadow(0 0 4px rgb(255 82 104 / .4)); }
+
+  .wire-junction {
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid #f3f7fb;
+    border-radius: 50%;
+    background: #0b0b0b;
+    transform: translate(-50%, -50%);
+  }
+
+  .journey-point {
+    position: absolute;
+    z-index: 1;
+    top: var(--point-y);
+    left: var(--point-x);
+    display: flex;
+    width: fit-content;
+    max-width: min(240px, 32%);
+    min-height: 36px;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border: 1px solid rgb(255 255 255 / .14);
+    border-top-color: rgb(255 255 255 / .3);
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgb(255 255 255 / .1), rgb(255 255 255 / .02)), rgb(14 17 28 / .6);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 8px 24px -10px rgb(0 0 0 / .8);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    color: #e8edf3;
+    text-align: left;
+    transform: translate(-50%, -50%);
+    transition: transform 180ms cubic-bezier(.2,.8,.2,1), border-color 180ms, background-color 180ms, box-shadow 180ms, color 180ms;
+  }
+
+  /* The root reads as the solid trunk of the tree. */
+  .journey-point-1 { background: #f3f7fb; color: #0b0d12; border-color: transparent; }
+  .journey-point-1 :global(.point-icon) { color: #0b0d12; }
+
+  .journey-point[data-branch="up"] :global(.point-icon) { color: var(--sky); }
+  .journey-point[data-branch="down"] :global(.point-icon) { color: var(--red); }
+
+  .journey-point :global(.point-icon) { display: grid; flex: 0 0 auto; width: 15px; height: 15px; place-items: center; }
+  .journey-point :global(.point-icon svg) { width: 100%; height: 100%; }
   .point-title { overflow: hidden; font: 500 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-overflow: ellipsis; white-space: nowrap; }
-  .point-kind { position: absolute; top: calc(100% + 8px); left: 25px; color: #7f8892; font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .journey-point-3 { background: #858b90; color: #17191b; }
-  .journey-point-4, .journey-point-5 { min-height: 26px; border-radius: 4px; padding: 5px 7px; background: transparent; color: #e8edee; }
-  .journey-point-4 .point-icon { color: #15c99b; }
-  .journey-point-5 .point-icon { color: #8b9196; }
-  .journey-point-4 .point-kind, .journey-point-5 .point-kind { display: none; }
-  .journey-inspector { display: flex; min-width: 0; min-height: clamp(380px, 43vw, 560px); flex-direction: column; overflow: hidden; border: 1px solid rgb(255 255 255 / .09); border-radius: 11px; background: rgb(17 19 21 / .96); color: #e4e9ed; }
-  .inspector-header { display: flex; min-height: 36px; align-items: center; gap: 9px; border-bottom: 1px solid rgb(255 255 255 / .07); padding-inline: 12px; color: #aeb7be; font: 9px ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .inspector-window { display: flex; gap: 3px; }
-  .inspector-window i { width: 5px; height: 5px; border-radius: 50%; background: #56616a; }
-  .inspector-window i:first-child { background: #15c99b; }
-  .inspector-menu { margin-left: auto; color: #7c8790; font-size: 16px; letter-spacing: 1px; }
-  .inspector-content { display: flex; flex: 1; flex-direction: column; justify-content: flex-start; gap: 11px; padding: 22px 15px; }
-  .inspector-kicker { color: #7c8a94; font: 8px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
-  .inspector-content h3 { margin: 0; color: #e7edf1; font-size: 1rem; font-weight: 550; line-height: 1.35; }
-  .inspector-content p { margin: 0; color: #9aa5ad; font-size: .8rem; line-height: 1.55; }
-  .inspector-hint { margin-top: auto; border-radius: 7px; background: #222629; padding: 10px; color: #b9c0c5; font-size: .72rem; line-height: 1.45; }
-  .inspector-action { display: flex; min-height: 42px; align-items: center; justify-content: space-between; border-top: 1px solid rgb(255 255 255 / .07); padding-inline: 14px; color: #c9d1d6; font-size: .75rem; transition: background-color 160ms, color 160ms; }
-  .inspector-action:hover, .inspector-action:focus-visible { color: #fff; background: #222629; }
-  .inspector-action:focus-visible { outline: 2px solid #15c99b; outline-offset: -3px; }
-  .journey-graph[data-animate="true"] .wire-left, .journey-graph[data-animate="true"] .wire-right { stroke-dasharray: 1; stroke-dashoffset: 1; animation: journey-draw 900ms cubic-bezier(.23,1,.32,1) forwards; }
-  .journey-graph[data-animate="true"] .journey-point { animation: journey-point-reveal 280ms cubic-bezier(.23,1,.32,1) calc(var(--point-order) * 55ms) both; }
-  @media (hover: hover) and (pointer: fine) { .journey-point:hover { transform: translate(-50%, calc(-50% - 2px)); border-color: rgb(21 201 155 / .65); box-shadow: 0 7px 22px rgb(0 0 0 / .35); } }
-  .journey-point:focus-visible { outline: 2px solid #15c99b; outline-offset: 4px; }
-  @keyframes journey-draw { to { stroke-dashoffset: 0; } }
+  .point-kind { position: absolute; top: calc(100% + 8px); left: 50%; color: #7f8892; font: 10px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; transform: translateX(-50%); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .journey-point:hover { transform: translate(-50%, calc(-50% - 2px)); }
+    .journey-point[data-branch="up"]:hover { border-color: rgb(98 199 255 / .75); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 10px 28px -8px rgb(98 199 255 / .45); }
+    .journey-point[data-branch="down"]:hover { border-color: rgb(255 82 104 / .75); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 10px 28px -8px rgb(255 82 104 / .4); }
+    .journey-point-1:hover { box-shadow: 0 10px 28px -8px rgb(243 247 251 / .45); }
+  }
+
+  .journey-point:active { transform: translate(-50%, -50%) scale(.97); }
+  .journey-point:focus-visible { outline: 2px solid #79c9ff; outline-offset: 4px; }
+
+  /* Draw the tree left to right by revealing the whole SVG (dash tricks break with non-scaling strokes). */
+  .journey-graph[data-animate="true"] .journey-wires { animation: journey-draw 1300ms cubic-bezier(.23,1,.32,1) both; }
+  .journey-graph[data-animate="true"] .journey-point,
+  .journey-graph[data-animate="true"] .wire-junction { animation: journey-point-reveal 320ms cubic-bezier(.23,1,.32,1) calc(var(--point-order, 0) * 90ms) both; }
+
+  @keyframes journey-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes journey-point-reveal { from { opacity: 0; } to { opacity: 1; } }
-  @media (max-width: 1080px) { .journey-layout { grid-template-columns: minmax(180px,.7fr) minmax(0,1.5fr); } .journey-inspector { grid-column: 2; min-height: 250px; } }
-  @media (max-width: 760px) { .journey-layout { grid-template-columns: 1fr; gap: 1.5rem; } .journey-principles { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; } .journey-principle p { font-size: .78rem; } .journey-graph { height: 500px; } .journey-point { max-width: min(190px,42%); } .journey-inspector { grid-column: auto; min-height: 230px; } }
-  @media (max-width: 480px) { .journey-principles { grid-template-columns: 1fr; gap: 1.25rem; } .journey-principle p { max-width: 42ch; } .journey-graph { height: 420px; } .journey-point { max-width: 48%; gap: 5px; padding-inline: 8px; } .point-title { font-size: 10px; } .point-kind { left: 16px; font-size: 9px; } }
-  @media (prefers-reduced-motion: reduce) { .journey-graph[data-animate="true"] .wire-left, .journey-graph[data-animate="true"] .wire-right, .journey-graph[data-animate="true"] .journey-point { animation: none; opacity: 1; } .journey-point { transition-duration: 160ms; } }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .journey-point { background: rgb(14 17 28 / .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journey-graph[data-animate="true"] .journey-wires,
+    .journey-graph[data-animate="true"] .journey-point,
+    .journey-graph[data-animate="true"] .wire-junction { animation: none; opacity: 1; }
+  }
 </style>
 
 <script>
   const points = [...document.querySelectorAll<HTMLButtonElement>(".journey-point")];
   const graph = document.querySelector<HTMLElement>(".journey-graph");
-  const principles = document.querySelector<HTMLElement>(".journey-principles");
-  const modal = document.getElementById("journey-modal");
+  const modal = document.querySelector<HTMLDialogElement>("#journey-modal");
   const modalBody = document.getElementById("journey-modal-body");
   const closeButton = document.getElementById("close-journey-modal");
-  const previewTitle = document.getElementById("journey-preview-title");
-  const previewSummary = document.getElementById("journey-preview-summary");
-  const previewOpen = document.getElementById("journey-preview-open");
   let returnFocusTo: HTMLButtonElement | null = null;
-  let selectedPoint = points[0];
   const language = () => document.documentElement.lang === "en" ? "en" : "es";
+
   const updateLabels = () => {
-    principles?.setAttribute("aria-label", language() === "en" ? "Career journey themes" : "Ejes del recorrido profesional");
     graph?.setAttribute("aria-label", language() === "en" ? "Career experience branches" : "Ramas de experiencia profesional");
     points.forEach((point) => {
       const label = point.dataset[language() === "en" ? "labelEn" : "labelEs"];
@@ -172,49 +186,30 @@ const nodeLabels = [
     reveal.observe(graph);
   }
 
-  const openJourney = (point: HTMLButtonElement, trigger = point) => {
-    if (!(modal instanceof HTMLDialogElement) || !modalBody) return;
+  const openJourney = (point: HTMLButtonElement) => {
+    if (!modal || !modalBody) return;
     const locale = language();
-    const title = point.dataset[locale === "en" ? "titleEn" : "titleEs"] ?? "";
-    const detail = point.dataset[locale === "en" ? "detailEn" : "detailEs"] ?? "";
     const labels = JSON.parse(point.dataset[locale === "en" ? "labelsEn" : "labelsEs"] ?? "[]") as string[];
-    returnFocusTo = trigger;
+    returnFocusTo = point;
     modal.setAttribute("aria-label", locale === "en" ? "Journey milestone details" : "Detalle de etapa del recorrido");
-    modal.querySelector(".modal-header-path")!.textContent = `ronal@portfolio:~/journey/${point.dataset.step ?? "00"}.log`;
+    const headerPath = modal.querySelector(".modal-header-path");
+    if (headerPath) headerPath.textContent = `ronal@portfolio:~/journey/${point.dataset.step ?? "00"}.log`;
     const section = document.createElement("section");
     section.className = "journey-detail";
-    const kicker = document.createElement("p");
-    kicker.className = "detail-path";
-    kicker.textContent = locale === "en" ? "CAREER / MILESTONE" : "TRAYECTORIA / ETAPA";
-    const heading = document.createElement("h2");
-    heading.textContent = title;
-    const paragraph = document.createElement("p");
-    paragraph.className = "detail-description";
-    paragraph.textContent = detail;
-    const tagHeading = document.createElement("h3");
-    tagHeading.textContent = locale === "en" ? "Skills and tools" : "Habilidades y herramientas";
-    const tagList = document.createElement("div");
-    tagList.className = "journey-detail-tags";
-    labels.forEach((label) => { const tag = document.createElement("span"); tag.textContent = label; tagList.append(tag); });
+    const kicker = Object.assign(document.createElement("p"), { className: "detail-path", textContent: locale === "en" ? "CAREER / MILESTONE" : "TRAYECTORIA / ETAPA" });
+    const heading = Object.assign(document.createElement("h2"), { textContent: point.dataset[locale === "en" ? "titleEn" : "titleEs"] ?? "" });
+    const paragraph = Object.assign(document.createElement("p"), { className: "detail-description", textContent: point.dataset[locale === "en" ? "detailEn" : "detailEs"] ?? "" });
+    const tagHeading = Object.assign(document.createElement("h3"), { textContent: locale === "en" ? "Skills and tools" : "Habilidades y herramientas" });
+    const tagList = Object.assign(document.createElement("div"), { className: "journey-detail-tags" });
+    labels.forEach((label) => tagList.append(Object.assign(document.createElement("span"), { textContent: label })));
     section.append(kicker, heading, paragraph, tagHeading, tagList);
     modalBody.replaceChildren(section);
     modal.showModal();
     closeButton?.focus();
   };
-  const selectPoint = (point: HTMLButtonElement) => {
-    selectedPoint = point;
-    const locale = language();
-    if (previewTitle) previewTitle.textContent = point.dataset[locale === "en" ? "titleEn" : "titleEs"] ?? "";
-    if (previewSummary) previewSummary.textContent = point.dataset[locale === "en" ? "summaryEn" : "summaryEs"] ?? "";
-  };
-  document.addEventListener("portfolio:languagechange", () => { if (selectedPoint) selectPoint(selectedPoint); });
-  points.forEach((point) => {
-    point.addEventListener("focus", () => selectPoint(point));
-    point.addEventListener("mouseenter", () => selectPoint(point));
-    point.addEventListener("click", () => openJourney(point));
-  });
-  previewOpen?.addEventListener("click", () => { if (selectedPoint && previewOpen instanceof HTMLButtonElement) openJourney(selectedPoint, previewOpen); });
-  closeButton?.addEventListener("click", () => { if (modal instanceof HTMLDialogElement) modal.close(); });
-  modal?.addEventListener("click", (event) => { if (event.target === modal && modal instanceof HTMLDialogElement) modal.close(); });
+
+  points.forEach((point) => point.addEventListener("click", () => openJourney(point)));
+  closeButton?.addEventListener("click", () => modal?.close());
+  modal?.addEventListener("click", (event) => { if (event.target === modal) modal.close(); });
   modal?.addEventListener("close", () => { returnFocusTo?.focus(); returnFocusTo = null; });
 </script>

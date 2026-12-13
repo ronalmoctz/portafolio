@@ -1,9 +1,10 @@
 ---
-import { Languages } from "@lucide/astro";
+import AnimatedIcon from "./animate-ui/AnimatedIcon";
 
 const navItems = [
   { id: "home", title: "Inicio", english: "Home", url: "/#inicio" },
   { id: "projects", title: "Proyectos", english: "Projects", url: "/#proyectos" },
+  { id: "orbit", title: "Órbita", english: "Orbit", url: "/#orbita" },
   { id: "about", title: "Sobre mí", english: "About", url: "/#sobre-mi" },
   { id: "certificates", title: "Certificados", english: "Certificates", url: "/#certificados" },
 ];
@@ -17,7 +18,7 @@ const navItems = [
       </a>
     ))}
     <button class="language-toggle ml-1 grid size-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-sky-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300" type="button" data-active-language="es" aria-label="Cambiar idioma a English" title="Cambiar idioma a English" data-tooltip="Cambiar idioma a English">
-      <Languages class="pointer-events-none size-4" aria-hidden="true" />
+      <AnimatedIcon client:load name="globe" size={16} />
     </button>
   </nav>
 </header>
@@ -26,7 +27,7 @@ const navItems = [
   const languageToggle = document.querySelector<HTMLButtonElement>(".language-toggle");
   const translations = {
     es: {
-      "nav-home": "Inicio", "nav-projects": "Proyectos", "nav-about": "Sobre mí", "nav-certificates": "Certificados",
+      "nav-home": "Inicio", "nav-projects": "Proyectos", "nav-orbit": "Órbita", "orbit-projects": "Proyectos", "nav-about": "Sobre mí", "nav-certificates": "Certificados",
       "language-label": "Idioma", "projects-title": "Proyectos", "about-title": "Mi Recorrido", "certificates-title": "Certificados", "hero-heading": "Ronaldo Moctezuma — analista de datos y data engineer",
       "cv-open": "Ver CV", "cv-close": "Cerrar", "cv-title": "Currículum de Ronaldo Moctezuma", "cv-download": "Descargar PDF",
       "projects-command": "cargando proyectos", "details": "Ver detalles", "project-link": "Ver proyecto", "all": "Todos", "filter-projects": "Filtrar proyectos",
@@ -34,7 +35,7 @@ const navItems = [
       "cert-prev": "Certificado anterior", "cert-next": "Siguiente certificado", "main-nav": "Navegación principal", "project-modal-title": "Detalles del proyecto"
     },
     en: {
-      "nav-home": "Home", "nav-projects": "Projects", "nav-about": "About", "nav-certificates": "Certificates",
+      "nav-home": "Home", "nav-projects": "Projects", "nav-orbit": "Orbit", "orbit-projects": "Projects", "nav-about": "About", "nav-certificates": "Certificates",
       "language-label": "Language", "projects-title": "Selected work", "about-title": "My journey", "certificates-title": "Certificates", "hero-heading": "Ronaldo Moctezuma — data analyst and data engineer",
       "cv-open": "View resume", "cv-close": "Close", "cv-title": "Ronaldo Moctezuma resume", "cv-download": "Download PDF",
       "projects-command": "loading projects", "details": "View details", "project-link": "View project", "all": "All", "filter-projects": "Filter projects",

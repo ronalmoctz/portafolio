@@ -1,42 +1,23 @@
 ---
 import { Image } from "astro:assets";
-import { ChartPie, Database, TableProperties } from "@lucide/astro";
-import python from "../assets/logos/python.svg";
-import spark from "../assets/logos/spark.svg";
-import aws from "../assets/logos/aws.svg";
-import athena from "../assets/logos/athena.svg";
-import aurora from "../assets/logos/aurora.svg";
-import quicksight from "../assets/logos/quicksight.svg";
-import excel from "../assets/logos/excel.svg";
-import pytorch from "../assets/logos/pytorch.svg";
-import claude from "../assets/logos/claude.svg";
 
-// Logos: svgl.app, Simple Icons (Spark, PyTorch, CC0) and AWS Architecture Icons (Athena, Aurora, Quick).
-// No official logo exists in those sources for generic SQL, AWS Wrangler or Looker Studio, so they use Lucide.
+// Logos live in src/assets/logos; this list sets the marquee order and labels (a missing file fails the build).
+const logos = import.meta.glob<{ default: ImageMetadata }>("../assets/logos/*.svg", { eager: true });
 const stack = [
-  { name: "SQL", icon: Database },
-  { name: "Python", logo: python },
-  { name: "PySpark", logo: spark },
-  { name: "AWS", logo: aws },
-  { name: "Athena", logo: athena },
-  { name: "Aurora", logo: aurora },
-  { name: "AWS Wrangler", icon: TableProperties },
-  { name: "QuickSight", logo: quicksight },
-  { name: "Looker Studio", icon: ChartPie },
-  { name: "Excel", logo: excel },
-  { name: "PyTorch", logo: pytorch },
-  { name: "IA · Claude", logo: claude },
-];
+  ["sql", "SQL"], ["python", "Python"], ["spark", "PySpark"], ["polars", "Polars"], ["duck_db", "DuckDB"],
+  ["jupyter_lab", "JupyterLab"], ["aws", "AWS"], ["s3", "S3"], ["athena", "Athena"], ["aurora", "Aurora"],
+  ["sagemaker", "SageMaker"], ["quicksight", "QuickSight"], ["data_studio", "Looker Studio"], ["excel", "Excel"],
+  ["pytorch", "PyTorch"], ["claude_code", "Claude Code"], ["codex", "Codex"], ["mcp", "MCP"],
+  ["bash", "Bash"], ["powershell", "PowerShell"], ["vsc", "VS Code"],
+].map(([file, name]) => ({ name, logo: logos[`../assets/logos/${file}.svg`].default }));
 ---
 
 <section aria-label="Stack de datos">
   <div class="scroller mx-auto mt-12 max-w-[1280px]">
     <ul class="tag-list scroller__inner flex gap-4 py-4 md:gap-6">
-      {stack.map(({ name, logo, icon: Icon }) => (
+      {stack.map(({ name, logo }) => (
         <li class="stack-item">
-          {logo
-            ? <Image src={logo} alt="" width={48} height={48} class="stack-logo" />
-            : Icon && <Icon class="stack-logo stack-logo--line" aria-hidden="true" stroke-width={1.6} />}
+          <Image src={logo} alt="" width={48} height={48} class="stack-logo" />
           <span class="stack-name">{name}</span>
         </li>
       ))}
@@ -74,13 +55,14 @@ const stack = [
     object-fit: contain;
   }
 
-  .stack-logo--line {
-    color: #7dd3fc;
-  }
 
   .stack-name {
     color: rgb(203 213 225 / 0.8);
-    font: 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    font:
+      11px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
     letter-spacing: 0.02em;
     white-space: nowrap;
   }
@@ -94,18 +76,19 @@ const stack = [
 
   .scroller[data-animated="true"] {
     overflow: hidden;
-    mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+    mask: linear-gradient(
+      90deg,
+      transparent,
+      white 20%,
+      white 80%,
+      transparent
+    );
   }
 
   .scroller[data-animated="true"] .scroller__inner {
     width: max-content;
     flex-wrap: nowrap;
     animation: scroll 40s linear infinite;
-  }
-
-  /* A long loop must be stoppable: hovering pauses it. */
-  .scroller[data-animated="true"]:hover .scroller__inner {
-    animation-play-state: paused;
   }
 
   @keyframes scroll {
