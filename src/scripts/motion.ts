@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const mm = gsap.matchMedia();
+const EXTRA = 0.055; // extra delay added to every step and stagger, so the sequence reads calmly
 
 // Reduced motion: nothing is registered, so every element stays in its natural, visible state.
 mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -19,24 +20,26 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
       scrollTrigger: { trigger: heading, start: "top 82%", once: true },
     });
 
-    tl.from(number, { yPercent: 40, autoAlpha: 0, duration: 0.8, ease: "power3.out" })
-      .from(kicker, { y: 8, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, "<0.1");
+    tl.from(number, { yPercent: 30, autoAlpha: 0, duration: 0.7, ease: "power3.out" })
+      .from(kicker, { y: 8, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, `<${0.1 + EXTRA}`);
 
+    // Each line's green block wipes in from the left, then its text fades in inside it.
     SplitText.create(title, {
       type: "lines",
-      mask: "lines",
+      linesClass: "heading-line",
       onSplit(split) {
-        tl.from(split.lines, {
-          yPercent: 110,
-          duration: 0.9,
-          stagger: 0.08,
-          ease: "power4.out",
-          // The language toggle rewrites textContent, so hand the plain text back once animated.
-          onComplete: () => split.revert(),
-        }, "<0.05");
+        tl.from(split.lines, { clipPath: "inset(0 100% 0 0)", duration: 0.55, stagger: 0.12 + EXTRA, ease: "power3.inOut" }, `<${0.05 + EXTRA}`)
+          .from(split.lines, {
+            color: "rgba(198, 232, 214, 0)",
+            duration: 0.4,
+            stagger: 0.12 + EXTRA,
+            ease: "power2.out",
+            // The language toggle rewrites textContent, so hand the plain markup back once animated.
+            onComplete: () => split.revert(),
+          }, `-=${0.3 - EXTRA}`);
       },
     });
 
-    tl.from(subtitle, { y: 12, autoAlpha: 0, duration: 0.6, ease: "power2.out" }, "-=0.5");
+    tl.from(subtitle, { y: 12, autoAlpha: 0, duration: 0.6, ease: "power2.out" }, `-=${0.5 - EXTRA}`);
   });
 });

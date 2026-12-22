@@ -6,7 +6,12 @@ import SectionContainer from "./SectionContainer.astro";
 <SectionContainer>
   <h1 class="sr-only" data-i18n="hero-heading">Ronaldo Moctezuma — analista de datos y data engineer</h1>
   <div class="intro-stage">
-    <div class="intro-backdrop" aria-hidden="true"></div>
+    <div class="intro-backdrop" aria-hidden="true">
+      <span class="aurora-blob aurora-blue"></span>
+      <span class="aurora-blob aurora-red"></span>
+      <span class="aurora-blob aurora-cyan"></span>
+      <span class="intro-noise"></span>
+    </div>
     <section class="intro-canvas-container" id="textContainer" aria-hidden="true">
       <span class="intro-fallback">RONALDO<br />MOCTEZUMA</span>
     </section>
@@ -30,9 +35,38 @@ import SectionContainer from "./SectionContainer.astro";
     width: 100vw;
     overflow: hidden;
     transform: translateX(-50%);
-    background: #050609;
+    background: #000;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
+  }
+  /* Hero-only animated gradient: blurred blobs drift with transform (GPU-composited), grain on top. */
+  .aurora-blob {
+    position: absolute;
+    width: 55vmax;
+    height: 55vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .35;
+    will-change: transform;
+  }
+  .aurora-blue { top: -20vmax; left: -15vmax; background: radial-gradient(circle, #1d5fd6, transparent 68%); animation: aurora-drift-a 26s ease-in-out infinite alternate; }
+  .aurora-red { right: -18vmax; bottom: -22vmax; background: radial-gradient(circle, #c0263f, transparent 68%); animation: aurora-drift-b 32s ease-in-out infinite alternate; }
+  .aurora-cyan { top: 35%; left: 40%; width: 38vmax; height: 38vmax; opacity: .2; background: radial-gradient(circle, #19b4c9, transparent 70%); animation: aurora-drift-c 38s ease-in-out infinite alternate; }
+  @keyframes aurora-drift-a { to { transform: translate3d(30vw, 25vh, 0) scale(1.15); } }
+  @keyframes aurora-drift-b { to { transform: translate3d(-28vw, -30vh, 0) scale(.9); } }
+  @keyframes aurora-drift-c { to { transform: translate3d(-35vw, 20vh, 0) scale(1.2); } }
+  /* Film grain: an oversized fractal-noise tile that jumps between offsets so it shimmers. */
+  .intro-noise {
+    position: absolute;
+    inset: -50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: .14;
+    mix-blend-mode: overlay;
+    animation: intro-grain 900ms steps(5) infinite;
+  }
+  @keyframes intro-grain {
+    0% { transform: translate(0, 0); } 20% { transform: translate(-6%, 4%); } 40% { transform: translate(5%, -7%); }
+    60% { transform: translate(-3%, 8%); } 80% { transform: translate(7%, 2%); } 100% { transform: translate(0, 0); }
   }
   .intro-actions {
     display: flex;
@@ -88,6 +122,7 @@ import SectionContainer from "./SectionContainer.astro";
   }
   @media (prefers-reduced-motion: reduce) {
     .intro-backdrop { animation: none !important; opacity: 1; }
+    .aurora-blob, .intro-noise { animation: none; }
   }
   .intro-backdrop canvas {
     position: absolute;

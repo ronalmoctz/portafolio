@@ -1,5 +1,6 @@
 ---
 import { project } from "src/constants/projects";
+import Modal from "./Modal.astro";
 import SectionHeading from "./SectionHeading.astro";
 
 // Hand-drawn ASCII bodies; each project gets one, cycling through the set.
@@ -15,7 +16,7 @@ const bodies = [
 
 <section class="orbit-section mx-auto w-full max-w-7xl px-4 pt-20 md:pt-24" aria-labelledby="orbit-title">
   <SectionHeading
-    number="02"
+    number="01"
     id="orbit-title"
     kicker="ÓRBITA DE PROYECTOS"
     kickerEn="PROJECT ORBIT"
@@ -60,6 +61,8 @@ const bodies = [
     </p>
   </div>
 </section>
+
+<Modal id="project-modal" />
 
 <style>
   .orbit-section { scroll-margin-top: 90px; }
@@ -163,6 +166,64 @@ const bodies = [
 
 <script>
   import "../scripts/orbit";
+  import { project as projects } from "../constants/projects";
+
+  type Language = "es" | "en";
+  const modal = document.querySelector<HTMLDialogElement>("#project-modal");
+  const modalBody = document.getElementById("project-modal-body");
+  const closeBtn = document.getElementById("close-project-modal");
+  const englishDescriptions = [
+    "A responsive real estate landing page built with Astro and Tailwind. GSAP section timelines, optimized static images, semantic markup and a mobile-first layout keep the experience fluid and lightweight.",
+    "A Java practice repository covering object-oriented programming, exceptions, collections, enums, lambdas and Streams through clear, reusable examples.",
+    "A university system for managing workshops, teachers and students. It combines React, Node, Express and MySQL with role-based JWT sessions, REST APIs, Swagger documentation and Playwright checks.",
+    "The relational data model for SICD, designed with normalization, referential integrity, clear relationships and documented constraints to support efficient queries and maintainable business logic.",
+    "A user-centered interface concept for improving public transport in Hidalgo. The Figma prototype focuses on accessible wireframes, clear navigation and a mobile-first experience.",
+    "A set of Cisco Packet Tracer network labs covering routing, VLANs, NAT, DHCP and IoT scenarios, organized to support troubleshooting and hands-on learning.",
+    "A complete Figma interface concept for an agricultural platform, with reusable components, clear hierarchy, interactive prototypes and accessible responsive layouts.",
+    "A responsive Astro and Tailwind website for a local pork producer, built with a focus on SEO, accessibility, fast loading and minimal client-side JavaScript.",
+    "A REST API for book management built with Bun, Express and TypeScript. It includes PostgreSQL, Cloudinary uploads, validation, layered services and custom error handling.",
+    "A React client for managing books through a REST API, with accessible Shadcn UI components, image uploads, search, validation and reusable form patterns.",
+    "A hotel website redesign focused on usability and clear navigation, with structured Figma wireframes and interactive prototypes aligned with guest needs.",
+    "A modular REST API for an artisan bakery, with TypeScript, Express, JWT, Zod validation, rate limiting, Swagger documentation and SQLite on Turso."
+  ];
+  const englishTags: Record<string, string> = {
+    "POO": "OOP", "Excepciones": "Exceptions", "Colecciones": "Collections", "Modelado DB": "DB Modeling",
+    "Diagramas E-R": "ER Diagrams", "Normalizacion": "Normalization", "Documentacion": "Documentation",
+    "Automatizacion": "Automation", "Redes": "Networking", "Prototipos": "Prototypes", "Liderazgo": "Leadership",
+    "Automatización": "Automation", "Entidad-Relación": "Entity–relationship", "Sqlite(Turso)": "SQLite (Turso)"
+  };
+  let language: Language = document.documentElement.lang === "en" ? "en" : "es";
+  let returnFocusTo: HTMLElement | null = null;
+
+  function openProject(index: number, trigger: HTMLElement) {
+    const item = projects[index];
+    if (!modal || !modalBody || !item) return;
+    const title = language === "en" ? projects[index].titleEn : item.title;
+    const description = language === "en" ? englishDescriptions[index] : item.description;
+    returnFocusTo = trigger;
+    modal.setAttribute("aria-label", language === "en" ? "Project details" : "Detalles del proyecto");
+    modal.querySelector(".modal-header-path")!.textContent = `ronal@portfolio:~/projects/${String(index + 1).padStart(2, "0")}`;
+    modalBody.innerHTML = `
+      <section class="project-detail">
+        <div class="project-detail-image"><img src="${item.image}" alt="${title}" loading="lazy" decoding="async"></div>
+        <div class="project-detail-copy"><p class="detail-path">ronal@portfolio:~/projects/${String(index + 1).padStart(2, "0")}</p><h2>${title}</h2><p class="detail-description">${description}</p></div>
+        <div class="project-detail-tags"><h3>${language === "en" ? "Built with:" : "Tecnologías utilizadas:"}</h3><div>${item.tags.map((tag) => `<span>${language === "en" ? englishTags[tag] || tag : tag}</span>`).join("")}</div></div>
+        ${item.link ? `<a class="detail-link" href="${item.link}" target="_blank" rel="noopener noreferrer">${language === "en" ? "Open full project" : "Ver proyecto completo"} <span aria-hidden="true">↗</span></a>` : ""}
+      </section>`;
+    modal.showModal();
+    closeBtn?.focus();
+  }
+  function closeModal() {
+    if (modal?.open) modal.close();
+  }
+  closeBtn?.addEventListener("click", () => modal?.close());
+  modal?.addEventListener("click", (event) => { if (event.target === modal) modal.close(); });
+  modal?.addEventListener("close", () => { returnFocusTo?.focus(); returnFocusTo = null; });
+  // Satellites (orbit.ts) ask for a project by index.
+  document.addEventListener("portfolio:open-project", (event) => {
+    const { index, trigger } = (event as CustomEvent<{ index: number; trigger: HTMLElement }>).detail;
+    openProject(index, trigger);
+  });
 
   // Keep the stage's own label in the active language.
   const stage = document.querySelector<HTMLElement>("[data-orbit]");
@@ -173,6 +234,6 @@ const bodies = [
       button.setAttribute("aria-label", (en ? button.dataset.labelEn : button.dataset.labelEs) ?? "");
     });
   };
-  document.addEventListener("portfolio:languagechange", relabel);
+  document.addEventListener("portfolio:languagechange", () => { language = document.documentElement.lang === "en" ? "en" : "es"; relabel(); });
   relabel();
 </script>

@@ -1,0 +1,291 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { CANVAS, chapters, steps } from "../data/ai-flow";
+import UserIcon from "../assets/icons/user_ia.svg";
+import AgentIcon from "../assets/icons/agent_ia.svg";
+import GuideIcon from "../assets/icons/guide.svg";
+import ClusterIcon from "../assets/icons/cluster.svg";
+import CliIcon from "../assets/icons/cli.svg";
+import PipelineIcon from "../assets/icons/pipeline_py.svg";
+import TestIcon from "../assets/icons/test.svg";
+import AwsIcon from "../assets/icons/aws.svg";
+import CodeAiIcon from "../assets/icons/code_ia.svg";
+import CloudIcon from "../assets/icons/cloude_marge.svg";
+
+// Every box is placed in the diagram's 940x560 design space (same numbers as the markers in ai-flow.ts).
+const at = (x: number, y: number, w: number, h: number) => `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+const markerLabel = (i: number) => ({ es: `Abrir: ${steps[i].title.es.toLowerCase()}`, en: `Open: ${steps[i].title.en.toLowerCase()}` });
+---
+
+<section class="ai-flow-section mx-auto w-full max-w-7xl px-4 pt-20 md:pt-24" aria-labelledby="ai-flow-title" data-ai-flow>
+  <SectionHeading
+    number="02"
+    id="ai-flow-title"
+    kicker="IA GENERATIVA EN DATOS"
+    kickerEn="GENERATIVE AI IN DATA"
+    title="Pensamiento y razonamiento guiado"
+    titleEn="Guided thinking and reasoning"
+    subtitle="Gen IA como nuevo pilar en datos: guía para programar y para el análisis de big data."
+    subtitleEn="Gen AI as a new pillar in data: a guide for coding and for big data analysis."
+  />
+
+  <div class="flow-layout">
+    <aside class="flow-aside">
+      <ol class="flow-chapters">
+        {chapters.map((chapter, i) => (
+          <li>
+            <button type="button" class="flow-chapter" data-chapter={i} data-copy-es={chapter.es} data-copy-en={chapter.en}>{chapter.es}</button>
+          </li>
+        ))}
+      </ol>
+      <div class="flow-controls">
+        <span class="flow-counter" aria-hidden="true">01 / {String(steps.length).padStart(2, "0")}</span>
+        <button type="button" class="flow-toggle" aria-pressed="false" data-label-es="Pausar" data-label-en="Pause" data-play-es="Reproducir" data-play-en="Play">Pausar</button>
+      </div>
+    </aside>
+
+    <div class="flow-frame">
+      <div class="flow-canvas" style={`width:${CANVAS.width}px;height:${CANVAS.height}px`}>
+        <span class="flow-rule" aria-hidden="true"></span>
+        <div class="flow-panel" style={at(0, 110, 940, 430)} aria-hidden="true"></div>
+
+        <svg class="flow-wires" viewBox={`0 0 ${CANVAS.width} ${CANVAS.height}`} aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L8 4L0 8z" fill="currentColor" />
+            </marker>
+          </defs>
+          <path class="flow-wire" pathLength="1" d="M190 327H232V300H272" marker-end="url(#flow-arrow)" />
+          <path class="flow-wire" pathLength="1" d="M452 262H574" marker-end="url(#flow-arrow)" />
+          <path class="flow-wire" pathLength="1" d="M452 330H505V440H574" marker-end="url(#flow-arrow)" />
+          <path class="flow-wire" pathLength="1" d="M651 388V338" marker-end="url(#flow-arrow)" />
+          <path class="flow-wire" pathLength="1" d="M730 278H756" marker-start="url(#flow-arrow)" marker-end="url(#flow-arrow)" />
+          <text class="flow-wire-label" x="513" y="254" data-copy-es="genera" data-copy-en="writes">genera</text>
+          <text class="flow-wire-label" x="512" y="398" data-copy-es="valida" data-copy-en="checks">valida</text>
+          <text class="flow-wire-label" x="660" y="368">CI</text>
+          <text class="flow-wire-label" x="743" y="268" text-anchor="middle">deploy</text>
+          <line class="flow-link" pathLength="1" x1="0" y1="0" x2="0" y2="0" />
+        </svg>
+
+        <div class="flow-box flow-box--solid" data-box="analyst" style={at(20, 300, 170, 54)}>
+          <span class="flow-box-row"><UserIcon class="flow-icon" aria-hidden="true" /><span data-copy-es="Analista de datos" data-copy-en="Data analyst">Analista de datos</span></span>
+        </div>
+
+        <div class="flow-group flow-group--outer" style={at(240, 150, 680, 370)}>
+          <span class="flow-group-title"><CodeAiIcon class="flow-icon" aria-hidden="true" /><span data-copy-es="Gen IA asistida" data-copy-en="Assisted Gen AI">Gen IA asistida</span></span>
+        </div>
+
+        <div class="flow-group" style={at(258, 185, 210, 320)}>
+          <span class="flow-group-label" data-copy-es="↗ Contexto" data-copy-en="↗ Context">↗ Contexto</span>
+        </div>
+        <div class="flow-box" data-box="agent" style={at(274, 222, 178, 132)}>
+          <span class="flow-box-title"><AgentIcon class="flow-icon" aria-hidden="true" /><span data-copy-es="Agente IA" data-copy-en="AI agent">Agente IA</span></span>
+        </div>
+        <div class="flow-box flow-box--inner" data-box="skills" style={at(284, 268, 76, 74)}>
+          <GuideIcon class="flow-icon" aria-hidden="true" /><span>Skills</span><small>SKILL.md</small>
+        </div>
+        <div class="flow-box flow-box--inner" data-box="mcp" style={at(366, 268, 76, 74)}>
+          <ClusterIcon class="flow-icon" aria-hidden="true" /><span>MCP</span><small data-copy-es="agentes" data-copy-en="agents">agentes</small>
+        </div>
+        <div class="flow-box flow-box--ghost" data-box="rules" style={at(274, 372, 178, 118)}>
+          <span class="flow-box-title"><CliIcon class="flow-icon" aria-hidden="true" /><span data-copy-es="Instrucciones" data-copy-en="Instructions">Instrucciones</span></span>
+          <small class="flow-ghost-note" data-copy-es="(reglas + ejemplos)" data-copy-en="(rules + examples)">(reglas + ejemplos)</small>
+        </div>
+
+        <div class="flow-group" style={at(560, 185, 345, 320)}>
+          <span class="flow-group-label"><CloudIcon class="flow-icon flow-icon--sm" aria-hidden="true" /><span data-copy-es="Entrega" data-copy-en="Delivery">Entrega</span></span>
+        </div>
+        <div class="flow-box flow-box--headed" data-box="pipelines" style={at(576, 222, 150, 112)}>
+          <span class="flow-box-head" data-copy-es="Construye" data-copy-en="Builds">Construye</span>
+          <span class="flow-box-body"><PipelineIcon class="flow-icon" aria-hidden="true" /><span>Pipelines</span><small>(Python · PySpark)</small></span>
+        </div>
+        <div class="flow-box flow-box--headed" data-box="tests" style={at(576, 390, 150, 100)}>
+          <span class="flow-box-head" data-copy-es="Comprueba" data-copy-en="Verifies">Comprueba</span>
+          <span class="flow-box-body"><TestIcon class="flow-icon" aria-hidden="true" /><span>Tests</span><small>(pytest · CI)</small></span>
+        </div>
+        <div class="flow-box flow-box--headed" data-box="aws" style={at(760, 222, 130, 268)}>
+          <span class="flow-box-head" data-copy-es="Ejecuta" data-copy-en="Runs">Ejecuta</span>
+          <span class="flow-box-body"><AwsIcon class="flow-icon" aria-hidden="true" /><span>AWS</span><small>(SageMaker)</small><small>(CloudWatch)</small></span>
+        </div>
+
+        {steps.map((step, i) => (
+          <button
+            type="button"
+            class="flow-marker"
+            style={`left:${step.marker.x}px;top:${step.marker.y}px`}
+            data-step={i}
+            aria-controls="ai-flow-card"
+            aria-expanded="false"
+            aria-label={markerLabel(i).es}
+            data-label-es={markerLabel(i).es}
+            data-label-en={markerLabel(i).en}
+          >+</button>
+        ))}
+
+        <div class="flow-card" id="ai-flow-card">
+          <div class="flow-card-art" aria-hidden="true">
+            {Array.from({ length: 36 }, () => <span></span>)}
+          </div>
+          <p class="flow-card-title"></p>
+          <ul class="flow-card-lines"><li></li><li></li><li></li></ul>
+          <span class="flow-card-progress" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="flow-statement">
+    <span data-copy-es="La IA acelera el análisis y el código; " data-copy-en="AI speeds up analysis and code; ">La IA acelera el análisis y el código; </span><mark data-copy-es="las decisiones, la estrategia y las reglas de negocio" data-copy-en="decisions, strategy and business rules">las decisiones, la estrategia y las reglas de negocio</mark><span data-copy-es=" siguen siendo humanas." data-copy-en=" stay human."> siguen siendo humanas.</span>
+  </p>
+</section>
+
+<style>
+  .ai-flow-section {
+    --accent: #649d86;
+    --mint: #c6e8d6;
+    --line: #2b4237;
+    --box: #0c1611;
+    --box-head: #13241c;
+    --dim: #7d8a84;
+    scroll-margin-top: 90px;
+  }
+
+  .flow-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 3rem; }
+  @media (min-width: 1024px) { .flow-layout { grid-template-columns: 190px minmax(0, 1fr); align-items: start; } }
+
+  .flow-aside { display: flex; flex-direction: column; gap: 2rem; padding-top: 150px; }
+  .flow-chapters { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .flow-chapter { display: flex; align-items: center; gap: 10px; color: var(--dim); font-size: .92rem; text-align: left; transition: color 200ms; }
+  .flow-chapter::before { width: 6px; height: 6px; border-radius: 50%; background: transparent; content: ""; transition: background-color 200ms; }
+  .flow-chapter:hover { color: #d7e3dd; }
+  .flow-chapter[aria-current="step"] { color: var(--mint); }
+  .flow-chapter[aria-current="step"]::before { background: var(--mint); }
+  .flow-chapter:focus-visible, .flow-toggle:focus-visible, .flow-marker:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .flow-controls { display: flex; align-items: center; gap: 12px; color: var(--dim); font: 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .flow-toggle { border: 1px solid var(--line); padding: 5px 10px; color: var(--mint); font: inherit; text-transform: uppercase; letter-spacing: .08em; transition: border-color 160ms, background-color 160ms; }
+  .flow-toggle:hover { border-color: var(--accent); background: var(--box-head); }
+
+  /* The diagram is drawn at a fixed design size and scaled to the frame width by the script. */
+  .flow-frame { position: relative; overflow: hidden; height: 560px; }
+  .flow-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  .flow-rule { position: absolute; top: 40px; left: 0; width: 100%; height: 1px; background: var(--line); }
+  .flow-panel {
+    position: absolute;
+    border-bottom: 1px solid var(--line);
+    background: repeating-linear-gradient(90deg, rgb(100 157 134 / .05) 0 1px, transparent 1px 7px), #040806;
+  }
+
+  .flow-wires { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; color: var(--dim); pointer-events: none; }
+  .flow-wire { fill: none; stroke: currentColor; stroke-width: 1; }
+  .flow-wire-label { fill: var(--dim); font-size: 10px; }
+  .flow-link { stroke: var(--mint); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+  .flow-group, .flow-box { position: absolute; }
+  .flow-group { z-index: 1; border: 1px dashed var(--line); }
+  .flow-group--outer { border-style: solid; background: rgb(12 22 17 / .55); }
+  .flow-group-title, .flow-group-label { position: absolute; top: 10px; left: 14px; display: flex; align-items: center; gap: 6px; color: #c9d6cf; font-size: 12px; }
+  .flow-group-label { top: 8px; left: 12px; color: var(--dim); font-size: 11px; }
+
+  .flow-box {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--box);
+    color: #d7e3dd;
+    font-size: 11px;
+    text-align: center;
+    transition: border-color 260ms, background-color 260ms, color 260ms;
+  }
+  .flow-box small { color: var(--dim); font-size: 9px; }
+  .flow-box--solid { background: #0f1b16; font-size: 12px; }
+  .flow-box-row { display: flex; align-items: center; gap: 8px; }
+  .flow-box-title { position: absolute; top: 12px; left: 0; display: flex; width: 100%; align-items: center; justify-content: center; gap: 6px; font-size: 12px; }
+  .flow-box--inner { z-index: 2; background: #10211a; }
+  .flow-box--ghost { border-style: dashed; background: repeating-linear-gradient(135deg, rgb(100 157 134 / .06) 0 1px, transparent 1px 6px), #070d0a; color: var(--dim); }
+  .flow-ghost-note { margin-top: 14px; }
+  .flow-box--headed { justify-content: flex-start; }
+  .flow-box-head { width: 100%; padding: 5px 0; border-bottom: 1px solid var(--line); background: var(--box-head); color: var(--dim); font-size: 10px; }
+  .flow-box-body { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .flow-box.is-active { border-color: var(--accent); background: #142a20; color: var(--mint); }
+
+  .flow-icon { width: 16px; height: 16px; flex: none; color: var(--accent); }
+  .flow-icon--sm { width: 13px; height: 13px; }
+
+  .flow-marker {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    width: 14px;
+    height: 14px;
+    place-items: center;
+    border: 1px solid var(--accent);
+    background: #000;
+    color: var(--mint);
+    font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    transform: translate(-50%, -50%);
+    transition: background-color 200ms, color 200ms;
+  }
+  /* A larger invisible hit area keeps the tiny marker easy to click. */
+  .flow-marker::after { position: absolute; inset: -9px; content: ""; }
+  .flow-marker:hover { background: var(--box-head); }
+  .flow-marker[aria-expanded="true"] { background: var(--accent); color: #04110b; }
+
+  .flow-card {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    width: 214px;
+    height: 184px;
+    flex-direction: column;
+    padding: 10px 12px 12px;
+    border: 1px solid #26332d;
+    background: #0b0e0d;
+    color: var(--mint);
+    visibility: hidden;
+  }
+  .flow-card-art {
+    position: relative;
+    display: grid;
+    width: fit-content;
+    grid-template-columns: repeat(6, 8px);
+    gap: 2px;
+    margin: 4px auto 12px;
+    padding: 6px;
+  }
+  /* Corner brackets around the pixel art, like a camera viewfinder. */
+  .flow-card-art::before, .flow-card-art::after { position: absolute; width: 7px; height: 7px; border: 1px solid var(--dim); content: ""; }
+  .flow-card-art::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+  .flow-card-art::after { right: 0; bottom: 0; border-top: 0; border-left: 0; }
+  .flow-card-art span { width: 8px; height: 8px; background: #2a332f; }
+  .flow-card-art span[data-on="2"] { background: #f3f7fb; }
+  .flow-card-art span[data-on="1"] { background: #6c7a73; }
+  .flow-card-title { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+  .flow-card-lines { margin: 0; padding: 0; list-style: none; color: #aebbb4; font-size: 10.5px; line-height: 1.45; white-space: nowrap; }
+  .flow-card-progress { position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+
+  .flow-statement {
+    max-width: 30ch;
+    margin: 3rem 0 0;
+    padding-top: 2.2rem;
+    border-top: 1px solid var(--line);
+    color: #7d8580;
+    font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+    line-height: 1.22;
+  }
+  @media (min-width: 1024px) { .flow-statement { margin-left: calc(190px + 2rem); } }
+  .flow-statement mark { padding: 0 .12em; background: var(--accent); color: #04110b; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow-box, .flow-marker, .flow-chapter { transition: none; }
+  }
+</style>
+
+<script>
+  import "../scripts/ai-flow";
+</script>

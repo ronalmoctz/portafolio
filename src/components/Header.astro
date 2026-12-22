@@ -4,43 +4,39 @@ import AnimatedIcon from "./animate-ui/AnimatedIcon";
 const navItems = [
   { id: "home", title: "Inicio", english: "Home", url: "/#inicio" },
   { id: "projects", title: "Proyectos", english: "Projects", url: "/#proyectos" },
-  { id: "orbit", title: "Órbita", english: "Orbit", url: "/#orbita" },
+  { id: "ia", title: "IA", english: "AI", url: "/#ia" },
   { id: "about", title: "Sobre mí", english: "About", url: "/#sobre-mi" },
   { id: "certificates", title: "Certificados", english: "Certificates", url: "/#certificados" },
 ];
 ---
 
-<header class="fixed top-0 z-20 flex w-full justify-center px-3 pt-3 md:pt-6">
+<header class="fixed top-0 z-20 flex w-full items-center justify-center gap-2 px-3 pt-3 md:pt-6">
   <nav aria-label="Navegación principal" data-i18n-aria="main-nav" class="nav-shell glass flex max-w-full items-center gap-0 rounded-full p-1 text-white md:gap-2">
     {navItems.map((link) => (
       <a class="nav-link whitespace-nowrap rounded-full px-1.5 py-2 text-[10px] transition-colors hover:bg-white/8 hover:text-red-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:px-3 sm:text-sm" data-i18n={`nav-${link.id}`} data-es={link.title} data-en={link.english} href={link.url}>
         {link.title}
       </a>
     ))}
-    <button class="language-toggle ml-1 grid size-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-sky-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300" type="button" data-active-language="es" aria-label="Cambiar idioma a English" title="Cambiar idioma a English" data-tooltip="Cambiar idioma a English">
-      <AnimatedIcon client:load name="globe" size={16} />
-    </button>
   </nav>
+  <button class="language-toggle glass grid size-[46px] shrink-0 place-items-center rounded-full text-sky-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300" type="button" data-active-language="es" aria-label="Cambiar idioma a English" title="Cambiar idioma a English" data-tooltip="Cambiar idioma a English">
+    <AnimatedIcon client:load name="globe" size={18} />
+  </button>
 </header>
 
 <script>
   const languageToggle = document.querySelector<HTMLButtonElement>(".language-toggle");
   const translations = {
     es: {
-      "nav-home": "Inicio", "nav-projects": "Proyectos", "nav-orbit": "Órbita", "orbit-projects": "Proyectos", "nav-about": "Sobre mí", "nav-certificates": "Certificados",
-      "language-label": "Idioma", "projects-title": "Proyectos", "about-title": "Mi Recorrido", "certificates-title": "Certificados", "hero-heading": "Ronaldo Moctezuma — analista de datos y data engineer",
+      "nav-home": "Inicio", "nav-projects": "Proyectos", "nav-ia": "IA", "orbit-projects": "Proyectos", "nav-about": "Sobre mí", "nav-certificates": "Certificados",
+      "hero-heading": "Ronaldo Moctezuma — analista de datos y data engineer", "main-nav": "Navegación principal",
       "cv-open": "Ver CV", "cv-close": "Cerrar", "cv-title": "Currículum de Ronaldo Moctezuma", "cv-download": "Descargar PDF",
-      "projects-command": "cargando proyectos", "details": "Ver detalles", "project-link": "Ver proyecto", "all": "Todos", "filter-projects": "Filtrar proyectos",
-      "backend": "Backend", "frontend": "Frontend", "figma": "Figma", "redes": "Redes", "tech-used": "Tecnologías utilizadas:", "full-project": "Ver proyecto completo",
-      "cert-prev": "Certificado anterior", "cert-next": "Siguiente certificado", "main-nav": "Navegación principal", "project-modal-title": "Detalles del proyecto"
+      "cert-prev": "Certificado anterior", "cert-next": "Siguiente certificado"
     },
     en: {
-      "nav-home": "Home", "nav-projects": "Projects", "nav-orbit": "Orbit", "orbit-projects": "Projects", "nav-about": "About", "nav-certificates": "Certificates",
-      "language-label": "Language", "projects-title": "Selected work", "about-title": "My journey", "certificates-title": "Certificates", "hero-heading": "Ronaldo Moctezuma — data analyst and data engineer",
+      "nav-home": "Home", "nav-projects": "Projects", "nav-ia": "AI", "orbit-projects": "Projects", "nav-about": "About", "nav-certificates": "Certificates",
+      "hero-heading": "Ronaldo Moctezuma — data analyst and data engineer", "main-nav": "Main navigation",
       "cv-open": "View resume", "cv-close": "Close", "cv-title": "Ronaldo Moctezuma resume", "cv-download": "Download PDF",
-      "projects-command": "loading projects", "details": "View details", "project-link": "View project", "all": "All", "filter-projects": "Filter projects",
-      "backend": "Backend", "frontend": "Frontend", "figma": "Figma", "redes": "Networking", "tech-used": "Built with:", "full-project": "Open full project",
-      "cert-prev": "Previous certificate", "cert-next": "Next certificate", "main-nav": "Main navigation", "project-modal-title": "Project details"
+      "cert-prev": "Previous certificate", "cert-next": "Next certificate"
     }
   };
 
@@ -89,9 +85,8 @@ const navItems = [
 </script>
 
 <style>
-  .language-toggle { position: relative; }
-  .language-toggle::after { position: absolute; z-index: 30; top: calc(100% + 10px); left: 50%; width: max-content; max-width: 15rem; transform: translate(-50%, -4px); border: 1px solid rgb(255 255 255 / .12); border-radius: 8px; background: #11151b; padding: 7px 10px; color: #f3f6fa; content: attr(data-tooltip); font-size: 11px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 160ms ease, transform 160ms ease; }
-  .language-toggle:is(:hover, :focus-visible)::after { transform: translate(-50%, 0); opacity: 1; }
+  .language-toggle::after { position: absolute; z-index: 30; top: calc(100% + 10px); right: 0; width: max-content; max-width: 15rem; transform: translateY(-4px); border: 1px solid rgb(255 255 255 / .12); border-radius: 8px; background: #11151b; padding: 7px 10px; color: #f3f6fa; content: attr(data-tooltip); font-size: 11px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 160ms ease, transform 160ms ease; }
+  .language-toggle:is(:hover, :focus-visible)::after { transform: none; opacity: 1; }
   .language-toggle[data-active-language="en"] { border-color: rgb(255 116 137 / .4); background: rgb(255 116 137 / .1); color: #ff91a2; }
   @media (prefers-reduced-motion: reduce) { .language-toggle::after { transition: none; } }
 </style>

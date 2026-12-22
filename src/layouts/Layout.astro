@@ -36,7 +36,7 @@ const person = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="theme-color" content="#000000" />
     <meta name="robots" content="index, follow" />
     <meta name="generator" content={Astro.generator} />
 
@@ -59,11 +59,6 @@ const person = {
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <div class="page-aurora" aria-hidden="true">
-      <span class="aurora-blob aurora-blue"></span>
-      <span class="aurora-blob aurora-red"></span>
-      <span class="aurora-blob aurora-cyan"></span>
-    </div>
     <Preloader />
     <Header />
     <main
@@ -98,69 +93,10 @@ const person = {
   body {
     position: relative;
     isolation: isolate;
-    background: #0b0b0b;
+    background: #000;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-  }
-
-  /* Page-wide animated gradient: fixed blurred blobs that only move with transform (GPU-composited). */
-  .page-aurora {
-    position: fixed;
-    z-index: -1;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .aurora-blob {
-    position: absolute;
-    width: 55vmax;
-    height: 55vmax;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.22;
-    will-change: transform;
-  }
-
-  .aurora-blue {
-    top: -20vmax;
-    left: -15vmax;
-    background: radial-gradient(circle, #1d5fd6, transparent 68%);
-    animation: aurora-drift-a 26s ease-in-out infinite alternate;
-  }
-
-  .aurora-red {
-    right: -18vmax;
-    bottom: -22vmax;
-    background: radial-gradient(circle, #c0263f, transparent 68%);
-    animation: aurora-drift-b 32s ease-in-out infinite alternate;
-  }
-
-  .aurora-cyan {
-    top: 35%;
-    left: 40%;
-    width: 38vmax;
-    height: 38vmax;
-    opacity: 0.12;
-    background: radial-gradient(circle, #19b4c9, transparent 70%);
-    animation: aurora-drift-c 38s ease-in-out infinite alternate;
-  }
-
-  @keyframes aurora-drift-a {
-    to { transform: translate3d(30vw, 25vh, 0) scale(1.15); }
-  }
-
-  @keyframes aurora-drift-b {
-    to { transform: translate3d(-28vw, -30vh, 0) scale(0.9); }
-  }
-
-  @keyframes aurora-drift-c {
-    to { transform: translate3d(-35vw, 20vh, 0) scale(1.2); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .aurora-blob { animation: none; }
   }
 
   /* Shared glass surface (navbar). Falls back to a solid tint where backdrop-filter is unsupported. */
@@ -192,7 +128,7 @@ const person = {
 
   /* scrollbar-color only applies to the viewport from the root element, not body */
   html {
-    --scrollbar-thumb: #6b6b6b; /* >=3:1 against #0b0b0b */
+    --scrollbar-thumb: #6b6b6b; /* >=3:1 against #000 */
     --scrollbar-track: transparent;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     scrollbar-width: thin;
