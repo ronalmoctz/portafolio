@@ -81,7 +81,7 @@ export const steps: Step[] = [
     },
   },
   {
-    id: "aws", chapter: 2, marker: { x: 825, y: 490 }, card: { x: 716, y: 0 },
+    id: "aws", chapter: 2, marker: { x: 825, y: 222 }, card: { x: 716, y: 0 },
     title: { es: "AWS EN PRODUCCIÓN", en: "AWS IN PRODUCTION" },
     lines: {
       es: ["Jobs programados en AWS", "Entorno gestionado: SageMaker", "Monitoreo con CloudWatch"],

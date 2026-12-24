@@ -1,21 +1,19 @@
 ---
 import ButtonCV from "./ButtonCV.astro";
 import SectionContainer from "./SectionContainer.astro";
+
+const about = {
+  es: "Egresado de la Universidad Politécnica de Francisco I. Madero. Un año en BBVA como analista y científico de datos en entorno AWS: automaticé procesos sobre tablas en zona master, ingesté tablas ya tratadas y construí KPIs en Data Studio y QuickSight. En formación continua en IA generativa e IA aplicada a datos.",
+  en: "Graduate of the Universidad Politécnica de Francisco I. Madero. One year at BBVA as a data analyst and data scientist on AWS: I automated processes over master-zone tables, ingested curated tables and built KPIs in Data Studio and QuickSight. Always learning generative AI and AI for data.",
+};
 ---
 
 <SectionContainer>
-  <h1 class="sr-only" data-i18n="hero-heading">Ronaldo Moctezuma — analista de datos y data engineer</h1>
   <div class="intro-stage">
-    <div class="intro-backdrop" aria-hidden="true">
-      <span class="aurora-blob aurora-blue"></span>
-      <span class="aurora-blob aurora-red"></span>
-      <span class="aurora-blob aurora-cyan"></span>
-      <span class="intro-noise"></span>
-    </div>
-    <section class="intro-canvas-container" id="textContainer" aria-hidden="true">
-      <span class="intro-fallback">RONALDO<br />MOCTEZUMA</span>
-    </section>
-    <div class="intro-actions">
+    <div class="intro-backdrop" aria-hidden="true"></div>
+    <div class="intro-copy">
+      <h1 class="intro-name">Ronaldo<br /> Moctezuma<span class="sr-only" data-copy-es=" — analista y científico de datos" data-copy-en=" — data analyst and data scientist"> — analista y científico de datos</span></h1>
+      <p class="intro-about" data-copy-es={about.es} data-copy-en={about.en}>{about.es}</p>
       <ButtonCV />
     </div>
   </div>
@@ -35,81 +33,64 @@ import SectionContainer from "./SectionContainer.astro";
     width: 100vw;
     overflow: hidden;
     transform: translateX(-50%);
-    background: #000;
+    /* Static fluted-glass stand-in until (or if never) WebGL draws over it. */
+    background:
+      repeating-linear-gradient(90deg, transparent 0 40px, rgb(0 0 0 / .7) 40px 46px),
+      radial-gradient(40% 50% at 70% 45%, rgb(214 40 52 / .8), transparent 70%),
+      radial-gradient(55% 60% at 30% 50%, rgb(150 196 204 / .55), transparent 70%),
+      #071a1e;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
   }
-  /* Hero-only animated gradient: blurred blobs drift with transform (GPU-composited), grain on top. */
-  .aurora-blob {
-    position: absolute;
-    width: 55vmax;
-    height: 55vmax;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: .35;
-    will-change: transform;
-  }
-  .aurora-blue { top: -20vmax; left: -15vmax; background: radial-gradient(circle, #1d5fd6, transparent 68%); animation: aurora-drift-a 26s ease-in-out infinite alternate; }
-  .aurora-red { right: -18vmax; bottom: -22vmax; background: radial-gradient(circle, #c0263f, transparent 68%); animation: aurora-drift-b 32s ease-in-out infinite alternate; }
-  .aurora-cyan { top: 35%; left: 40%; width: 38vmax; height: 38vmax; opacity: .2; background: radial-gradient(circle, #19b4c9, transparent 70%); animation: aurora-drift-c 38s ease-in-out infinite alternate; }
-  @keyframes aurora-drift-a { to { transform: translate3d(30vw, 25vh, 0) scale(1.15); } }
-  @keyframes aurora-drift-b { to { transform: translate3d(-28vw, -30vh, 0) scale(.9); } }
-  @keyframes aurora-drift-c { to { transform: translate3d(-35vw, 20vh, 0) scale(1.2); } }
-  /* Film grain: an oversized fractal-noise tile that jumps between offsets so it shimmers. */
-  .intro-noise {
-    position: absolute;
-    inset: -50%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: .14;
-    mix-blend-mode: overlay;
-    animation: intro-grain 900ms steps(5) infinite;
-  }
-  @keyframes intro-grain {
-    0% { transform: translate(0, 0); } 20% { transform: translate(-6%, 4%); } 40% { transform: translate(5%, -7%); }
-    60% { transform: translate(-3%, 8%); } 80% { transform: translate(7%, 2%); } 100% { transform: translate(0, 0); }
-  }
-  .intro-actions {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin-top: 2rem;
-  }
-  .intro-canvas-container {
-    position: relative;
-    width: 100%;
-    max-width: 1080px;
-    margin-inline: auto;
-    height: 70vh;
-    margin-top: 100px;
-    min-height: 320px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .intro-fallback {
+  .intro-backdrop :global(canvas) {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-content: center;
-    color: #f7f7f7;
-    font-family: system-ui, sans-serif;
-    font-size: clamp(2.5rem, 10vw, 7rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: 0.04em;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .intro-copy {
+    position: relative;
+    display: flex;
+    min-height: max(560px, 100svh);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding-block: 110px 18svh;
     text-align: center;
   }
-  .intro-canvas-container.is-ready .intro-fallback {
-    visibility: hidden;
+  /* Soft dark scrim so the copy stays readable over the brightest flutes. */
+  .intro-copy::before {
+    position: absolute;
+    z-index: -1;
+    inset: 15% -10% 20%;
+    background: radial-gradient(closest-side, rgb(2 8 10 / .78), rgb(2 8 10 / .35) 70%, transparent);
+    content: "";
+    pointer-events: none;
   }
-  @media (max-width: 600px) {
-    .intro-canvas-container {
-      height: 55vh;
-      min-height: 180px;
-      margin-top: 40px;
-    }
+  .intro-name {
+    margin: 0;
+    color: #f7f7f7;
+    font-size: clamp(3rem, 11vw, 8.5rem);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: .92;
+    text-shadow: 0 2px 40px rgb(0 0 0 / .45);
+    text-transform: uppercase;
   }
+  .intro-about {
+    max-width: 62ch;
+    margin: 0;
+    color: rgb(236 246 243 / .88);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(.8rem, 1.1vw, .95rem);
+    line-height: 1.7;
+    text-shadow: 0 1px 14px rgb(0 0 0 / .6);
+    text-wrap: pretty;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
       .intro-backdrop {
@@ -120,370 +101,166 @@ import SectionContainer from "./SectionContainer.astro";
       @keyframes intro-background-exit { to { opacity: 0; } }
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .intro-backdrop { animation: none !important; opacity: 1; }
-    .aurora-blob, .intro-noise { animation: none; }
-  }
-  .intro-backdrop canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100% !important;
-    height: 100% !important;
-    display: block;
-    background: transparent !important;
-    z-index: 0;
-  }
-  .intro-fallback {
-    z-index: 1;
-    text-shadow: 0 2px 35px rgb(0 0 0 / .55);
-  }
 </style>
+
 <script>
-  document.addEventListener("DOMContentLoaded", async () => {
-    let THREE;
-    try {
-      THREE = await import("three");
-    } catch {
-      return;
-    }
+  import {
+    Mesh,
+    OrthographicCamera,
+    PlaneGeometry,
+    Scene,
+    ShaderMaterial,
+    Vector2,
+    WebGLRenderer,
+  } from "three";
 
-    const textContainer = document.getElementById("textContainer");
-    const stage = document.querySelector(".intro-stage");
-    const backdrop = document.querySelector(".intro-backdrop");
-    if (!textContainer || !(stage instanceof HTMLElement) || !(backdrop instanceof HTMLElement)) return;
+  const backdrop = document.querySelector<HTMLElement>(".intro-backdrop");
 
-    // Detectar si es mobile por ancho de pantalla (estándar 425px)
-    const isMobile = () => window.innerWidth <= 428;
-
-    let easeFactor = 0.02;
-    let scene, camera, renderer, planeMesh;
-    let mousePosition = { x: 0.5, y: 0.5 };
-    let targetMousePosition = { x: 0.5, y: 0.5 };
-    let prevPosition = { x: 0.5, y: 0.5 };
-    const vertexShader = `
+  // Fluted glass over a flowing ice / red / lavender field. The cursor is a lens: flutes near it
+  // magnify harder and push the flow aside.
+  const fragmentShader = /* glsl */ `
+    precision highp float;
     varying vec2 vUv;
-    void main() {
-      vUv = uv;
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    }
-    `;
-    const fragmentShader = `
-    varying vec2 vUv;
-    uniform sampler2D u_texture;
+    uniform float u_time;
+    uniform vec2 u_res;
     uniform vec2 u_mouse;
-    uniform vec2 u_prevMouse;
+    uniform float u_hover;
+    uniform float u_flute;
+
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      vec2 u = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+    }
+    float fbm(vec2 p) {
+      float v = 0.0, a = 0.5;
+      for (int i = 0; i < 3; i++) { v += a * noise(p); p = p * 2.03 + 11.7; a *= 0.5; }
+      return v;
+    }
+    vec3 field(vec2 uv, float aspect) {
+      vec2 p = uv * vec2(aspect, 1.0) * 0.8;
+      float t = u_time * 0.11;
+      vec2 q = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(5.2, 1.3) - t));
+      float n = fbm(p + 1.8 * q + vec2(t * 0.7, -t * 0.4));
+      vec3 deep = vec3(0.05, 0.16, 0.19);
+      vec3 ice = vec3(0.66, 0.85, 0.88);
+      vec3 lav = vec3(0.60, 0.46, 0.76);
+      vec3 red = vec3(0.90, 0.13, 0.18);
+      vec3 col = mix(deep, ice, smoothstep(0.22, 0.5, n));
+      col = mix(col, lav, smoothstep(0.46, 0.56, n) * 0.7);
+      col = mix(col, red, smoothstep(0.5, 0.66, n + (q.x - 0.5) * 0.5));
+      return col;
+    }
+
     void main() {
-      vec2 gridUV = floor(vUv * vec2(36.4, 36.4)) / vec2(36.4, 36.4);
-      vec2 centerOfPixel = gridUV + vec2(1.0/36.4, 1.0/36.4);
-      vec2 mouseDirection = u_mouse - u_prevMouse;
-      vec2 pixelToMouse = centerOfPixel - u_mouse;
-      float dist = length(pixelToMouse);
-      float strength = smoothstep(0.3, 0.0, dist);
-      vec2 uvOffset = strength * -mouseDirection * 0.3;
-      vec2 uv = vUv - uvOffset;
-      gl_FragColor = texture2D(u_texture, uv);
-    }
-    `;
-    function createTextTexture(
-      textLines,
-      font,
-      size,
-      color,
-      fontWeight = "100"
-    ) {
-      const scaleFactor = isMobile() ? 1.5 : 2;
-      const canvasWidth = backdrop.offsetWidth * scaleFactor;
-      const canvasHeight = backdrop.offsetHeight * scaleFactor;
-      const textRect = textContainer.getBoundingClientRect();
-      const backdropRect = backdrop.getBoundingClientRect();
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = canvasWidth;
-      canvas.height = canvasHeight;
-      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-      const blueGlow = ctx.createRadialGradient(canvasWidth * .22, canvasHeight * .55, 0, canvasWidth * .22, canvasHeight * .55, canvasWidth * .3);
-      blueGlow.addColorStop(0, "rgba(30,91,211,.5)");
-      blueGlow.addColorStop(1, "rgba(30,91,211,0)");
-      const redGlow = ctx.createRadialGradient(canvasWidth * .72, canvasHeight * .48, 0, canvasWidth * .72, canvasHeight * .48, canvasWidth * .27);
-      redGlow.addColorStop(0, "rgba(199,35,66,.44)");
-      redGlow.addColorStop(1, "rgba(199,35,66,0)");
-      const violetGlow = ctx.createRadialGradient(canvasWidth * .52, canvasHeight * .74, 0, canvasWidth * .52, canvasHeight * .74, canvasWidth * .24);
-      violetGlow.addColorStop(0, "rgba(79,43,128,.28)");
-      violetGlow.addColorStop(1, "rgba(79,43,128,0)");
-      ctx.fillStyle = blueGlow;
-      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-      ctx.fillStyle = redGlow;
-      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-      ctx.fillStyle = violetGlow;
-      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-      const grainCanvas = document.createElement("canvas");
-      grainCanvas.width = grainCanvas.height = 128;
-      const grainContext = grainCanvas.getContext("2d");
-      if (grainContext) {
-        const pixels = grainContext.createImageData(128, 128);
-        for (let i = 0; i < pixels.data.length; i += 4) {
-          const value = Math.random() * 255;
-          pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = value;
-          pixels.data[i + 3] = 255;
-        }
-        grainContext.putImageData(pixels, 0, 0);
-        ctx.globalAlpha = .045;
-        ctx.fillStyle = ctx.createPattern(grainCanvas, "repeat");
-        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-        ctx.globalAlpha = 1;
-      }
-      // Calcular tamaño base y ajustar para que quepa en ancho y alto (mejor en mobile)
-      const fontSizeRatio = isMobile() ? 0.18 : 0.22;
-      let fontSize = size || Math.floor(textRect.height * scaleFactor * fontSizeRatio);
-      ctx.font = `${fontWeight} ${fontSize}px "${font || "Recursive Variable"}"`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = isMobile() ? "medium" : "high";
+      float aspect = u_res.x / u_res.y;
+      float count = u_res.x / u_flute;
+      float f = fract(vUv.x * count);
+      float bend = f - 0.5;
 
-      // 1) Ajustar para no exceder el ancho disponible
-      const desiredMaxWidth = textRect.width * scaleFactor * 0.9;
-      const getMaxMeasuredWidth = () =>
-        Math.max(...textLines.map((line) => ctx.measureText(line).width || 0));
-      while (getMaxMeasuredWidth() > desiredMaxWidth && fontSize > 10) {
-        fontSize -= 2;
-        ctx.font = `${fontWeight} ${fontSize}px "${font || "Recursive Variable"}"`;
-      }
+      vec2 toMouse = (vUv - u_mouse) * vec2(aspect, 1.0);
+      float lens = exp(-dot(toMouse, toMouse) * 5.0) * u_hover;
 
-      // 2) Ajustar altura total a lo disponible
-      let lineHeight = fontSize * (isMobile() ? 1.06 : 1.12);
-      let totalHeight = lineHeight * textLines.length;
-      const maxTotalHeight = textRect.height * scaleFactor * 0.9;
-      if (totalHeight > maxTotalHeight) {
-        const scale = maxTotalHeight / totalHeight;
-        fontSize = Math.max(10, Math.floor(fontSize * scale));
-        ctx.font = `${fontWeight} ${fontSize}px "${font || "Recursive Variable"}"`;
-        lineHeight = fontSize * (isMobile() ? 1.06 : 1.12);
-        totalHeight = lineHeight * textLines.length;
-      }
-      ctx.strokeStyle = "#fff";
-      ctx.lineWidth = fontSize * 0.01;
-      textLines.forEach((line, i) => {
-        const y =
-          (textRect.top - backdropRect.top) * scaleFactor + textRect.height * scaleFactor / 2 - totalHeight / 2 + lineHeight * i + lineHeight / 2;
-        for (let j = 0; j < 2; j++) {
-          ctx.strokeText(line, (textRect.left - backdropRect.left + textRect.width / 2) * scaleFactor, y);
-        }
-        ctx.fillStyle = "#fff";
-        ctx.fillText(line, (textRect.left - backdropRect.left + textRect.width / 2) * scaleFactor, y);
-      });
-      return new THREE.CanvasTexture(canvas);
+      // Each flute shows a stretched slice of what is behind it; the lens bends it further.
+      float strength = (0.06 + lens * 0.16) * (1.0 - lens * 0.3);
+      vec2 uv = vUv + vec2(bend * strength, 0.0) + normalize(toMouse + 1e-4) * lens * 0.09 / vec2(aspect, 1.0);
+      vec3 a = field(uv, aspect);
+      vec3 b = field(uv + vec2(bend * 0.012, 0.0), aspect); // chromatic fringe toward flute edges
+      vec3 col = vec3(a.r, mix(a.g, b.g, 0.5), b.b);
+
+      col = mix(col, vec3(0.95, 0.2, 0.26), lens * 0.4);         // warm bloom under the cursor
+      col *= 0.78 + 0.3 * sin(f * 3.14159);                    // rounded flute shading
+      col += pow(1.0 - f, 22.0) * 0.18 + lens * 0.12;           // bright rim + lens glow
+      col *= smoothstep(0.0, 0.05, f) * smoothstep(1.0, 0.9, f); // dark seams between flutes
+      col += (hash(gl_FragCoord.xy + fract(u_time) * 97.0) - 0.5) * 0.07; // film grain
+      gl_FragColor = vec4(col, 1.0);
     }
-    function initializeScene(texture) {
-      scene = new THREE.Scene();
-      camera = new THREE.OrthographicCamera(
-        -1,
-        1,
-        1,
-        -1,
-        0.1,
-        1000
-      );
-      camera.position.z = 1;
-      const shaderUniforms = {
-        u_mouse: { value: new THREE.Vector2() },
-        u_prevMouse: { value: new THREE.Vector2() },
-        u_texture: { value: texture },
+  `;
+
+  if (backdrop) {
+    let renderer: WebGLRenderer | null = null;
+    try {
+      renderer = new WebGLRenderer({ antialias: false, alpha: false, powerPreference: "high-performance" });
+    } catch {
+      // No WebGL: the CSS fluted gradient stays.
+    }
+
+    if (renderer) {
+      const gl = renderer;
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      const uniforms = {
+        u_time: { value: 12 },
+        u_res: { value: new Vector2(1, 1) },
+        u_mouse: { value: new Vector2(0.5, 0.5) },
+        u_hover: { value: 0 },
+        u_flute: { value: 46 },
       };
-      planeMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(2, 2),
-        new THREE.ShaderMaterial({
-          uniforms: shaderUniforms,
-          vertexShader,
+      const scene = new Scene();
+      const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      scene.add(new Mesh(
+        new PlaneGeometry(2, 2),
+        new ShaderMaterial({
+          uniforms,
+          vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
           fragmentShader,
-          transparent: true,
-          depthWrite: false,
-        })
-      );
-      scene.add(planeMesh);
-      renderer = new THREE.WebGLRenderer({
-        antialias: !isMobile(), // Desactivar antialiasing en mobile para rendimiento
-        alpha: true,
-        powerPreference: isMobile() ? "low-power" : "high-performance",
-      });
-      renderer.setSize(backdrop.offsetWidth, backdrop.offsetHeight);
-      // Limitar pixelRatio en mobile para mejor rendimiento
-      renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, isMobile() ? 1 : 1.5)
-      );
-      backdrop.appendChild(renderer.domElement);
-    }
-    function reloadTexture() {
-      const newTex = createTextTexture(
-        ["RONALDO", "MOCTEZUMA"],
-        "Recursive Variable",
-        null,
-        "#fff",
-        "700"
-      );
-      planeMesh.material.uniforms.u_texture.value = newTex;
-    }
-    await document.fonts.ready;
-    initializeScene(
-      createTextTexture(
-        ["RONALDO", "MOCTEZUMA"],
-        "Recursive Variable",
-        null,
-        "#fff",
-        "700"
-      )
-    );
-    textContainer.classList.add("is-ready");
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let prefersReducedMotion = motionPreference.matches;
-    function animateScene() {
-      if (document.hidden || !isHeroVisible) {
-        animationFrameId = null;
-        return;
-      }
+        }),
+      ));
+      gl.setPixelRatio(Math.min(devicePixelRatio, 1.25)); // shortcut: capped for fill-rate; raise if the seams look soft on 4K
+      backdrop.appendChild(gl.domElement);
 
-      mousePosition.x += (targetMousePosition.x - mousePosition.x) * easeFactor;
-      mousePosition.y += (targetMousePosition.y - mousePosition.y) * easeFactor;
-      planeMesh.material.uniforms.u_mouse.value.set(
-        mousePosition.x,
-        1.0 - mousePosition.y
-      );
-      planeMesh.material.uniforms.u_prevMouse.value.set(
-        prevPosition.x,
-        1.0 - prevPosition.y
-      );
-      renderer.render(scene, camera);
-      if (!prefersReducedMotion) {
-        animationFrameId = requestAnimationFrame(animateScene);
-      }
-    }
+      const target = { x: 0.5, y: 0.5, hover: 0 };
+      let visible = true;
+      let frame = 0;
+      let last = performance.now();
 
-    let isHeroVisible = true;
-    let animationFrameId = null;
-    motionPreference.addEventListener("change", () => {
-      prefersReducedMotion = motionPreference.matches;
-      if (prefersReducedMotion) {
-        if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
-        animationFrameId = null;
-        renderer.render(scene, camera);
-      } else if (isHeroVisible && !document.hidden && animationFrameId === null) {
-        animateScene();
-      }
-    });
-    animateScene();
+      const draw = () => gl.render(scene, camera);
+      const tick = (now: number) => {
+        frame = 0;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        uniforms.u_time.value += dt;
+        // Ease the lens toward the pointer so it trails like liquid behind glass.
+        const m = uniforms.u_mouse.value;
+        m.x += (target.x - m.x) * 0.08;
+        m.y += (target.y - m.y) * 0.08;
+        uniforms.u_hover.value += (target.hover - uniforms.u_hover.value) * 0.06;
+        draw();
+        loop();
+      };
+      const loop = () => {
+        if (!frame && visible && !document.hidden && !reduceMotion.matches) frame = requestAnimationFrame(tick);
+      };
+      const stop = () => { cancelAnimationFrame(frame); frame = 0; };
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        cancelAnimationFrame(animationFrameId);
-        animationFrameId = null;
-      } else if (
-        isHeroVisible &&
-        !prefersReducedMotion &&
-        animationFrameId === null
-      ) {
-        animateScene();
-      }
-    });
+      new ResizeObserver(() => {
+        const width = backdrop.clientWidth, height = backdrop.clientHeight;
+        gl.setSize(width, height, false);
+        uniforms.u_res.value.set(width * gl.getPixelRatio(), height * gl.getPixelRatio());
+        uniforms.u_flute.value = (width < 640 ? 30 : 46) * gl.getPixelRatio();
+        draw();
+      }).observe(backdrop);
 
-    const heroVisibilityObserver = new IntersectionObserver(([entry]) => {
-      isHeroVisible = entry.isIntersecting;
-      if (!isHeroVisible) {
-        cancelAnimationFrame(animationFrameId);
-        animationFrameId = null;
-      } else if (
-        !document.hidden &&
-        !prefersReducedMotion &&
-        animationFrameId === null
-      ) {
-        animateScene();
-      }
-    });
-    heroVisibilityObserver.observe(backdrop);
-
-    // Event listeners para mouse (desktop)
-    stage.addEventListener("pointermove", handleMouseMove);
-    stage.addEventListener("pointerenter", handleMouseEnter);
-    stage.addEventListener("pointerleave", handleMouseLeave);
-
-    // Event listeners para touch (mobile)
-    stage.addEventListener("touchstart", handleTouchStart, {
-      passive: true,
-    });
-    stage.addEventListener("touchmove", handleTouchMove, {
-      passive: true,
-    });
-    stage.addEventListener("touchend", handleTouchEnd, {
-      passive: true,
-    });
-
-    function handleMouseMove(event) {
-      easeFactor = 0.04;
-      const rect = backdrop.getBoundingClientRect();
-      prevPosition = { ...targetMousePosition };
-      targetMousePosition.x = (event.clientX - rect.left) / rect.width;
-      targetMousePosition.y = (event.clientY - rect.top) / rect.height;
-    }
-    function handleMouseEnter(event) {
-      easeFactor = 0.02;
-      const rect = backdrop.getBoundingClientRect();
-      mousePosition.x = targetMousePosition.x =
-        (event.clientX - rect.left) / rect.width;
-      mousePosition.y = targetMousePosition.y =
-        (event.clientY - rect.top) / rect.height;
-    }
-    function handleMouseLeave() {
-      easeFactor = 0.02;
-      targetMousePosition = { ...prevPosition };
-    }
-
-    // Handlers para touch events (mobile)
-    function handleTouchStart(event) {
-      if (event.touches.length > 0) {
-        easeFactor = 0.02;
+      // Listen on window: the backdrop spans the full viewport width, wider than the stage.
+      window.addEventListener("pointermove", (event) => {
         const rect = backdrop.getBoundingClientRect();
-        const touch = event.touches[0];
-        mousePosition.x = targetMousePosition.x =
-          (touch.clientX - rect.left) / rect.width;
-        mousePosition.y = targetMousePosition.y =
-          (touch.clientY - rect.top) / rect.height;
-      }
-    }
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+        target.hover = inside ? 1 : 0;
+        if (inside) { target.x = x; target.y = 1 - y; }
+      }, { passive: true });
+      document.documentElement.addEventListener("pointerleave", () => { target.hover = 0; });
 
-    function handleTouchMove(event) {
-      if (event.touches.length > 0) {
-        easeFactor = 0.04;
-        const rect = backdrop.getBoundingClientRect();
-        const touch = event.touches[0];
-        prevPosition = { ...targetMousePosition };
-        targetMousePosition.x = (touch.clientX - rect.left) / rect.width;
-        targetMousePosition.y = (touch.clientY - rect.top) / rect.height;
-      }
-    }
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) loop(); else stop();
+      }).observe(backdrop);
+      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : loop()));
+      reduceMotion.addEventListener("change", () => (reduceMotion.matches ? stop() : loop()));
 
-    function handleTouchEnd() {
-      easeFactor = 0.02;
-      targetMousePosition = { ...prevPosition };
+      draw();
+      loop();
     }
-    // Debounce para resize (más largo en mobile para evitar lag)
-    let resizeTimeout;
-    const resizeDelay = isMobile() ? 250 : 150;
-    window.addEventListener(
-      "resize",
-      () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(onWindowResize, resizeDelay);
-      },
-      false
-    );
-
-    function onWindowResize() {
-      renderer.setSize(backdrop.offsetWidth, backdrop.offsetHeight);
-      renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, isMobile() ? 1.5 : 2)
-      );
-      reloadTexture();
-      if (prefersReducedMotion) renderer.render(scene, camera);
-    }
-  });
+  }
 </script>

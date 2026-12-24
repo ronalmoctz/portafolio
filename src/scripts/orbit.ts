@@ -53,7 +53,9 @@ if (stage && canvas && ctx) {
     fontSize = width < 640 ? 9 : 12;
     cellW = fontSize * 0.62;
     cellH = fontSize * 1.05;
-    radius = Math.min(width, height) * 0.36;
+    // Narrow stages: shrink the planet a little so the middle shell stays on screen. Fitting the outer
+    // shell (1.86x) entirely crowds the labels, so it may still graze the edge at its widest point.
+    radius = Math.min(Math.min(width, height) * 0.36, (width / 2 - 20) / 1.6);
     centerX = width / 2;
     centerY = height / 2;
     ctx!.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;

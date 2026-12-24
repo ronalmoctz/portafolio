@@ -28,6 +28,13 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
       type: "lines",
       linesClass: "heading-line",
       onSplit(split) {
+        // Each line keeps the space it broke on; with nowrap that space widens the green block past the word.
+        split.lines.forEach((line) => {
+          const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+          let last: Node | null = null;
+          while (walker.nextNode()) last = walker.currentNode;
+          if (last?.nodeValue) last.nodeValue = last.nodeValue.trimEnd();
+        });
         tl.from(split.lines, { clipPath: "inset(0 100% 0 0)", duration: 0.55, stagger: 0.12 + EXTRA, ease: "power3.inOut" }, `<${0.05 + EXTRA}`)
           .from(split.lines, {
             color: "rgba(198, 232, 214, 0)",
@@ -40,6 +47,15 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
       },
     });
 
-    tl.from(subtitle, { y: 12, autoAlpha: 0, duration: 0.6, ease: "power2.out" }, `-=${0.5 - EXTRA}`);
+    // The language toggle writes the full title into every split line's copy of the span; finish the
+    // animation (which reverts the split) and write the new language into the restored span instead.
+    document.addEventListener("portfolio:languagechange", () => {
+      if (!title.querySelector(".heading-line")) return;
+      tl.progress(1);
+      const mark = title.querySelector<HTMLElement>("[data-copy-es]");
+      if (mark) mark.textContent = (document.documentElement.lang === "en" ? mark.dataset.copyEn : mark.dataset.copyEs) ?? "";
+    });
+
+    tl.from(subtitle,{ y: 12, autoAlpha: 0, duration: 0.6, ease: "power2.out" }, `-=${0.5 - EXTRA}`);
   });
 });

@@ -2,7 +2,7 @@ import { gsap } from "gsap";
 import { CANVAS, CARD, connector, steps } from "../data/ai-flow";
 
 const DWELL = 7; // seconds each window stays open so it can be read
-const EXTRA = 0.055; // same calmer pacing as the section headings
+const EXTRA = 0.025; // 30ms tighter than the section headings' pacing
 
 const root = document.querySelector<HTMLElement>("[data-ai-flow]");
 const frame = root?.querySelector<HTMLElement>(".flow-frame");
@@ -36,6 +36,12 @@ if (root && frame && canvas && card && link) {
     const scale = Math.min(1, frame.clientWidth / CANVAS.width);
     canvas.style.transform = `scale(${scale})`;
     frame.style.height = `${CANVAS.height * scale}px`;
+    // On phones the scaled-down window would be unreadable: dock it below the diagram at full size.
+    const compact = scale < 0.6;
+    if (compact !== root.classList.contains("is-compact")) {
+      root.classList.toggle("is-compact", compact);
+      if (compact) frame.after(card); else canvas.append(card);
+    }
   }).observe(frame);
 
   const fillText = () => {
