@@ -35,3 +35,6 @@ agents/
 .claude/agents/
 .github/agents/
 AGENTS.md
+
+.vercel
+.env*

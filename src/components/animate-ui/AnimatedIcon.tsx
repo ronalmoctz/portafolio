@@ -6,9 +6,15 @@ import { Download } from "./icons/download";
 import { Globe } from "./icons/globe";
 import { Layers } from "./icons/layers";
 import { X } from "./icons/x";
+import { BookOpen, Bot, ChartBar, Cloud, Code, Cpu, Database, GraduationCap, Landmark, Lightbulb, Network, Server, Shield, TrendingUp, Wrench } from "./icons/journey";
 
 // Astro islands can't receive components as props, so icons are picked by name.
-const icons = { "chevron-left": ChevronLeft, "chevron-right": ChevronRight, download: Download, globe: Globe, layers: Layers, x: X };
+const icons = {
+  "chevron-left": ChevronLeft, "chevron-right": ChevronRight, download: Download, globe: Globe, layers: Layers, x: X,
+  "graduation-cap": GraduationCap, server: Server, cloud: Cloud, landmark: Landmark, shield: Shield,
+  "chart-bar": ChartBar, "book-open": BookOpen, "trending-up": TrendingUp, bot: Bot,
+  code: Code, network: Network, lightbulb: Lightbulb, cpu: Cpu, wrench: Wrench, database: Database,
+};
 
 type Props = { name: keyof typeof icons; size?: number; className?: string };
 

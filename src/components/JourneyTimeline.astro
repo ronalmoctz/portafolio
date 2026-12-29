@@ -1,64 +1,74 @@
 ---
 import Modal from "./Modal.astro";
 import AnimatedIcon from "./animate-ui/AnimatedIcon";
-import type { journey } from "src/constants/journey";
+import { graduation, journey } from "src/constants/journey";
+import { describeRange, formatRange } from "src/scripts/journey-dates";
 
 interface Props {
   items?: typeof journey;
 }
 
-const { items = [] } = Astro.props;
+const { items = journey } = Astro.props;
 
-// Horizontal tree: the root on the left, an experience branch (top) and a project branch (bottom).
-// Positions are % of the graph box and match the wire paths in the 1000x400 viewBox below (x/10, y/4).
-const points = [
-  { x: 8, y: 50 },
-  { x: 45, y: 25 },
-  { x: 45, y: 75 },
-  { x: 82, y: 25 },
-  { x: 82, y: 75 },
-];
-const nodeLabels = [
-  { es: "Ciudad Plastika", en: "Ciudad Plastika" },
-  { es: "Sistema universitario", en: "University system" },
-  { es: "Hackathon de transporte", en: "Transit hackathon" },
-  { es: "Smart House / IoT", en: "Smart House / IoT" },
-  { es: "Modelo de datos", en: "Database model" },
-];
+// The trunk is ordered by date; the most recent stage starts open. Clicking a stage swaps in its sub-nodes.
+const stages = [...items].sort((a, b) => a.start.localeCompare(b.start));
+const open = stages.length - 1;
+const range = (start: string, end: string) => ({ "data-start": start, "data-end": end, "data-fmt": "range", "data-copy-es": formatRange(start, end, "es"), "data-copy-en": formatRange(start, end, "en") });
+const span = (start: string, end: string) => ({ "data-start": start, "data-end": end, "data-fmt": "span", "data-copy-es": describeRange(start, end, graduation, "es"), "data-copy-en": describeRange(start, end, graduation, "en") });
 ---
 
-<div class="journey-graph" role="group" aria-label="Ramas de experiencia profesional">
-  <svg class="journey-wires" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="wire-grid" d="M0 100H1000 M0 200H1000 M0 300H1000" />
-    <!-- Cubic curves: each branch leaves the trunk horizontally and lands horizontally on its first node. -->
-    <path class="wire" d="M80 200H200C330 200 320 100 450 100H820" />
-    <path class="wire" d="M80 200H200C330 200 320 300 450 300H820" />
-  </svg>
-  <span class="wire-junction" aria-hidden="true"></span>
+<div class="journey-graph" role="group" aria-label="Recorrido profesional" style={`--stages:${stages.length}`} data-graduation={graduation}>
+  <svg class="journey-link" aria-hidden="true" focusable="false"><path /></svg>
 
-  {items.slice(0, 5).map((item, index) => (
-    <button
-      type="button"
-      class:list={["journey-point", `journey-point-${index + 1}`]}
-      style={`--point-x:${points[index].x}%;--point-y:${points[index].y}%;--point-order:${[0,2,2,4,4][index]}`}
-      aria-label={`Abrir etapa ${index + 1}: ${item.title}`}
-      aria-haspopup="dialog"
-      aria-controls="journey-modal"
-      data-title-es={item.title}
-      data-title-en={item.titleEn}
-      data-step={String(index + 1).padStart(2, "0")}
-      data-detail-es={item.detail}
-      data-detail-en={item.detailEn}
-      data-labels-es={JSON.stringify(item.labels)}
-      data-labels-en={JSON.stringify(item.labelsEn)}
-      data-label-es={`Abrir etapa ${index + 1}: ${item.title}`}
-      data-label-en={`Open milestone ${index + 1}: ${item.titleEn}`}
-    >
-      <AnimatedIcon client:visible name="layers" size={15} className="point-icon" />
-      <span class="point-title" data-copy-es={nodeLabels[index].es} data-copy-en={nodeLabels[index].en}>{nodeLabels[index].es}</span>
-      {index > 0 && index < 3 && <span class="point-kind" data-copy-es="experiencia" data-copy-en="experience">experiencia</span>}
-      {index > 2 && <span class="point-kind" data-copy-es="proyecto" data-copy-en="project">proyecto</span>}
-    </button>
+  {stages.map((stage, i) => (
+    <div class="journey-slot" style={`--col:${i + 1}`}>
+      <button
+        type="button"
+        class="journey-stage"
+        id={`journey-stage-${i}`}
+        aria-expanded={i === open ? "true" : "false"}
+        aria-controls={`journey-panel-${i}`}
+        style={`--point-order:${i * 2}`}
+      >
+        <AnimatedIcon client:visible name={stage.icon as any} size={15} className="point-icon" />
+        <span class="point-title" data-copy-es={stage.node} data-copy-en={stage.nodeEn}>{stage.node}</span>
+        <span class="point-kind" {...range(stage.start, stage.end)}>{formatRange(stage.start, stage.end, "es")}</span>
+      </button>
+
+      <section class="journey-panel" id={`journey-panel-${i}`} aria-labelledby={`journey-stage-${i}`} hidden={i !== open}>
+        <header class="panel-head">
+          <p class="panel-range" {...range(stage.start, stage.end)}>{formatRange(stage.start, stage.end, "es")}</p>
+          <h3 data-copy-es={stage.title} data-copy-en={stage.titleEn}>{stage.title}</h3>
+          <p class="panel-span" {...span(stage.start, stage.end)}>{describeRange(stage.start, stage.end, graduation, "es")}</p>
+          <p class="panel-summary" data-copy-es={stage.summary} data-copy-en={stage.summaryEn}>{stage.summary}</p>
+        </header>
+
+        <ul class="journey-children">
+          {stage.children.map((child, j) => (
+            <li style={`--i:${j}`}>
+              <button
+                type="button"
+                class="journey-child"
+                aria-haspopup="dialog"
+                aria-controls="journey-modal"
+                data-step={`${String(i + 1).padStart(2, "0")}-${String(j + 1).padStart(2, "0")}`}
+                data-title-es={child.title}
+                data-title-en={child.titleEn}
+                data-detail-es={child.detail}
+                data-detail-en={child.detailEn}
+                data-labels-es={JSON.stringify(child.labels)}
+                data-labels-en={JSON.stringify(child.labelsEn)}
+              >
+                <AnimatedIcon client:visible name={child.icon as any} size={16} className="point-icon" />
+                <span class="child-title" data-copy-es={child.node} data-copy-en={child.nodeEn}>{child.node}</span>
+                {child.start && child.end && <span class="child-when" {...range(child.start, child.end)}>{formatRange(child.start, child.end, "es")}</span>}
+                <span class="child-summary" data-copy-es={child.summary} data-copy-en={child.summaryEn}>{child.summary}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   ))}
 </div>
 
@@ -68,38 +78,40 @@ const nodeLabels = [
   .journey-graph {
     --accent: #649d86;
     --accent-ink: #04110b;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     position: relative;
+    display: grid;
     min-width: 0;
-    height: clamp(300px, 30vw, 400px);
     margin-top: clamp(2rem, 5vw, 3.5rem);
+    grid-template-columns: repeat(var(--stages), minmax(0, 1fr));
+    row-gap: 76px;
     isolation: isolate;
   }
 
-  .journey-wires { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .wire-grid { fill: none; stroke: rgb(151 170 185 / .08); stroke-width: 1; stroke-dasharray: 2 6; vector-effect: non-scaling-stroke; }
-  .wire { fill: none; stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  .wire { stroke: var(--accent); }
-
-  .wire-junction {
+  /* Trunk: a line through the centre of the first and last stage pills. */
+  .journey-graph::before {
     position: absolute;
-    top: 50%;
-    left: 20%;
-    width: 9px;
-    height: 9px;
-    border: 1.5px solid var(--accent);
-    border-radius: 50%;
-    background: #000;
-    transform: translate(-50%, -50%);
+    z-index: -1;
+    top: 18px;
+    right: calc(50% / var(--stages));
+    left: calc(50% / var(--stages));
+    height: 1px;
+    background: var(--accent);
+    content: "";
   }
 
-  .journey-point {
-    position: absolute;
-    z-index: 1;
-    top: var(--point-y);
-    left: var(--point-x);
+  .journey-link { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .journey-link path { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; }
+
+  .journey-slot { display: contents; }
+
+  .journey-stage {
+    position: relative;
     display: flex;
-    width: fit-content;
-    max-width: min(240px, 32%);
+    grid-row: 1;
+    grid-column: var(--col);
+    justify-self: center;
+    max-width: 100%;
     min-height: 36px;
     align-items: center;
     gap: 8px;
@@ -108,83 +120,171 @@ const nodeLabels = [
     border-radius: 999px;
     background: #000;
     color: #e8edf3;
-    text-align: left;
-    transform: translate(-50%, -50%);
     transition: transform 180ms cubic-bezier(.2,.8,.2,1), background-color 180ms, color 180ms;
   }
+  .journey-stage[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); }
 
-  /* The root stays filled as the trunk; the other pills only fill on hover. */
-  .journey-point :global(.point-icon) { color: var(--accent); transition: color 180ms; }
-  .journey-point-1 { background: var(--accent); color: var(--accent-ink); }
-  .journey-point-1 :global(.point-icon) { color: var(--accent-ink); }
+  .point-icon, .journey-stage :global(.point-icon), .journey-child :global(.point-icon) { display: grid; flex: 0 0 auto; place-items: center; color: var(--accent); transition: color 180ms; }
+  .journey-stage :global(.point-icon) { width: 15px; height: 15px; }
+  .journey-stage :global(.point-icon svg), .journey-child :global(.point-icon svg) { width: 100%; height: 100%; }
+  .journey-stage[aria-expanded="true"] :global(.point-icon) { color: var(--accent-ink); }
+  .point-title { overflow: hidden; font: 500 12px/1.2 var(--mono); text-overflow: ellipsis; white-space: nowrap; }
+  .point-kind { position: absolute; top: calc(100% + 8px); left: 50%; color: #7f8892; font: 10px/1.35 var(--mono); letter-spacing: .06em; white-space: nowrap; transform: translateX(-50%); }
 
-  .journey-point :global(.point-icon) { display: grid; flex: 0 0 auto; width: 15px; height: 15px; place-items: center; }
-  .journey-point :global(.point-icon svg) { width: 100%; height: 100%; }
-  .point-title { overflow: hidden; font: 500 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-overflow: ellipsis; white-space: nowrap; }
-  .point-kind { position: absolute; top: calc(100% + 8px); left: 50%; color: #7f8892; font: 10px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; transform: translateX(-50%); }
+  .journey-panel { display: grid; grid-row: 2; grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .journey-panel[hidden] { display: none; }
+
+  .panel-head { display: grid; gap: 10px; padding-top: 4px; }
+  .panel-range { margin: 0; color: var(--accent); font: 11px/1.3 var(--mono); letter-spacing: .08em; }
+  .panel-head h3 { max-width: 22ch; margin: 0; color: #f0f7ff; font-size: clamp(1.25rem, 2.2vw, 1.8rem); font-weight: 650; letter-spacing: -.03em; line-height: 1.2; }
+  .panel-span { margin: 0; color: #7f8892; font: 10px/1.4 var(--mono); letter-spacing: .06em; }
+  .panel-summary { max-width: 46ch; margin: 4px 0 0; color: #aab4bf; font-size: 14px; line-height: 1.65; }
+
+  /* Sub-nodes hang off a rail; each draws its own rail segment so the rail stops at the last stub. */
+  .journey-children { display: grid; gap: 10px; margin: 0; padding: 0 0 0 28px; list-style: none; }
+  .journey-children li { position: relative; }
+  .journey-children li::before { position: absolute; top: 50%; left: -28px; width: 28px; height: 1px; background: var(--accent); content: ""; }
+  .journey-children li::after { position: absolute; top: -5px; bottom: -5px; left: -28px; width: 1px; background: var(--accent); content: ""; }
+  .journey-children li:first-child::after { top: 0; }
+  .journey-children li:last-child::after { bottom: 50%; }
+
+  .journey-child {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 12px 16px;
+    border: 1px solid rgb(100 157 134 / .35);
+    border-radius: 14px;
+    background: rgb(4 17 11 / .55);
+    color: #e8edf3;
+    text-align: left;
+    transition: border-color 180ms, transform 180ms cubic-bezier(.2,.8,.2,1), background-color 180ms;
+  }
+  .journey-child :global(.point-icon) { grid-row: 1 / span 2; width: 16px; height: 16px; margin-top: 1px; }
+  .child-title { font: 600 12.5px/1.3 var(--mono); }
+  .child-when { color: #7f8892; font: 10px/1.6 var(--mono); letter-spacing: .06em; white-space: nowrap; }
+  .child-summary { grid-column: 2 / -1; color: #9aa5b1; font-size: 13px; line-height: 1.5; }
 
   @media (hover: hover) and (pointer: fine) {
-    .journey-point:hover { transform: translate(-50%, calc(-50% - 2px)); background: var(--accent); color: var(--accent-ink); }
-    .journey-point:hover :global(.point-icon) { color: var(--accent-ink); }
+    .journey-stage:hover { transform: translateY(-2px); background: var(--accent); color: var(--accent-ink); }
+    .journey-stage:hover :global(.point-icon) { color: var(--accent-ink); }
+    .journey-child:hover { border-color: var(--accent); background: rgb(100 157 134 / .1); transform: translateX(3px); }
   }
 
-  .journey-point:active { transform: translate(-50%, -50%) scale(.97); }
-  .journey-point:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .journey-stage:active, .journey-child:active { scale: .97; }
+  .journey-stage:focus-visible, .journey-child:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-  /* Draw the tree left to right by revealing the whole SVG (dash tricks break with non-scaling strokes). */
-  .journey-graph[data-animate="true"] .journey-wires { animation: journey-draw 1300ms cubic-bezier(.23,1,.32,1) both; }
-  .journey-graph[data-animate="true"] .journey-point,
-  .journey-graph[data-animate="true"] .wire-junction { animation: journey-point-reveal 320ms cubic-bezier(.23,1,.32,1) calc(var(--point-order, 0) * 90ms) both; }
+  /* Narrow screens: a vertical rail; each stage's sub-nodes open right under it. */
+  @media (max-width: 820px) {
+    .journey-graph { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .journey-graph::before { top: 18px; bottom: 18px; left: 22px; width: 1px; height: auto; }
+    .journey-link { display: none; }
+    .journey-slot { display: block; width: 100%; }
+    .journey-stage { justify-self: start; margin-left: 4px; }
+    .journey-stage[aria-expanded="true"] .point-kind { color: var(--accent-ink); }
+    .point-kind { position: static; margin-left: 4px; transform: none; }
+    .journey-panel { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin: 18px 0 10px; padding-left: 40px; }
+    .journey-children { padding-left: 20px; }
+    .journey-children li::before { left: -20px; width: 20px; }
+    .journey-children li::after { left: -20px; }
+  }
 
-  @keyframes journey-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes journey-point-reveal { from { opacity: 0; } to { opacity: 1; } }
+  /* Reveal once on scroll; afterwards every newly opened panel replays its stagger. */
+  .journey-graph[data-animate="true"] .journey-stage { animation: journey-fade 320ms cubic-bezier(.23,1,.32,1) calc(var(--point-order, 0) * 90ms) both; }
+  .journey-graph[data-animate="true"] .journey-panel:not([hidden]) .panel-head { animation: journey-fade 320ms cubic-bezier(.23,1,.32,1) both; }
+  .journey-graph[data-animate="true"] .journey-panel:not([hidden]) li { animation: journey-slide 380ms cubic-bezier(.23,1,.32,1) calc(120ms + var(--i) * 60ms) both; }
+
+  @keyframes journey-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes journey-slide { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .journey-graph[data-animate="true"] .journey-wires,
-    .journey-graph[data-animate="true"] .journey-point,
-    .journey-graph[data-animate="true"] .wire-junction { animation: none; opacity: 1; }
+    .journey-graph[data-animate="true"] * { animation: none !important; }
   }
 </style>
 
 <script>
-  const points = [...document.querySelectorAll<HTMLButtonElement>(".journey-point")];
+  import { describeRange, formatRange } from "src/scripts/journey-dates";
+
   const graph = document.querySelector<HTMLElement>(".journey-graph");
+  const stages = [...document.querySelectorAll<HTMLButtonElement>(".journey-stage")];
+  const link = graph?.querySelector<SVGPathElement>(".journey-link path");
   const modal = document.querySelector<HTMLDialogElement>("#journey-modal");
   const modalBody = document.getElementById("journey-modal-body");
   const closeButton = document.getElementById("close-journey-modal");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let returnFocusTo: HTMLButtonElement | null = null;
   const language = () => document.documentElement.lang === "en" ? "en" : "es";
 
-  const updateLabels = () => {
-    graph?.setAttribute("aria-label", language() === "en" ? "Career experience branches" : "Ramas de experiencia profesional");
-    points.forEach((point) => {
-      const label = point.dataset[language() === "en" ? "labelEn" : "labelEs"];
-      if (label) point.setAttribute("aria-label", label);
-    });
-  };
-  document.addEventListener("portfolio:languagechange", updateLabels);
+  // Dates are rendered at build time; redo them here so "Actualidad" and durations follow today's date.
+  const graduation = graph?.dataset.graduation ?? "";
+  graph?.querySelectorAll<HTMLElement>("[data-start][data-end]").forEach((el) => {
+    const { start = "", end = "", fmt } = el.dataset;
+    const text = (lang: "es" | "en") => fmt === "span" ? describeRange(start, end, graduation, lang) : formatRange(start, end, lang);
+    el.dataset.copyEs = text("es");
+    el.dataset.copyEn = text("en");
+    el.textContent = text(language());
+  });
+
+  const updateLabels = () => graph?.setAttribute("aria-label", language() === "en" ? "Career journey" : "Recorrido profesional");
+  document.addEventListener("portfolio:languagechange", () => { updateLabels(); drawLink(false); });
   updateLabels();
 
-  if (graph && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Desktop only: an S-curve from the open stage (below its date) down to the top of its sub-node rail.
+  const drawLink = (animate: boolean) => {
+    const stage = stages.find((s) => s.getAttribute("aria-expanded") === "true");
+    const rail = stage && document.getElementById(stage.getAttribute("aria-controls") ?? "")?.querySelector<HTMLElement>(".journey-children");
+    if (!graph || !link || !stage || !rail || getComputedStyle(graph).display !== "grid") return;
+    const box = graph.getBoundingClientRect();
+    const s = stage.getBoundingClientRect();
+    const r = rail.getBoundingClientRect();
+    const sx = s.left + s.width / 2 - box.left, sy = s.bottom - box.top + 28;
+    const ex = r.left - box.left, ey = r.top - box.top;
+    const my = (sy + ey) / 2;
+    link.setAttribute("d", `M${sx} ${sy}C${sx} ${my} ${ex} ${my} ${ex} ${ey}`);
+    if (!animate || reduceMotion.matches) return;
+    const length = link.getTotalLength();
+    link.animate([{ strokeDasharray: length, strokeDashoffset: length }, { strokeDasharray: length, strokeDashoffset: 0 }], { duration: 420, easing: "cubic-bezier(.23,1,.32,1)" });
+  };
+
+  const openStage = (stage: HTMLButtonElement) => {
+    stages.forEach((s) => {
+      const isOpen = s === stage;
+      s.setAttribute("aria-expanded", String(isOpen));
+      const panel = document.getElementById(s.getAttribute("aria-controls") ?? "");
+      if (panel) panel.hidden = !isOpen;
+    });
+    drawLink(true);
+  };
+
+  stages.forEach((stage) => stage.addEventListener("click", () => openStage(stage)));
+  if (graph) new ResizeObserver(() => drawLink(false)).observe(graph);
+
+  if (graph && !reduceMotion.matches) {
     const reveal = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { graph.dataset.animate = "true"; reveal.disconnect(); }
+      if (!entry.isIntersecting) return;
+      graph.dataset.animate = "true";
+      drawLink(true);
+      reveal.disconnect();
     }, { threshold: .2 });
     reveal.observe(graph);
   }
 
-  const openJourney = (point: HTMLButtonElement) => {
+  const openJourney = (child: HTMLButtonElement) => {
     if (!modal || !modalBody) return;
     const locale = language();
-    const labels = JSON.parse(point.dataset[locale === "en" ? "labelsEn" : "labelsEs"] ?? "[]") as string[];
-    returnFocusTo = point;
+    const stage = child.closest(".journey-slot")?.querySelector(".journey-stage");
+    const labels = JSON.parse(child.dataset[locale === "en" ? "labelsEn" : "labelsEs"] ?? "[]") as string[];
+    returnFocusTo = child;
     modal.setAttribute("aria-label", locale === "en" ? "Journey milestone details" : "Detalle de etapa del recorrido");
     const headerPath = modal.querySelector(".modal-header-path");
-    if (headerPath) headerPath.textContent = `ronal@portfolio:~/journey/${point.dataset.step ?? "00"}.log`;
+    if (headerPath) headerPath.textContent = `ronal@portfolio:~/journey/${child.dataset.step ?? "00"}.log`;
     const section = document.createElement("section");
     section.className = "journey-detail";
-    const kicker = Object.assign(document.createElement("p"), { className: "detail-path", textContent: locale === "en" ? "CAREER / MILESTONE" : "TRAYECTORIA / ETAPA" });
-    const heading = Object.assign(document.createElement("h2"), { textContent: point.dataset[locale === "en" ? "titleEn" : "titleEs"] ?? "" });
-    const paragraph = Object.assign(document.createElement("p"), { className: "detail-description", textContent: point.dataset[locale === "en" ? "detailEn" : "detailEs"] ?? "" });
+    const when = child.querySelector(".child-when")?.textContent ?? stage?.querySelector(".point-kind")?.textContent ?? "";
+    const kicker = Object.assign(document.createElement("p"), { className: "detail-path", textContent: `${stage?.querySelector(".point-title")?.textContent ?? ""} / ${when}`.toUpperCase() });
+    const heading = Object.assign(document.createElement("h2"), { textContent: child.dataset[locale === "en" ? "titleEn" : "titleEs"] ?? "" });
+    const paragraph = Object.assign(document.createElement("p"), { className: "detail-description", textContent: child.dataset[locale === "en" ? "detailEn" : "detailEs"] ?? "" });
     const tagHeading = Object.assign(document.createElement("h3"), { textContent: locale === "en" ? "Skills and tools" : "Habilidades y herramientas" });
     const tagList = Object.assign(document.createElement("div"), { className: "journey-detail-tags" });
     labels.forEach((label) => tagList.append(Object.assign(document.createElement("span"), { textContent: label })));
@@ -194,7 +294,7 @@ const nodeLabels = [
     closeButton?.focus();
   };
 
-  points.forEach((point) => point.addEventListener("click", () => openJourney(point)));
+  document.querySelectorAll<HTMLButtonElement>(".journey-child").forEach((child) => child.addEventListener("click", () => openJourney(child)));
   closeButton?.addEventListener("click", () => modal?.close());
   modal?.addEventListener("click", (event) => { if (event.target === modal) modal.close(); });
   modal?.addEventListener("close", () => { returnFocusTo?.focus(); returnFocusTo = null; });
